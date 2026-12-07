@@ -57,7 +57,7 @@ window.fieldnotesChapters["zh-Hant"] = {
         institution: "國立臺灣大學",
         period: "2009 年 8 月 – 2012 年 2 月",
         location: "臺北",
-        points: ["專攻計算物理與模擬。", "共同發表 5 篇論文，累計被引用超過 2,000 次。"],
+        points: ["專攻計算物理與模擬。", "共同發表 5 篇論文（以本名 Shan-Ping Mao 發表），累計被引用超過 2,000 次。"],
       }, {
         title: "機械工程學士",
         institution: "國立成功大學",

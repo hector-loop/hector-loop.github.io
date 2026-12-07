@@ -68,7 +68,7 @@ window.fieldnotesChapters = {
           location: "Taipei, Taiwan",
           points: [
             "Focused on computational physics and modeling.",
-            "Co-authored 5 papers, cited more than 2,000 times in total.",
+            "Co-authored 5 papers, published under my Chinese name, Shan-Ping Mao, and cited more than 2,000 times in total.",
           ],
         }, {
           title: "BSc in Mechanical Engineering",
