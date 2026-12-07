@@ -12,7 +12,7 @@
   document.documentElement.lang = locale;
 
   const icons = {
-    book: '<path d="M3 4.5c3.6-.7 6.4.2 9 2.2 2.6-2 5.4-2.9 9-2.2v14c-3.5-.6-6.4.2-9 2.3-2.6-2.1-5.5-2.9-9-2.3z"/><path d="M12 6.7v14M6 8c1.2 0 2.3.4 3.5 1m-3.5 2.2c1.2 0 2.3.3 3.5 1"/>',
+    signature: '<path d="M2 19.85C2.64 19.21 3.34 18.64 4.01 18.05C6.09 16.2 8.22 14.35 10.02 12.22C11.11 10.92 12.18 9.51 12.84 7.93C15.37 1.8 6.5 3.96 5.68 8.66C5.49 9.75 5.81 10.87 6.58 11.66C8.15 13.27 10.71 13.63 12.84 13.28C13.61 13.15 14.37 12.79 15.15 12.71C15.32 12.7 15.3 12.71 15.41 12.81C15.14 13.6 13.08 15.04 12.42 17.67C12.32 18.09 12.2 18.59 12.44 18.99C13.08 20.06 17.29 19.82 18.19 19.83C19.2 19.84 21 19.84 22 19.84"/>',
     globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.1" ry="9"/><path d="M3 12h18"/>',
     down: '<path d="m7 10 5 5 5-5"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -33,7 +33,7 @@
   let layout = query.get("view") === "list" ? "list" : "grid";
   let atHome = false;
   const navItems = [["overview", ui.home], ["collection", ui.collection]];
-  const brand = '<span class="brand-icon">' + icon("book") + '</span><span>' + esc(ui.brand) + '</span>';
+  const brand = '<span class="brand-icon">' + icon("signature") + '</span><span>' + esc(ui.brand) + '</span>';
 
   function editionURL(key) {
     const url = new URL(location.href);
