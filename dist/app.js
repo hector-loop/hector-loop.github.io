@@ -26,6 +26,12 @@
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
     check: '<path d="m4 12 5 5L20 6"/>'
   };
+  // Brand marks, filled, for the footer's contact links (ui.contacts).
+  const brandMarks = {
+    gmail: '<path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>',
+    linkedin: '<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>'
+  };
+  const brandMark = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">' + brandMarks[name] + '</svg>';
   const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
   const esc = value => String(value).replace(/[&<>"']/g, character => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[character]);
   const main = document.getElementById("main");
@@ -48,7 +54,10 @@
   }).join("");
   document.getElementById("skip").textContent = ui.skip;
   document.getElementById("masthead").innerHTML = '<div class="shell mast-inner"><a class="brand" href="#overview">' + brand + '</a><nav class="primary-nav" aria-label="' + esc(ui.navigation) + '">' + navItems.map(([id, name]) => '<a href="#' + id + '" data-nav="' + id + '">' + esc(name) + '</a>').join("") + '</nav><details class="language"><summary aria-label="' + esc(ui.languageMenu) + '"><span>' + icon("globe") + esc(ui.short) + icon("down") + '</span></summary><div class="language-options">' + languageRows + '</div></details></div>';
-  document.getElementById("footer").innerHTML = '<div class="shell footer-inner"><a class="brand" href="#overview">' + brand + '</a><span>' + esc(ui.footer) + '</span><a href="#overview">' + esc(ui.restart) + '</a></div>';
+  // ui.contacts: [{ href, label, icon }], icon one of brandMarks; only https: and mailto: links are shown.
+  const contacts = (ui.contacts || []).filter(item => /^(https:|mailto:)/.test(item.href) && Object.hasOwn(brandMarks, item.icon));
+  const contactLinks = contacts.length ? '<div class="footer-contacts">' + contacts.map(item => '<a class="footer-contact" href="' + esc(item.href) + '" aria-label="' + esc(item.label) + '" title="' + esc(item.label) + '">' + brandMark(item.icon) + '</a>').join("") + '</div>' : '';
+  document.getElementById("footer").innerHTML = '<div class="shell footer-inner"><a class="brand" href="#overview">' + brand + '</a>' + (ui.footer ? '<span>' + esc(ui.footer) + '</span>' : '') + contactLinks + '<a href="#overview">' + esc(ui.restart) + '</a></div>';
   function refreshEditionLinks() {
     document.querySelectorAll("[data-edition]").forEach(link => {
       link.href = editionURL(link.dataset.edition);

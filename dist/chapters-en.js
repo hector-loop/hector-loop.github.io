@@ -25,8 +25,7 @@ window.fieldnotesChapterLabels = {
 // hide the line under the title, showEssay: false to hide its essay, and
 // showRecords: false to hide its records section (headings and empty notes
 // included). The content stays here either way. coverNotes adds paragraphs under the cover
-// photo, like notes on a media item. recordsLinks (or links on a group) puts
-// links beside the records heading: { href, label, icon: "linkedin", rel }.
+// photo, like notes on a media item.
 window.fieldnotesChapters = {
   en: {
     "education-research": {
@@ -136,7 +135,6 @@ window.fieldnotesChapters = {
         "A project story can also give credit where it belongs, distinguishing an individual contribution from what a team achieved together.",
       ],
       recordsTitle: "Roles & projects",
-      recordsLinks: [{ href: "https://www.linkedin.com/in/hector-mao/", label: "Hector Mao on LinkedIn", icon: "linkedin", rel: "me" }],
       empty: "Personal roles, employers, and project details are being prepared.",
       // "timeline" shows records on a centred rail, cards alternating left and right.
       // Each card shows period, title (or role), organization and summary; any other

@@ -114,6 +114,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .footer-inner .brand-icon{width:1.6rem;height:1.6rem}
 .footer-inner .brand-icon .icon{width:1.23rem;height:1.23rem}
 .footer-inner>a:last-child{margin-left:auto;text-underline-offset:.2rem}
+.footer-contacts{display:flex;align-items:center;gap:.9rem;margin-left:.6rem}
+.footer-contact{display:inline-flex;color:var(--ink);border-radius:3px}
+.footer-contact:hover{color:var(--blue)}
+.footer-contact .icon{width:1.3rem;height:1.3rem}
 #viewer{padding:.65rem;border:1px solid var(--rule);background:#fffef6;color:var(--ink);max-width:min(90vw,68rem);max-height:90dvh;overflow:auto}
 #viewer::backdrop{background:#11170ed4}
 .viewer-inner{position:relative}
@@ -143,12 +147,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .chapter-subheading{font-size:clamp(2.35rem,3.4vw,3.4rem);margin-bottom:1.1rem}
 .chapter-text,.chapter-empty{font-size:1.04rem;line-height:1.7;color:var(--muted);margin-top:.7rem}
 .chapter-group+.chapter-group{margin-top:2.5rem}
-.chapter-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
-.chapter-group-head .chapter-subheading{margin-bottom:0}
-.heading-links{display:flex;align-items:center;gap:.75rem;padding-bottom:.35rem}
-.heading-link{display:inline-flex;color:var(--ink);text-decoration:none;border-radius:4px}
-.heading-link:hover{color:var(--blue)}
-.heading-link-icon{width:1.9rem;height:1.9rem}
 .chapter-empty{padding:1.3rem;border:1px dashed #b9c2b7;background:#f0f2e9;border-radius:3px}
 /* Record card: the same in a list, on a timeline, and (text only) in a tab panel */
 .record-list{display:grid;gap:1.25rem}
@@ -273,6 +271,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
   .list .card-photo img{max-height:none}
   .footer-inner{flex-wrap:wrap;gap:.5rem;padding-block:1.15rem}
   .footer-inner>span{display:none}
+  .footer-inner>a:last-child{margin-left:0;flex-basis:100%}
 }
 @media (max-width:380px){
   .hero h1{font-size:4.8rem}

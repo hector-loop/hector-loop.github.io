@@ -12,7 +12,10 @@ window.fieldnotesEditions = {
     enlarge: "Enlarge coastal photograph", close: "Close", collectionLabel: "Browse by theme",
     collectionTitle: "The collection", layout: "Collection layout", grid: "Grid view", list: "List view",
     photoCredit: "Illustrative image · AI-generated", restart: "Back to overview",
-    footer: "One loop at a time.",
+    contacts: [
+      { href: "mailto:hectormao1025@gmail.com", label: "Email hectormao1025@gmail.com", icon: "gmail" },
+      { href: "https://www.linkedin.com/in/hector-mao/", label: "Hector Mao on LinkedIn", icon: "linkedin" },
+    ],
   }
 };
 window.fieldnotesLanguages = [

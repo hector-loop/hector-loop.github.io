@@ -178,34 +178,6 @@
     }
   }
 
-  // Brand marks for links beside a records heading; a link without a known icon shows its label.
-  const linkIcons = {
-    linkedin: '<svg class="heading-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
-  };
-
-  // Links beside a records heading: group.links, or chapter.recordsLinks for a
-  // chapter with one group. Each is { href, label, icon?, rel? }.
-  function headingLinks(links) {
-    const row = element("div", "heading-links");
-    for (const item of links || []) {
-      const url = safeURL(item.href);
-      if (!url) continue;
-      const label = item.label || url;
-      const link = element("a", "heading-link");
-      link.href = url;
-      if (item.rel) link.rel = item.rel;
-      if (Object.hasOwn(linkIcons, item.icon)) {
-        link.innerHTML = linkIcons[item.icon];
-        link.setAttribute("aria-label", label);
-        link.title = label;
-      } else {
-        link.textContent = label;
-      }
-      row.append(link);
-    }
-    return row.childElementCount ? row : null;
-  }
-
   function recordPoints(record) {
     const points = (record.points || []).filter(Boolean);
     if (!points.length) return null;
@@ -359,18 +331,10 @@
       body.classList.add("chapter-body--solo");
     }
     const records = element("section", "chapter-records");
-    const groups = chapter.groups || [{ title: chapter.recordsTitle, empty: chapter.empty, fields: chapter.fields, records: chapter.records, links: chapter.recordsLinks }];
+    const groups = chapter.groups || [{ title: chapter.recordsTitle, empty: chapter.empty, fields: chapter.fields, records: chapter.records }];
     groups.forEach((group, groupIndex) => {
       const block = element("div", "chapter-group");
-      const heading = element("h2", "chapter-subheading", group.title);
-      const links = headingLinks(group.links);
-      if (links) {
-        const head = element("div", "chapter-group-head");
-        head.append(heading, links);
-        block.append(head);
-      } else {
-        block.append(heading);
-      }
+      block.append(element("h2", "chapter-subheading", group.title));
       if (group.records.length && tabbed) {
         block.classList.add("chapter-group--tabs");
         block.append(recordTabs(group, slug + "-" + groupIndex, labels));
