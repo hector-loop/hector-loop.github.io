@@ -1,4 +1,4 @@
-# Loop
+# Hector’s Loop
 
 A personal portfolio, in English and Traditional Chinese (繁體中文).
 

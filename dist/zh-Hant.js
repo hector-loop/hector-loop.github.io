@@ -1,7 +1,7 @@
 "use strict";
 
 window.fieldnotesEditions["zh-Hant"] = {
-  language: "繁體中文", short: "繁中", brand: "Loop", siteTitle: "Loop｜個人作品集",
+  language: "繁體中文", short: "繁中", brand: "Hector’s Loop", siteTitle: "Hector’s Loop｜個人作品集",
   description: "一份關於求學、研究、工作、志願服務與個人生活的個人作品集，用文字、照片和影片記下沿途的經歷。",
   skip: "跳至主要內容", home: "首頁", collection: "主題索引",
   navigation: "主要導覽", languageMenu: "切換語言",

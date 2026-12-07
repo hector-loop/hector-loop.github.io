@@ -1,7 +1,7 @@
 // A translation uses the same keys as the English edition and matching chapter slugs.
 window.fieldnotesEditions = {
   en: {
-    language: "English", short: "EN", brand: "Loop", siteTitle: "Loop — A personal portfolio",
+    language: "English", short: "EN", brand: "Hector’s Loop", siteTitle: "Hector’s Loop — A personal portfolio",
     description: "An illustrated personal portfolio of education, research, work, volunteering, and everyday life.",
     skip: "Skip to content", home: "Overview", collection: "Collection",
     navigation: "Main navigation", languageMenu: "Choose language",
