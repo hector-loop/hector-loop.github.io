@@ -217,18 +217,27 @@ window.fieldnotesChapters = {
       empty: "Personal volunteering and community partnership details are being prepared.",
       fields: { initiative: "Initiative", organization: "Community partner", role: "Role", period: "Dates", contribution: "Contribution", reflection: "Reflection" },
       // Newest first. Copy a record to add another; leave out any field you don't need.
+      // Both records follow one shape: period, title, organization, summary,
+      // initiative and role, then a film or photos, then one link.
       records: [{
         title: "TFRD Welfare Center English introduction",
         organization: "Taiwan Foundation for Rare Disorders",
+        period: "Dec 2025",
+        summary: "An English video tour of TFRD’s Welfare Center, showing its facilities and the thinking behind each space.",
+        initiative: "TFRD Translation Club",
+        role: "On-camera guide",
         blocks: [{
-          type: "youtube", videoId: "eRb6HS6_7lc", start: 427, poster: "media/volunteering-video.jpg",
-          title: "TFRD Welfare Center English introduction", caption: "Long version · playback starts at 7:07",
-          showCaption: false, // hidden for now
+          type: "youtube", videoId: "eRb6HS6_7lc", start: 428, poster: "media/volunteering-video.jpg",
+          title: "TFRD Welfare Center English introduction", caption: "Long version · playback starts at 7:08",
+          showCaption: false, // the link below the film points to YouTube instead
         }],
+        links: [{ href: "https://www.youtube.com/watch?v=eRb6HS6_7lc&t=428s", label: "Watch on YouTube (my part starts at 7:08)" }],
       }, {
         title: "Firefly Story Island I (2): Nana’s Dreamland",
         organization: "Taiwan Foundation for Rare Disorders",
-        summary: "The English edition of a picture book and audiobook in TFRD’s Firefly Story Island series, which introduces children to rare diseases through stories. Published in October 2024.",
+        period: "Oct 2024",
+        summary: "The English edition of a picture book and audiobook in TFRD’s Firefly Story Island series, which introduces children to rare diseases through stories.",
+        initiative: "TFRD Translation Club",
         role: "English audio recording",
         // Photos to come: add { type: "image", src: "media/…", alt: "…", caption: "…" } here.
         blocks: [],

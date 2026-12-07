@@ -194,22 +194,30 @@ window.fieldnotesChapters["zh-Hant"] = {
     recordsTitle: "服務參與", empty: "志願服務經歷與社區合作紀錄待補。",
     fields: { initiative: "服務計畫", organization: "社區合作夥伴", role: "擔任角色", period: "服務期間", contribution: "服務內容", reflection: "心得與反思" },
     // 新的放最前面。要新增一筆就複製一筆修改；用不到的欄位可以省略。
+    // 兩筆的格式一致：時間、標題、單位、說明、服務計畫與角色，接著影片或照片，最後一個連結。
     records: [{
       title: "罕見家園英文簡介",
       organization: "罕見疾病基金會",
+      period: "2025 年 12 月",
+      summary: "罕見疾病基金會的英文導覽影片，介紹罕見家園的設備設施，以及各區的設計理念。",
+      initiative: "罕見翻譯社",
+      role: "出鏡講解",
       blocks: [{
-        type: "youtube", videoId: "eRb6HS6_7lc", start: 427, poster: "media/volunteering-video.jpg",
-        title: "罕見家園 TFRD Welfare Center 英文簡介", caption: "長版｜影片從 7:07 開始播放",
-        showCaption: false, // 暫時隱藏
+        type: "youtube", videoId: "eRb6HS6_7lc", start: 428, poster: "media/volunteering-video.jpg",
+        title: "罕見家園 TFRD Welfare Center 英文簡介", caption: "長版｜影片從 7:08 開始播放",
+        showCaption: false, // 改由影片下方的連結前往 YouTube
       }],
+      links: [{ href: "https://www.youtube.com/watch?v=eRb6HS6_7lc&t=428s", label: "到 YouTube 觀看（我的段落從 7:08 開始）" }],
     }, {
-      title: "Firefly Story Island I (2): Nana’s Dreamland",
+      title: "《螢火蟲故事島 I》第 2 冊：Nana’s Dreamland 英文版",
       organization: "罕見疾病基金會",
-      summary: "罕見疾病基金會《螢火蟲故事島》系列的英文版繪本與有聲書，用故事帶孩子認識罕見疾病。2024 年 10 月出版。",
+      period: "2024 年 10 月",
+      summary: "罕見疾病基金會《螢火蟲故事島》系列的英文版繪本與有聲書，用故事帶孩子認識罕見疾病。",
+      initiative: "罕見翻譯社",
       role: "英文版錄音",
       // 照片待補：在這裡加上 { type: "image", src: "media/…", alt: "…", caption: "…" }。
       blocks: [],
-      links: [{ href: "https://www.tfrd2.org.tw/tfrd_eng/index.php/tfrd3/content/id/25", label: "前往罕病基金會的書籍頁面（英文）" }],
+      links: [{ href: "https://www.tfrd2.org.tw/tfrd_eng/index.php/tfrd3/content/id/25", label: "到罕病基金會網站看書籍介紹（英文）" }],
     }],
   },
   "personal-life": {
