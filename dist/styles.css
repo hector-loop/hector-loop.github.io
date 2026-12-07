@@ -182,14 +182,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .timeline-dot{grid-column:2;grid-row:1;justify-self:center;position:relative;width:1.375rem;height:1.375rem;margin-top:1.3rem;border-radius:50%;background:var(--blue);border:3px solid #fffef9;box-shadow:0 0 0 2px var(--blue)}
 .timeline-year{grid-row:1;margin-top:.8rem;font-family:var(--serif);font-size:2.4rem;line-height:1;letter-spacing:-.02em;color:var(--blue)}
 .timeline-card{grid-row:1}
-.timeline-item:nth-child(odd) .timeline-card{grid-column:1;text-align:right}
+.timeline-item:nth-child(odd) .timeline-card{grid-column:1}
 .timeline-item:nth-child(odd) .timeline-year{grid-column:3}
 .timeline-item:nth-child(even) .timeline-card{grid-column:3}
 .timeline-item:nth-child(even) .timeline-year{grid-column:1;text-align:right}
-.timeline-item:nth-child(odd) .timeline-card .chapter-resource{margin:.8rem 0 0 1rem}
 .record-points{margin:.9rem 0 0;padding-left:1.2rem;line-height:1.6}
 .record-points li+li{margin-top:.45rem}
-.timeline-item:nth-child(odd) .record-points{padding-left:0;list-style-position:inside}
 /* Tabs layout (chapter.layout: "tabs"): short labels on the left, one open record on the right */
 .chapter-body--wide .chapter-group--tabs+.chapter-group--tabs{margin-top:4rem}
 .tabs{display:grid;grid-template-columns:minmax(10rem,17rem) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
@@ -234,9 +232,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
   .timeline-item{grid-template-columns:1.375rem minmax(0,1fr);column-gap:1.1rem;row-gap:.45rem}
   .timeline .timeline-item:nth-child(n) .timeline-dot{grid-column:1;grid-row:1;margin-top:.2rem}
   .timeline .timeline-item:nth-child(n) .timeline-year{grid-column:2;grid-row:1;margin-top:0;font-size:1.9rem;text-align:left}
-  .timeline .timeline-item:nth-child(n) .timeline-card{grid-column:2;grid-row:2;text-align:left}
-  .timeline .timeline-item:nth-child(n) .chapter-resource{margin:.8rem 1rem 0 0}
-  .timeline .timeline-item:nth-child(n) .record-points{padding-left:1.2rem;list-style-position:outside}
+  .timeline .timeline-item:nth-child(n) .timeline-card{grid-column:2;grid-row:2}
   .chapter-body--wide .chapter-group--tabs+.chapter-group--tabs{margin-top:3rem}
   .tabs{grid-template-columns:minmax(0,1fr);gap:1.4rem}
   .tabs-list{flex-direction:row;overflow-x:auto;border-left:0;box-shadow:inset 0 -2px var(--rule);scrollbar-width:none}
