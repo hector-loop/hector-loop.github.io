@@ -1,0 +1,185 @@
+"use strict";
+
+window.fieldnotesEditions["zh-Hant"] = {
+  language: "繁體中文", short: "繁中", brand: "Fieldnotes", siteTitle: "Fieldnotes｜我的田野筆記",
+  description: "一本關於求學、研究、工作、志願服務與個人生活的個人筆記，用文字、照片和影片記下沿途的經歷。",
+  skip: "跳至主要內容", home: "首頁", collection: "主題索引",
+  navigation: "主要導覽", languageMenu: "切換語言",
+  tagline: "個人作品集", heroTitle: "我的", heroEmphasis: "田野筆記",
+  intro: "這裡記下我的學習與工作、和社區夥伴一起參與的事，也收著日常生活裡想留下的片刻。",
+  browse: "瀏覽主題", photoTitle: "山與海的交界",
+  photoAlt: "薄霧中，層層青山沿著海岸向遠方延伸，山腳下是湛藍的海面。",
+  enlarge: "放大海岸照片", close: "關閉", collectionLabel: "依主題瀏覽",
+  collectionTitle: "主題索引", layout: "主題顯示方式", grid: "以格狀顯示", list: "以清單顯示",
+  photoCredit: "示意圖像，由 AI 生成", restart: "回到首頁",
+  footer: "一本個人田野筆記。",
+};
+
+window.fieldnotesChapterLabels["zh-Hant"] = {
+  back: "返回主題索引", imageCredit: "AI 生成示意圖",
+  notebook: "照片與影片", photo: "照片", enlarge: "放大照片", play: "播放影片",
+  externalVideo: "在 YouTube 觀看", video: "YouTube 影片", resource: "查看相關資料",
+};
+
+window.fieldnotesChapters["zh-Hant"] = {
+  "education-research": {
+    title: "學歷與研究", summary: "從修過的課、追問的研究問題，到後來發表的論文。",
+    intro: "從課堂上讀過的科目、課堂裡浮現的問題，到後來寫成的論文，回看一路的求學與研究。",
+    image: "media/education.jpg", alt: "陽光灑進大學圖書館，照亮閱覽室的長桌與書架。", caption: "閱覽室一景", coverLabel: "圖書館",
+    media: [{
+      id: "desk", label: "研究桌", type: "image", src: "media/research.jpg",
+      alt: "一支筆擱在攤開的研究筆記本上，紙頁間寫滿註記與圖解。", caption: "研究桌上的筆記", credit: "AI 生成示意圖",
+    }, {
+      id: "film", label: "影片", type: "youtube", videoId: "v3dO7PhYas4", poster: "media/oceans-video.jpg",
+      title: "從太空看海洋", caption: "外部影片｜NASA 戈達德太空飛行中心",
+      notes: ["在《Our Oceans from Space》中，NASA 戈達德太空飛行中心帶我們從太空俯瞰海洋，看看科學家如何運用衛星觀測海洋。"],
+      source: "https://science.nasa.gov/svs/our-oceans-from-space-101/", sourceLabel: "NASA 影片介紹",
+    }],
+    showIntro: false, // 暫時隱藏
+    showMedia: false, // 暫時隱藏
+    showEssay: false, // 暫時隱藏
+    essayTitle: "從課綱到論文",
+    essay: [
+      "課程名稱讓人知道這門課讀了些什麼。至於哪些想法真正留了下來，線索有時在書頁邊的一句註記，有時在期末專題反覆追問的那個問題裡。有時，那個問題後來就成了一篇論文想回答的事。",
+      "初讀這裡的論文，可以先找出作者想回答的問題，再挑一張圖、一段文字，或一項改變作者看法的觀察，順著證據讀下去。想再深入一些，可以循著引用資料回到論文原文。"
+    ],
+    // "tabs"：每組資料以分頁呈現。分頁名稱取自 tab，沒有時依序用 institution、organization、title。
+    layout: "tabs",
+    // 範本用的示意資料，請換成自己的資料，新的放最前面。
+    groups: [{
+      title: "學位與學程", empty: "就讀學校與學位資料待補。",
+      fields: { institution: "學校", degree: "學位", subject: "主修領域", period: "修業期間", project: "學位論文或畢業專題" },
+      records: [{
+        title: "海洋生態學碩士",
+        institution: "西溪大學",
+        period: "2019 – 2021",
+        points: ["比較三處海灣的海草床在連續颱風後的復原速度。", "規劃並帶領跨三個季節的潛水調查。"],
+        project: "海草床在連續颱風後的復原",
+      }, {
+        title: "環境科學學士",
+        institution: "湖畔學院",
+        period: "2015 – 2019",
+        points: ["修習生態統計與地理資訊系統。", "在系上的野外生態營擔任兩年助教。"],
+        project: "以空拍照片估算都市樹冠覆蓋率",
+      }, {
+        title: "科學潛水證照",
+        institution: "港灣潛水學院",
+        period: "2018",
+        points: ["完成水下樣線調查、採樣與潛水安全訓練。"],
+      }],
+    }, {
+      title: "精選著作", empty: "論文書目與原文連結待補。",
+      fields: { authors: "作者", venue: "期刊或研討會", year: "發表年份", publicationType: "發表類型", doi: "DOI" },
+      records: [{
+        tab: "海草復原・2022",
+        title: "海草床在連續颱風後的復原過程",
+        year: "2022",
+        summary: "在三處海灣追蹤四年，發現底質穩定度比颱風強度更能預測復原速度。",
+        authors: "陳安、R. Patel、M. Okafor",
+        venue: "海岸生態學報",
+        publicationType: "期刊論文",
+      }, {
+        tab: "樹冠估算・2020",
+        title: "以低成本空拍照片估算都市樹冠覆蓋率",
+        year: "2020",
+        summary: "以手機等級相機拍攝的空拍影像訓練分類模型，準確度接近商用衛星影像。",
+        authors: "陳安、L. Moreau",
+        venue: "都市遙測研討會論文集",
+        publicationType: "研討會論文",
+      }],
+    }],
+  },
+  work: {
+    title: "工作經歷", summary: "透過專案裡的選擇與分工，認識每個職務的實際工作。",
+    intro: "從團隊遇到的問題，到推動專案前進的幾個決定，這些細節讓一份工作的面貌更清楚。",
+    image: "media/work.jpg", alt: "窗外的自然光照進工作室，灑在書桌和座椅上。", caption: "工作室一角",
+    showIntro: false, // 暫時隱藏
+    showMediaLabel: false, // 暫時隱藏
+    showEssay: false, // 暫時隱藏
+    essayTitle: "職稱背後的工作",
+    essay: [
+      "職稱交代了一個人在專案中的位置。一份需求說明、一張初稿，或是資源有限時做的取捨，則能讓人看見工作實際如何進行。",
+      "寫下專案的來龍去脈時，也值得交代哪些部分由我負責，哪些成果來自團隊合作，讓每個人的付出都有跡可循。"
+    ],
+    recordsTitle: "職務與專案", empty: "任職單位、職務與專案資料待補。",
+    // "timeline"：經歷排在中央時間軸上，卡片左右交錯。圓點旁的年份取自 year，
+    // 沒有 year 時取 period 裡第一個四位數字。
+    layout: "timeline",
+    fields: { role: "職務", organization: "任職單位", period: "任職期間", team: "團隊", contribution: "負責項目", outcome: "成果" },
+    // 範本用的示意資料，請換成自己的經歷，新的放最前面。
+    records: [{
+      title: "產品設計主管",
+      organization: "港松設計工作室",
+      period: "2023 – 至今",
+      summary: "負責一款田野調查 App 的設計，服務小型保育團隊，從第一輪訪談一路做到正式上線。",
+      team: "設計與工程共五人",
+      outcome: "上線第一年有三個合作單位採用",
+    }, {
+      title: "產品設計師",
+      organization: "流明實驗室",
+      period: "2020 – 2023",
+      summary: "重新設計排程工具的新手引導流程，並建立團隊第一套共用元件庫。",
+      outcome: "新手引導從七個步驟縮減為三個",
+    }, {
+      title: "使用者研究員",
+      organization: "城市圖書館聯盟",
+      period: "2018 – 2020",
+      summary: "透過訪談與易用性測試，規劃橫跨十二間分館的新版館藏搜尋。",
+    }, {
+      title: "初階設計師",
+      organization: "北原印刷",
+      period: "2016 – 2018",
+      summary: "為在地博物館與藝術節設計海報、導覽手冊與指標系統。",
+    }],
+  },
+  volunteering: {
+    title: "志願服務", summary: "記下社區關心的事，以及夥伴們一起投入的行動。",
+    intro: "一段服務經驗，往往始於在地居民提出的需求，以及願意聚在一起回應這個需求的人。",
+    image: "media/volunteering.jpg", alt: "一雙戴著手套的手，在園圃裡捧著一株幼苗。", caption: "園圃裡的一雙手",
+    showMedia: false,
+    showIntro: false, // 暫時隱藏
+    showEssay: false, // 暫時隱藏
+    essayTitle: "先聽社區怎麼說",
+    essay: [
+      "寫下一次服務經驗，可以先聽聽社區最關心什麼。是誰最早注意到這個需求？居民希望得到什麼樣的協助？",
+      "了解這些背景，就能看見每件小事在整體行動中的作用。回顧時，也值得記下參與者從中學到什麼，以及社區決定繼續做哪些事。"
+    ],
+    recordsTitle: "服務參與", empty: "志願服務經歷與社區合作紀錄待補。",
+    fields: { initiative: "服務計畫", organization: "社區合作夥伴", role: "擔任角色", period: "服務期間", contribution: "服務內容", reflection: "心得與反思" },
+    // 新的放最前面。要新增一筆就複製一筆修改；用不到的欄位可以省略。
+    records: [{
+      title: "罕見家園英文簡介",
+      organization: "罕見疾病基金會",
+      blocks: [{
+        type: "youtube", videoId: "eRb6HS6_7lc", start: 427, poster: "media/volunteering-video.jpg",
+        title: "罕見家園 TFRD Welfare Center 英文簡介", caption: "長版｜影片從 7:07 開始播放",
+        showCaption: false, // 暫時隱藏
+      }],
+    }],
+  },
+  "personal-life": {
+    title: "個人生活", summary: "日常的片刻、路過的風景，還有那些想記住的小事。",
+    intro: "從咖啡館靠窗的一角，到沿著海岸望去的山稜，這裡收著課業與工作之外的生活筆記。",
+    image: "media/personal-life.jpg", alt: "陽光灑在咖啡館的木桌上，桌上放著咖啡、隨身筆記本和小相機。",
+    caption: "靠窗的座位", coverLabel: "咖啡館",
+    showIntro: false, // 簡介改放在封面照片下方
+    showMediaLabel: false, // 暫時隱藏
+    coverNotes: ["從咖啡館靠窗的一角，到沿著海岸望去的山稜，這裡收著課業與工作之外的生活筆記。"],
+    media: [{
+      id: "coast", label: "海岸", type: "image", src: "media/hero.jpg",
+      alt: "薄霧中，層層青山沿著海岸向遠方延伸，山腳下是湛藍的海面。",
+      caption: "山與海的交界", credit: "示意圖像，由 AI 生成",
+      notes: [
+        "沿著山稜從左往右看，近處山坡的草木和陰影清晰可見。視線漸漸移向遠方，一層層山勢變得柔和，最遠的岬角幾乎融進天色裡。",
+        "再沿著海岸線往回看。山腳的轉折、前景的草葉，這些第一眼容易略過的細節，這時就浮現了出來。"
+      ],
+    }],
+    showEssay: false, // 暫時隱藏
+    showRecords: false, // 暫時隱藏
+    essayTitle: "把片刻留下來",
+    essay: ["照片能留住落在桌面上的光，或遠處山稜的輪廓。在旁邊寫幾句，就能把畫面外的事也留下來，像是當時聽到的聲音、閃過的念頭，或第一眼吸引自己停下來看的細節。"],
+    recordsTitle: "日常手記", empty: "個人故事與生活照片待補。",
+    fields: { place: "地點", subject: "主題", reflection: "隨筆" },
+    records: [],
+  },
+};

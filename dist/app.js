@@ -1,0 +1,161 @@
+"use strict";
+
+(() => {
+  const editions = window.fieldnotesEditions;
+  const chapters = window.fieldnotesChapters;
+  const query = new URLSearchParams(location.search);
+  const requestedLang = query.get("lang") || "en";
+  const available = key => Object.hasOwn(editions, key) && Object.hasOwn(chapters, key);
+  const locale = available(requestedLang) ? requestedLang : "en";
+  const ui = editions[locale];
+  const themes = chapters[locale];
+  document.documentElement.lang = locale;
+
+  const icons = {
+    book: '<path d="M3 4.5c3.6-.7 6.4.2 9 2.2 2.6-2 5.4-2.9 9-2.2v14c-3.5-.6-6.4.2-9 2.3-2.6-2.1-5.5-2.9-9-2.3z"/><path d="M12 6.7v14M6 8c1.2 0 2.3.4 3.5 1m-3.5 2.2c1.2 0 2.3.3 3.5 1"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.1" ry="9"/><path d="M3 12h18"/>',
+    down: '<path d="m7 10 5 5 5-5"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    list: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>',
+    camera: '<path d="m8 6 1.5-2h5L16 6h4a1 1 0 0 1 1 1v12H3V7a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="3.5"/>',
+    expand: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
+    "education-research": '<path d="m2 9 10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M21 10v6"/>',
+    work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12c6 3 12 3 18 0M10 13v3h4v-3"/>',
+    volunteering: '<path d="M12 21V11m0 5C5 16 3 12 3 7c5 0 9 2 9 9zm0-5C12 5 16 3 21 3c0 5-3 9-9 9"/>',
+    "personal-life": '<path d="M4 10h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11h2a3 3 0 0 1 0 6h-3M7 6V3m4 3V3M3 21h16"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    check: '<path d="m4 12 5 5L20 6"/>'
+  };
+  const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
+  const esc = value => String(value).replace(/[&<>"']/g, character => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[character]);
+  const main = document.getElementById("main");
+  const viewer = document.getElementById("viewer");
+  let layout = query.get("view") === "list" ? "list" : "grid";
+  let atHome = false;
+  const navItems = [["overview", ui.home], ["collection", ui.collection]];
+  const brand = '<span class="brand-icon">' + icon("book") + '</span><span>' + esc(ui.brand) + '</span>';
+
+  function editionURL(key) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", key);
+    if (layout === "list") url.searchParams.set("view", layout);
+    else url.searchParams.delete("view");
+    return url.href;
+  }
+  const languageRows = window.fieldnotesLanguages.filter(language => available(language.key)).map(language => {
+    const key = esc(language.key);
+    return '<a class="lang-option" href="' + esc(editionURL(language.key)) + '" hreflang="' + key + '" data-edition="' + key + '"' + (language.key === locale ? ' aria-current="true"' : '') + '><span lang="' + key + '">' + esc(language.name) + '</span>' + (language.key === locale ? icon("check") : '') + '</a>';
+  }).join("");
+  document.getElementById("skip").textContent = ui.skip;
+  document.getElementById("masthead").innerHTML = '<div class="shell mast-inner"><a class="brand" href="#overview">' + brand + '</a><nav class="primary-nav" aria-label="' + esc(ui.navigation) + '">' + navItems.map(([id, name]) => '<a href="#' + id + '" data-nav="' + id + '">' + esc(name) + '</a>').join("") + '</nav><details class="language"><summary aria-label="' + esc(ui.languageMenu) + '"><span>' + icon("globe") + esc(ui.short) + icon("down") + '</span></summary><div class="language-options">' + languageRows + '</div></details></div>';
+  document.getElementById("footer").innerHTML = '<div class="shell footer-inner"><a class="brand" href="#overview">' + brand + '</a><span>' + esc(ui.footer) + '</span><a href="#overview">' + esc(ui.restart) + '</a></div>';
+  function refreshEditionLinks() {
+    document.querySelectorAll("[data-edition]").forEach(link => {
+      link.href = editionURL(link.dataset.edition);
+    });
+  }
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".language")) document.querySelector(".language").open = false;
+  });
+  document.addEventListener("keydown", event => {
+    const menu = document.querySelector(".language");
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+
+  function showPhoto(button) {
+    const image = button.querySelector("img") || document.querySelector(".hero-photo img");
+    const title = button.dataset.title || ui.photoTitle;
+    const credit = button.dataset.credit ?? ui.photoCredit;
+    viewer.innerHTML = '<div class="viewer-inner"><button class="icon-button viewer-close" aria-label="' + esc(ui.close) + '">' + icon("close") + '</button><img src="' + esc(image.src) + '" alt="' + esc(image.alt) + '"><div class="viewer-caption"><h2 id="viewer-title">' + esc(title) + '</h2><p>' + esc(credit) + '</p></div></div>';
+    viewer.querySelector("button").onclick = () => viewer.close();
+    viewer.showModal();
+  }
+  viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener("close", () => viewer.replaceChildren());
+
+  function renderCards() {
+    const cards = document.getElementById("theme-cards");
+    cards.className = "theme-cards " + layout;
+    cards.innerHTML = Object.entries(themes).map(([slug, chapter]) => '<a class="theme-card" href="#chapter/' + esc(slug) + '"><div class="card-photo"><img src="' + esc(chapter.image) + '" alt="' + esc(chapter.alt) + '"></div><div class="card-text"><span class="theme-icon">' + icon(slug) + '</span><h3>' + esc(chapter.title) + '</h3><p>' + esc(chapter.summary) + '</p></div></a>').join("");
+    document.querySelectorAll("[data-layout]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.layout === layout)));
+  }
+
+  function home() {
+    main.className = "";
+    main.innerHTML = '<section class="hero shell" id="overview" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="blue-line"></span>' + esc(ui.tagline) + '</p><h1 id="hero-title">' + esc(ui.heroTitle) + '<br><em>' + esc(ui.heroEmphasis) + '</em></h1><p class="intro">' + esc(ui.intro) + '</p><a href="#collection" class="browse-button">' + icon("grid") + esc(ui.browse) + '</a></div><div class="photo-mount"><div class="graph-paper" aria-hidden="true"></div><figure class="hero-print"><span class="tape" aria-hidden="true"></span><button data-enlarge class="hero-photo" aria-label="' + esc(ui.enlarge) + '"><img src="media/hero.jpg" fetchpriority="high" width="1536" height="1024" alt="' + esc(ui.photoAlt) + '"></button><figcaption><span>' + icon("camera") + esc(ui.photoTitle) + '</span><button class="expand-photo" data-enlarge aria-label="' + esc(ui.enlarge) + '">' + icon("expand") + '</button></figcaption></figure></div></section>' +
+    '<section class="collection framed" id="collection" aria-labelledby="collection-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">' + esc(ui.collectionLabel) + '</p><h2 id="collection-title">' + esc(ui.collectionTitle) + '</h2></div><div class="layout-switch" role="group" aria-label="' + esc(ui.layout) + '">' + ["grid","list"].map(key => '<button class="icon-button" data-layout="' + key + '" title="' + esc(ui[key]) + '" aria-label="' + esc(ui[key]) + '">' + icon(key) + '</button>').join("") + '</div></div><div id="theme-cards"></div></div></section>';
+    renderCards();
+    atHome = true;
+  }
+
+  main.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.hasAttribute("data-enlarge")) showPhoto(button);
+    if (button.dataset.layout) { layout = button.dataset.layout; renderCards(); refreshEditionLinks(); }
+  });
+
+  function markNav(active) {
+    document.querySelectorAll("[data-nav]").forEach(link => {
+      if (link.dataset.nav === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function syncMediaSelection() {
+    const url = new URL(location.href);
+    const selected = main.querySelector(".chapter-notebook")?.dataset.selection;
+    if (selected && selected !== "photo") url.searchParams.set("media", selected);
+    else url.searchParams.delete("media");
+    if (url.href !== location.href) history.replaceState(history.state, "", url.href);
+    refreshEditionLinks();
+  }
+  function route(initial) {
+    const url = new URL(location.href);
+    if (url.hash === "#media") {
+      const film = url.searchParams.get("media") === "film";
+      url.hash = film ? "chapter/education-research" : "chapter/personal-life";
+      url.searchParams.set("media", film ? "film" : "coast");
+      history.replaceState(history.state, "", url.href);
+    }
+    if (["#chapter/education", "#chapter/research"].includes(url.hash)) {
+      url.hash = "chapter/education-research";
+      history.replaceState(history.state, "", url.href);
+    }
+    const hash = url.hash.slice(1);
+    const slug = hash.startsWith("chapter/") && hash.slice(8);
+    if (slug && Object.hasOwn(themes, slug)) {
+      main.className = "chapter-page shell";
+      main.replaceChildren(window.renderChapter(slug, locale, ui, url.searchParams.get("media")));
+      syncMediaSelection();
+      atHome = false;
+      markNav("collection");
+      document.title = themes[slug].title + " — " + ui.brand;
+      document.querySelector('meta[name="description"]').content = themes[slug].intro;
+      const selection = main.querySelector(".chapter-notebook")?.dataset.selection;
+      const target = selection && selection !== "photo" && document.getElementById("media-" + selection);
+      if (target) target.scrollIntoView({block: "start"});
+      else window.scrollTo(0, 0);
+      if (!initial) main.querySelector("h1").focus({preventScroll:true});
+      return;
+    }
+    if (!atHome) home();
+    syncMediaSelection();
+    document.title = ui.siteTitle;
+    document.querySelector('meta[name="description"]').content = ui.description;
+    const target = ["overview", "collection", "main"].includes(hash) ? hash : "overview";
+    markNav(target === "main" ? "overview" : target);
+    const section = document.getElementById(target);
+    if (target === "overview" || target === "main") window.scrollTo(0, 0);
+    else section.scrollIntoView();
+    if (!initial) {
+      const heading = section.querySelector("h1, h2") || section;
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+  }
+  window.addEventListener("hashchange", () => route(false));
+  route(true);
+})();
