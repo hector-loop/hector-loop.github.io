@@ -115,7 +115,9 @@ window.fieldnotesChapters["zh-Hant"] = {
       "職稱交代了一個人在專案中的位置。一份需求說明、一張初稿，或是資源有限時做的取捨，則能讓人看見工作實際如何進行。",
       "寫下專案的來龍去脈時，也值得交代哪些部分由我負責，哪些成果來自團隊合作，讓每個人的付出都有跡可循。"
     ],
-    recordsTitle: "職務與專案", empty: "任職單位、職務與專案資料待補。",
+    recordsTitle: "職務與專案",
+    recordsLinks: [{ href: "https://www.linkedin.com/in/hector-mao/", label: "Hector Mao 的 LinkedIn 個人檔案", icon: "linkedin", rel: "me" }],
+    empty: "任職單位、職務與專案資料待補。",
     // "timeline"：經歷排在中央時間軸上，卡片左右交錯。圓點旁的年份取自 year，
     // 沒有 year 時取 period 裡第一個四位數字。
     layout: "timeline",
