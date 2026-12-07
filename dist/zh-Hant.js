@@ -1,18 +1,18 @@
 "use strict";
 
 window.fieldnotesEditions["zh-Hant"] = {
-  language: "繁體中文", short: "繁中", brand: "Fieldnotes", siteTitle: "Fieldnotes｜我的田野筆記",
-  description: "一本關於求學、研究、工作、志願服務與個人生活的個人筆記，用文字、照片和影片記下沿途的經歷。",
+  language: "繁體中文", short: "繁中", brand: "Loop", siteTitle: "Loop｜個人作品集",
+  description: "一份關於求學、研究、工作、志願服務與個人生活的個人作品集，用文字、照片和影片記下沿途的經歷。",
   skip: "跳至主要內容", home: "首頁", collection: "主題索引",
   navigation: "主要導覽", languageMenu: "切換語言",
-  tagline: "個人作品集", heroTitle: "我的", heroEmphasis: "田野筆記",
+  tagline: "個人作品集", heroTitle: "繞一圈，", heroEmphasis: "再出發",
   intro: "這裡記下我的學習與工作、和社區夥伴一起參與的事，也收著日常生活裡想留下的片刻。",
   browse: "瀏覽主題", photoTitle: "山與海的交界",
   photoAlt: "薄霧中，層層青山沿著海岸向遠方延伸，山腳下是湛藍的海面。",
   enlarge: "放大海岸照片", close: "關閉", collectionLabel: "依主題瀏覽",
   collectionTitle: "主題索引", layout: "主題顯示方式", grid: "以格狀顯示", list: "以清單顯示",
   photoCredit: "示意圖像，由 AI 生成", restart: "回到首頁",
-  footer: "一本個人田野筆記。",
+  footer: "一圈一圈，往前走。",
 };
 
 window.fieldnotesChapterLabels["zh-Hant"] = {

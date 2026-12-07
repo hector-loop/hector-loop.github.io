@@ -1,18 +1,18 @@
 // A translation uses the same keys as the English edition and matching chapter slugs.
 window.fieldnotesEditions = {
   en: {
-    language: "English", short: "EN", brand: "Fieldnotes", siteTitle: "Fieldnotes — A personal field guide",
-    description: "An illustrated personal field guide to education, research, work, volunteering, and everyday life.",
+    language: "English", short: "EN", brand: "Loop", siteTitle: "Loop — A personal portfolio",
+    description: "An illustrated personal portfolio of education, research, work, volunteering, and everyday life.",
     skip: "Skip to content", home: "Overview", collection: "Collection",
     navigation: "Main navigation", languageMenu: "Choose language",
-    tagline: "Personal portfolio", heroTitle: "A life in", heroEmphasis: "fieldnotes.",
+    tagline: "Personal portfolio", heroTitle: "A life in", heroEmphasis: "loops.",
     intro: "Notes on what I’m learning, the work I do, the communities I’m part of, and the moments in between.",
     browse: "Explore the collection", photoTitle: "Where mountains meet the sea",
     photoAlt: "Layered green mountains descend into a blue sea beneath a hazy sky.",
     enlarge: "Enlarge coastal photograph", close: "Close", collectionLabel: "Browse by theme",
     collectionTitle: "The collection", layout: "Collection layout", grid: "Grid view", list: "List view",
     photoCredit: "Illustrative image · AI-generated", restart: "Back to overview",
-    footer: "A personal field guide.",
+    footer: "One loop at a time.",
   }
 };
 window.fieldnotesLanguages = [

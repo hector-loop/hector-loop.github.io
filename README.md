@@ -1,6 +1,6 @@
-# Fieldnotes
+# Loop
 
-A personal field guide, in English and Traditional Chinese (繁體中文).
+A personal portfolio, in English and Traditional Chinese (繁體中文).
 
 The site is plain static files in `dist/`, with no build step.
 
