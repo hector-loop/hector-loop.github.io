@@ -225,6 +225,14 @@ window.fieldnotesChapters = {
           title: "TFRD Welfare Center English introduction", caption: "Long version · playback starts at 7:07",
           showCaption: false, // hidden for now
         }],
+      }, {
+        title: "Firefly Story Island I (2): Nana’s Dreamland",
+        organization: "Taiwan Foundation for Rare Disorders",
+        summary: "The English edition of a picture book and audiobook in TFRD’s Firefly Story Island series, which introduces children to rare diseases through stories. Published in October 2024.",
+        role: "English audio recording",
+        // Photos to come: add { type: "image", src: "media/…", alt: "…", caption: "…" } here.
+        blocks: [],
+        links: [{ href: "https://www.tfrd2.org.tw/tfrd_eng/index.php/tfrd3/content/id/25", label: "View the book on TFRD’s site" }],
       }],
     },
     "personal-life": {

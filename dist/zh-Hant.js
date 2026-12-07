@@ -202,6 +202,14 @@ window.fieldnotesChapters["zh-Hant"] = {
         title: "罕見家園 TFRD Welfare Center 英文簡介", caption: "長版｜影片從 7:07 開始播放",
         showCaption: false, // 暫時隱藏
       }],
+    }, {
+      title: "Firefly Story Island I (2): Nana’s Dreamland",
+      organization: "罕見疾病基金會",
+      summary: "罕見疾病基金會《螢火蟲故事島》系列的英文版繪本與有聲書，用故事帶孩子認識罕見疾病。2024 年 10 月出版。",
+      role: "英文版錄音",
+      // 照片待補：在這裡加上 { type: "image", src: "media/…", alt: "…", caption: "…" }。
+      blocks: [],
+      links: [{ href: "https://www.tfrd2.org.tw/tfrd_eng/index.php/tfrd3/content/id/25", label: "前往罕病基金會的書籍頁面（英文）" }],
     }],
   },
   "personal-life": {
