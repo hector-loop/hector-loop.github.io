@@ -233,6 +233,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     image: "media/evening-mountains.jpg", alt: "藍天白雲下，青山腳邊有一棟帶戶外座位的平房和幾棵椰子樹，前方是一片剛割過的草地。",
     caption: "望山", coverLabel: "山",
     showIntro: false, // 簡介改放在封面照片下方
+    showMedia: false, // 暫時隱藏
     showMediaLabel: false, // 暫時隱藏
     coverNotes: ["從山腳下的草地，到傍晚的海邊，這裡收著課業與工作之外的生活筆記。"],
     media: [{

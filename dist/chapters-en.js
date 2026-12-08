@@ -258,6 +258,7 @@ window.fieldnotesChapters = {
       image: "media/evening-mountains.jpg", alt: "Green mountains rise behind a low building with outdoor seating and a few palm trees, beyond a freshly mown field under a blue sky with white clouds.",
       caption: "Toward the mountains", coverLabel: "Mountains",
       showIntro: false, // the intro is shown under the cover photo instead
+      showMedia: false, // hidden for now
       showMediaLabel: false, // hidden for now
       coverNotes: ["A notebook for life outside work and study, from a field below the mountains to the sea at dusk."],
       media: [{
