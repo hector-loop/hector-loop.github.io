@@ -55,7 +55,8 @@ window.fieldnotesChapters = {
       // "tabs" lists each group's records as tabs beside one open record. A tab's
       // label is `tab`, or else the record's institution, organization or title.
       layout: "tabs",
-      // Newest first.
+      // Newest first. In Programs & degrees, degrees come before other programs,
+      // so the first tab, the one open by default, is the latest degree.
       groups: [{
         title: "Programs & degrees",
         empty: "Personal degree and institution details are being prepared.",
@@ -74,6 +75,13 @@ window.fieldnotesChapters = {
           institution: "National Cheng Kung University",
           period: "Aug 2004 – Jul 2009",
           location: "Tainan, Taiwan",
+        }, {
+          tab: "Intensive English Institute",
+          title: "Intensive English Program",
+          institution: "University of Illinois Urbana-Champaign",
+          period: "Oct 2017 – Sep 2018",
+          location: "Champaign, Illinois, USA",
+          points: ["Studied academic English at the advanced level: reading, research-paper writing, listening, speaking and formal presentations."],
         }],
       }, {
         title: "Selected publications",

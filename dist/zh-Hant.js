@@ -48,7 +48,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     ],
     // "tabs"：每組資料以分頁呈現。分頁名稱取自 tab，沒有時依序用 institution、organization、title。
     layout: "tabs",
-    // 新的放最前面。
+    // 新的放最前面。學位與學程中，學位排在其他學程之前，讓預設打開的第一個分頁是最近的學位。
     groups: [{
       title: "學位與學程", empty: "就讀學校與學位資料待補。",
       fields: { institution: "學校", degree: "學位", subject: "主修領域", period: "修業期間", location: "地點", project: "學位論文或畢業專題" },
@@ -63,6 +63,13 @@ window.fieldnotesChapters["zh-Hant"] = {
         institution: "國立成功大學",
         period: "2004 年 8 月 – 2009 年 7 月",
         location: "臺南",
+      }, {
+        tab: "Intensive English Institute",
+        title: "密集英語課程",
+        institution: "伊利諾大學香檳分校",
+        period: "2017 年 10 月 – 2018 年 9 月",
+        location: "美國伊利諾州香檳",
+        points: ["在進階程度的班級進修學術英語，包括閱讀、研究論文寫作、聽說和正式簡報。"],
       }],
     }, {
       title: "精選著作", empty: "論文書目與原文連結待補。",
