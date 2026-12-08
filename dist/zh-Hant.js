@@ -64,7 +64,7 @@ window.fieldnotesChapters["zh-Hant"] = {
         period: "2004 年 8 月 – 2009 年 7 月",
         location: "臺南",
       }, {
-        tab: "Intensive English Institute",
+        tab: "強化英語學院",
         title: "密集英語課程",
         institution: "伊利諾大學香檳分校",
         period: "2017 年 10 月 – 2018 年 9 月",
