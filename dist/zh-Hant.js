@@ -118,7 +118,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     intro: "從團隊遇到的問題，到推動專案前進的幾個決定，這些細節讓一份工作的面貌更清楚。",
     image: "media/work.jpg", alt: "窗外的自然光照進工作室，灑在書桌和座椅上。", caption: "工作室一角",
     showIntro: false, // 暫時隱藏
-    showMediaLabel: false, // 暫時隱藏
+    showMedia: false, // 照片只當首頁卡片封面
     showEssay: false, // 暫時隱藏
     essayTitle: "職稱背後的工作",
     essay: [

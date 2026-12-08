@@ -134,7 +134,7 @@ window.fieldnotesChapters = {
       alt: "Natural light falling across a studio workspace",
       caption: "A place to work",
       showIntro: false, // hidden for now
-      showMediaLabel: false, // hidden for now
+      showMedia: false, // image is used only as the collection card cover
       showEssay: false, // hidden for now
       essayTitle: "The work behind a role",
       essay: [
