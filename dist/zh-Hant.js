@@ -64,7 +64,7 @@ window.fieldnotesChapters["zh-Hant"] = {
         period: "2004 年 8 月 – 2009 年 7 月",
         location: "臺南",
       }, {
-        tab: "密集英語學院",
+        tab: "University of Illinois Urbana-Champaign",
         title: "密集英語課程",
         institution: "伊利諾大學香檳分校",
         period: "2017 年 10 月 – 2018 年 9 月",
