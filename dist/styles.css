@@ -140,7 +140,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .notebook-item-title{font-size:1.3rem;line-height:1.25;color:var(--ink);margin-bottom:.2rem}
 .notebook-panel .film-poster img,.notebook-panel .chapter-player{aspect-ratio:16/9}
 .notebook-panel .chapter-video{margin-top:0;background:#fffef9;padding:.55rem;border:1px solid var(--rule)}
-.chapter-cover{background:#fffef9;padding:.55rem;border:1px solid var(--rule)}
+.chapter-cover{margin:0}
 .chapter-cover img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .chapter-caption{padding:.5rem .1rem .08rem}
 .chapter-body{margin-top:3rem;border-top:1px solid var(--rule);padding-top:2.5rem;display:grid;grid-template-columns:.93fr 1.07fr;gap:clamp(2rem,5vw,6rem)}
