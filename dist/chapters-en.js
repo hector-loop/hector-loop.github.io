@@ -76,7 +76,7 @@ window.fieldnotesChapters = {
           period: "Aug 2004 – Jul 2009",
           location: "Tainan, Taiwan",
         }, {
-          tab: "Intensive English Institute",
+          tab: "University of Illinois Urbana-Champaign",
           title: "Intensive English Program",
           institution: "University of Illinois Urbana-Champaign",
           period: "Oct 2017 – Sep 2018",
