@@ -7,11 +7,11 @@ window.fieldnotesEditions["zh-Hant"] = {
   navigation: "主要導覽", languageMenu: "切換語言",
   tagline: "個人作品集", heroTitle: "繞一圈，", heroEmphasis: "再出發",
   intro: "這裡記下我的學習與工作、和社區夥伴一起參與的事，也收著日常生活裡想留下的片刻。",
-  browse: "瀏覽主題", photoTitle: "山與海的交界",
-  photoAlt: "薄霧中，層層青山沿著海岸向遠方延伸，山腳下是湛藍的海面。",
+  browse: "瀏覽主題", photoTitle: "傍晚的海岸",
+  photoAlt: "傍晚的海邊，一棵椰子樹襯著粉色的雲和淡藍的天空，樹後是平靜的海面，前景是一片低矮的灌木。",
   enlarge: "放大海岸照片", close: "關閉", collectionLabel: "依主題瀏覽",
   collectionTitle: "主題索引", layout: "主題顯示方式", grid: "以格狀顯示", list: "以清單顯示",
-  photoCredit: "示意圖像，由 AI 生成", restart: "回到首頁",
+  restart: "回到首頁",
   contacts: [
     { href: "mailto:hectormao1025@gmail.com", label: "寄信到 hectormao1025@gmail.com", icon: "gmail" },
     { href: "https://www.linkedin.com/in/hector-mao/", label: "Hector Mao 的 LinkedIn 個人檔案", icon: "linkedin" },
@@ -19,7 +19,7 @@ window.fieldnotesEditions["zh-Hant"] = {
 };
 
 window.fieldnotesChapterLabels["zh-Hant"] = {
-  back: "返回主題索引", imageCredit: "AI 生成示意圖",
+  back: "返回主題索引",
   notebook: "照片與影片", photo: "照片", enlarge: "放大照片", play: "播放影片",
   externalVideo: "在 YouTube 觀看", video: "YouTube 影片", resource: "查看相關資料",
 };
@@ -31,7 +31,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     image: "media/education.jpg", alt: "陽光灑進大學圖書館，照亮閱覽室的長桌與書架。", caption: "閱覽室一景", coverLabel: "圖書館",
     media: [{
       id: "desk", label: "研究桌", type: "image", src: "media/research.jpg",
-      alt: "一支筆擱在攤開的研究筆記本上，紙頁間寫滿註記與圖解。", caption: "研究桌上的筆記", credit: "AI 生成示意圖",
+      alt: "一支筆擱在攤開的研究筆記本上，紙頁間寫滿註記與圖解。", caption: "研究桌上的筆記",
     }, {
       id: "film", label: "影片", type: "youtube", videoId: "v3dO7PhYas4", poster: "media/oceans-video.jpg",
       title: "從太空看海洋", caption: "外部影片｜NASA 戈達德太空飛行中心",
@@ -222,20 +222,17 @@ window.fieldnotesChapters["zh-Hant"] = {
   },
   "personal-life": {
     title: "個人生活", summary: "日常的片刻、路過的風景，還有那些想記住的小事。",
-    intro: "從咖啡館靠窗的一角，到沿著海岸望去的山稜，這裡收著課業與工作之外的生活筆記。",
-    image: "media/personal-life.jpg", alt: "陽光灑在咖啡館的木桌上，桌上放著咖啡、隨身筆記本和小相機。",
-    caption: "靠窗的座位", coverLabel: "咖啡館",
+    intro: "從山腳下的草地，到傍晚的海邊，這裡收著課業與工作之外的生活筆記。",
+    image: "media/evening-mountains.jpg", alt: "藍天白雲下，青山腳邊有一棟帶戶外座位的平房和幾棵椰子樹，前方是一片剛割過的草地。",
+    caption: "望山", coverLabel: "山",
     showIntro: false, // 簡介改放在封面照片下方
     showMediaLabel: false, // 暫時隱藏
-    coverNotes: ["從咖啡館靠窗的一角，到沿著海岸望去的山稜，這裡收著課業與工作之外的生活筆記。"],
+    coverNotes: ["從山腳下的草地，到傍晚的海邊，這裡收著課業與工作之外的生活筆記。"],
     media: [{
-      id: "coast", label: "海岸", type: "image", src: "media/hero.jpg",
-      alt: "薄霧中，層層青山沿著海岸向遠方延伸，山腳下是湛藍的海面。",
-      caption: "山與海的交界", credit: "示意圖像，由 AI 生成",
-      notes: [
-        "沿著山稜從左往右看，近處山坡的草木和陰影清晰可見。視線漸漸移向遠方，一層層山勢變得柔和，最遠的岬角幾乎融進天色裡。",
-        "再沿著海岸線往回看。山腳的轉折、前景的草葉，這些第一眼容易略過的細節，這時就浮現了出來。"
-      ],
+      id: "coast", label: "海", type: "image", src: "media/evening-sea.jpg",
+      alt: "傍晚的海邊，一棵椰子樹襯著粉色的雲和淡藍的天空，樹後是平靜的海面，前景是一片低矮的灌木。",
+      caption: "望海",
+      notes: ["十分鐘後，轉身面向海。"],
     }],
     showEssay: false, // 暫時隱藏
     showRecords: false, // 暫時隱藏

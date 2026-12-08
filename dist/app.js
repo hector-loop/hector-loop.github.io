@@ -77,8 +77,8 @@
   function showPhoto(button) {
     const image = button.querySelector("img") || document.querySelector(".hero-photo img");
     const title = button.dataset.title || ui.photoTitle;
-    const credit = button.dataset.credit ?? ui.photoCredit;
-    viewer.innerHTML = '<div class="viewer-inner"><button class="icon-button viewer-close" aria-label="' + esc(ui.close) + '">' + icon("close") + '</button><img src="' + esc(image.src) + '" alt="' + esc(image.alt) + '"><div class="viewer-caption"><h2 id="viewer-title">' + esc(title) + '</h2><p>' + esc(credit) + '</p></div></div>';
+    const credit = button.dataset.credit || ui.photoCredit;
+    viewer.innerHTML = '<div class="viewer-inner"><button class="icon-button viewer-close" aria-label="' + esc(ui.close) + '">' + icon("close") + '</button><img src="' + esc(image.src) + '" alt="' + esc(image.alt) + '"><div class="viewer-caption"><h2 id="viewer-title">' + esc(title) + '</h2>' + (credit ? '<p>' + esc(credit) + '</p>' : '') + '</div></div>';
     viewer.querySelector("button").onclick = () => viewer.close();
     viewer.showModal();
   }
@@ -94,7 +94,7 @@
 
   function home() {
     main.className = "";
-    main.innerHTML = '<section class="hero shell" id="overview" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="blue-line"></span>' + esc(ui.tagline) + '</p><h1 id="hero-title">' + esc(ui.heroTitle) + '<br><em>' + esc(ui.heroEmphasis) + '</em></h1><p class="intro">' + esc(ui.intro) + '</p><a href="#collection" class="browse-button">' + icon("grid") + esc(ui.browse) + '</a></div><div class="photo-mount"><div class="graph-paper" aria-hidden="true"></div><figure class="hero-print"><span class="tape" aria-hidden="true"></span><button data-enlarge class="hero-photo" aria-label="' + esc(ui.enlarge) + '"><img src="media/hero.jpg" fetchpriority="high" width="1536" height="1024" alt="' + esc(ui.photoAlt) + '"></button><figcaption><span>' + icon("camera") + esc(ui.photoTitle) + '</span><button class="expand-photo" data-enlarge aria-label="' + esc(ui.enlarge) + '">' + icon("expand") + '</button></figcaption></figure></div></section>' +
+    main.innerHTML = '<section class="hero shell" id="overview" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="blue-line"></span>' + esc(ui.tagline) + '</p><h1 id="hero-title">' + esc(ui.heroTitle) + '<br><em>' + esc(ui.heroEmphasis) + '</em></h1><p class="intro">' + esc(ui.intro) + '</p><a href="#collection" class="browse-button">' + icon("grid") + esc(ui.browse) + '</a></div><div class="photo-mount"><div class="graph-paper" aria-hidden="true"></div><figure class="hero-print"><span class="tape" aria-hidden="true"></span><button data-enlarge class="hero-photo" aria-label="' + esc(ui.enlarge) + '"><img src="media/evening-sea.jpg" fetchpriority="high" width="2000" height="1500" alt="' + esc(ui.photoAlt) + '"></button><figcaption><span>' + icon("camera") + esc(ui.photoTitle) + '</span><button class="expand-photo" data-enlarge aria-label="' + esc(ui.enlarge) + '">' + icon("expand") + '</button></figcaption></figure></div></section>' +
     '<section class="collection framed" id="collection" aria-labelledby="collection-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">' + esc(ui.collectionLabel) + '</p><h2 id="collection-title">' + esc(ui.collectionTitle) + '</h2></div><div class="layout-switch" role="group" aria-label="' + esc(ui.layout) + '">' + ["grid","list"].map(key => '<button class="icon-button" data-layout="' + key + '" title="' + esc(ui[key]) + '" aria-label="' + esc(ui[key]) + '">' + icon(key) + '</button>').join("") + '</div></div><div id="theme-cards"></div></div></section>';
     renderCards();
     atHome = true;

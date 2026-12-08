@@ -3,7 +3,6 @@
 window.fieldnotesChapterLabels = {
   en: {
     back: "Back to collection",
-    imageCredit: "AI-generated illustration",
     notebook: "In pictures & film",
     photo: "Photo",
     enlarge: "Enlarge photograph",
@@ -38,7 +37,7 @@ window.fieldnotesChapters = {
       media: [{
         id: "desk", label: "Research desk", type: "image", src: "media/research.jpg",
         alt: "A pen rests on open research notebooks filled with diagrams and notes",
-        caption: "At the research desk", credit: "AI-generated illustration",
+        caption: "At the research desk",
       }, {
         id: "film", label: "Film", type: "youtube", videoId: "v3dO7PhYas4", poster: "media/oceans-video.jpg",
         title: "Our Oceans from Space", caption: "External film · NASA Goddard",
@@ -247,20 +246,17 @@ window.fieldnotesChapters = {
     "personal-life": {
       title: "Personal life",
       summary: "Everyday scenes, places, and small details worth remembering.",
-      intro: "A notebook for life outside work and study, from a quiet corner of a café to a view along the coast.",
-      image: "media/personal-life.jpg", alt: "A coffee cup, pocket notebook, and small camera on a sunlit café table.",
-      caption: "A seat by the window", coverLabel: "Café",
+      intro: "A notebook for life outside work and study, from a field below the mountains to the sea at dusk.",
+      image: "media/evening-mountains.jpg", alt: "Green mountains rise behind a low building with outdoor seating and a few palm trees, beyond a freshly mown field under a blue sky with white clouds.",
+      caption: "Toward the mountains", coverLabel: "Mountains",
       showIntro: false, // the intro is shown under the cover photo instead
       showMediaLabel: false, // hidden for now
-      coverNotes: ["A notebook for life outside work and study, from a quiet corner of a café to a view along the coast."],
+      coverNotes: ["A notebook for life outside work and study, from a field below the mountains to the sea at dusk."],
       media: [{
-        id: "coast", label: "Coastline", type: "image", src: "media/hero.jpg",
-        alt: "Layered green mountains descend into a blue sea beneath a hazy sky.",
-        caption: "Where mountains meet the sea", credit: "Illustrative image · AI-generated",
-        notes: [
-          "Look along the ridge from left to right. The nearest slope has texture and shadow. Further along the coast, the folds grow softer until the last headland nearly disappears into the sky.",
-          "The line between land and water gives the eye a path through the image. Follow it back toward the foreground and details that were easy to overlook come into focus."
-        ],
+        id: "coast", label: "Sea", type: "image", src: "media/evening-sea.jpg",
+        alt: "A coconut palm against pink clouds and a pale blue sky, above a calm sea and low coastal shrubs at dusk.",
+        caption: "Toward the sea",
+        notes: ["Ten minutes later, turning around to face the sea."],
       }],
       showEssay: false, // hidden for now
       showRecords: false, // hidden for now

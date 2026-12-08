@@ -96,7 +96,7 @@
     const stack = element("div", "notebook-stack");
     const items = [
       { id: "photo", type: "image", label: chapter.coverLabel || labels.photo, src: chapter.image,
-        alt: chapter.alt, caption: chapter.caption, credit: labels.imageCredit, notes: chapter.coverNotes },
+        alt: chapter.alt, caption: chapter.caption, credit: chapter.imageCredit, notes: chapter.coverNotes },
       ...(chapter.media || [])
     ];
 
