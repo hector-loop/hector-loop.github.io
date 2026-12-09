@@ -167,6 +167,7 @@ window.fieldnotesChapters["zh-Hant"] = {
         { href: "https://www.youtube.com/watch?v=wOLxO2dbjRQ", label: "觀看影片：塑膠回收自動化" },
       ],
     }, {
+      id: "nogle", // 個人生活的「數學讀書會」連到這裡：#chapter/work/nogle
       title: "軟體工程師",
       organization: "Nogle",
       period: "2015 年 11 月 – 2017 年 10 月",
@@ -264,6 +265,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     records: [{
       title: "數學讀書會",
       organization: "Nogle",
+      organizationLink: { href: "#chapter/work/nogle", label: "到工作經歷看在 Nogle 的工作" },
       period: "2015 年 11 月 – 2017 年 10 月",
       summary: "在 Nogle 任職期間，和同事一起籌組數學讀書會，促進同事之間的技術交流，也彼此分享學習心得。",
       blocks: [{

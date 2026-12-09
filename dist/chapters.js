@@ -186,15 +186,35 @@
     return list;
   }
 
+  // The organization line, as a link when the record has organizationLink:
+  // { href, label? }. href is a page address such as "#chapter/work/nogle" or a
+  // web address; label is shown as the link's tooltip.
+  function recordOrg(record, where) {
+    const line = element("p", "record-org");
+    const link = record.organizationLink;
+    const href = link && (/^#[\w/-]+$/.test(link.href || "") ? link.href : safeURL(link.href));
+    if (!href) {
+      line.textContent = where;
+      return line;
+    }
+    const anchor = element("a", "", where);
+    anchor.href = href;
+    if (link.label) anchor.title = link.label;
+    line.append(anchor);
+    return line;
+  }
+
   // Every record, in a list or on a timeline, is the same card: period, title
   // (or role), organization, summary, points, other fields, then blocks and links.
+  // A record with an id can be opened directly at #chapter/<chapter>/<id>.
   function recordCard(record, fields, labels, className) {
     const card = element("article", "record-card" + (className ? " " + className : ""));
+    if (record.id) card.id = "record-" + record.id;
     const heading = record.title || record.role;
     const where = record.organization || record.institution;
     if (record.period) card.append(element("p", "record-period", record.period));
     card.append(element("h3", "record-title", heading));
-    if (where) card.append(element("p", "record-org", where));
+    if (where) card.append(recordOrg(record, where));
     if (record.summary) card.append(element("p", "record-summary", record.summary));
     const points = recordPoints(record);
     if (points) card.append(points);

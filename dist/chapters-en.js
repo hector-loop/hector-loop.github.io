@@ -15,6 +15,9 @@ window.fieldnotesChapterLabels = {
 
 // A record has a title, the relevant fields below, and optional summary, points
 // (a list of short lines shown as bullets), links and blocks.
+// In list and timeline chapters, a record with an id opens directly at
+// #chapter/<chapter>/<id>, and organizationLink: { href, label } turns the
+// organization line into a link (label is its tooltip), e.g. to such a record.
 // Blocks appear in order: { type: "text", text }, { type: "image", src, alt,
 // caption }, or { type: "youtube", videoId, title, caption, start? }.
 // start is an optional playback offset in seconds. showCaption: false on a
@@ -186,6 +189,7 @@ window.fieldnotesChapters = {
           { href: "https://www.youtube.com/watch?v=wOLxO2dbjRQ", label: "Watch: plastic recycling automation" },
         ],
       }, {
+        id: "nogle", // the math study group in Personal life links here: #chapter/work/nogle
         title: "Software Developer",
         organization: "Nogle",
         period: "Nov 2015 – Oct 2017",
@@ -289,6 +293,7 @@ window.fieldnotesChapters = {
       records: [{
         title: "Math study group",
         organization: "Nogle",
+        organizationLink: { href: "#chapter/work/nogle", label: "See my role at Nogle in Work experience" },
         period: "Nov 2015 – Oct 2017",
         summary: "While at Nogle, I started a math study group with colleagues to encourage technical exchange, and we shared what we learned with one another.",
         blocks: [{

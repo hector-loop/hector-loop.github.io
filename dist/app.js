@@ -134,7 +134,8 @@
       history.replaceState(history.state, "", url.href);
     }
     const hash = url.hash.slice(1);
-    const slug = hash.startsWith("chapter/") && hash.slice(8);
+    // #chapter/<slug> opens a chapter; #chapter/<slug>/<id> also scrolls to the record with that id.
+    const [slug, recordId] = hash.startsWith("chapter/") ? hash.slice(8).split("/") : [];
     if (slug && Object.hasOwn(themes, slug)) {
       main.className = "chapter-page shell";
       main.replaceChildren(window.renderChapter(slug, locale, ui, url.searchParams.get("media")));
@@ -144,10 +145,16 @@
       document.title = themes[slug].title + " — " + ui.brand;
       document.querySelector('meta[name="description"]').content = themes[slug].intro;
       const selection = main.querySelector(".chapter-notebook")?.dataset.selection;
-      const target = selection && selection !== "photo" && document.getElementById("media-" + selection);
+      const record = recordId && document.getElementById("record-" + recordId);
+      // On a timeline, scroll to the whole entry so a year shown above the card stays in view.
+      const target = record?.closest(".timeline-item") || record || (selection && selection !== "photo" && document.getElementById("media-" + selection));
       if (target) target.scrollIntoView({block: "start"});
       else window.scrollTo(0, 0);
-      if (!initial) main.querySelector("h1").focus({preventScroll:true});
+      if (record) {
+        record.tabIndex = -1;
+        record.classList.add("record-card--target");
+        record.focus({preventScroll:true});
+      } else if (!initial) main.querySelector("h1").focus({preventScroll:true});
       return;
     }
     if (!atHome) home();

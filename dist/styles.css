@@ -150,10 +150,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .chapter-empty{padding:1.3rem;border:1px dashed #b9c2b7;background:#f0f2e9;border-radius:3px}
 /* Record card: the same in a list, on a timeline, and (text only) in a tab panel */
 .record-list{display:grid;gap:1.25rem}
-.record-card{background:#fffef9;border:1px solid var(--rule);border-radius:4px;padding:1.15rem 1.4rem 1.25rem;overflow-wrap:anywhere}
+.record-card{background:#fffef9;border:1px solid var(--rule);border-radius:4px;padding:1.15rem 1.4rem 1.25rem;overflow-wrap:anywhere;scroll-margin-top:1.5rem}
 .record-period{font-size:.83rem;color:var(--muted)}
 .record-title{font-family:inherit;font-size:1.2rem;font-weight:600;line-height:1.3;margin-top:.2rem}
 .record-org{font-size:.9rem;font-weight:600;color:var(--blue);margin-top:.1rem}
+.record-org a{color:inherit;text-underline-offset:.2rem}
+/* A record opened from a link (#chapter/<slug>/<id>) is outlined for a moment */
+.timeline-item{scroll-margin-top:1.5rem}
+.record-card:focus-visible{outline:3px solid #4873dd;outline-offset:4px}
+.record-card--target{animation:record-target 2.4s ease-out}
+@keyframes record-target{0%,40%{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}}
 .record-summary{margin-top:.7rem;line-height:1.6}
 .record-meta{margin:.85rem 0 0}
 .record-meta .chapter-meta-pair{display:block;margin:.5rem 0 0}
