@@ -190,10 +190,7 @@ window.fieldnotesChapters = {
         organization: "Nogle",
         period: "Nov 2015 – Oct 2017",
         location: "Taipei, Taiwan",
-        points: [
-          "Made the virtual dressing room more realistic by optimizing mesh correlation and object dynamics algorithms for 3D-reconstructed clothes and accessories.",
-          "Organized a tensor analysis study group to build math skills and encourage communication among colleagues.",
-        ],
+        points: ["Made the virtual dressing room more realistic by optimizing mesh correlation and object dynamics algorithms for 3D-reconstructed clothes and accessories."],
         languages: "C++",
         links: [{ href: "https://style.me/", label: "Visit Style.me" }],
       }, {
@@ -284,12 +281,22 @@ window.fieldnotesChapters = {
         notes: ["Ten minutes later, turning around to face the sea."],
       }],
       showEssay: false, // hidden for now
-      showRecords: false, // hidden for now
       essayTitle: "A moment on the page",
       essay: ["A photograph holds the light on a table or the shape of a distant ridge. A few lines alongside it can keep the sound of the room, a passing thought, or what first drew the eye."],
       recordsTitle: "Everyday stories", empty: "Personal stories and snapshots will appear here.",
       fields: { place: "Place", subject: "Subject", reflection: "Reflection" },
-      records: [],
+      // Newest first.
+      records: [{
+        title: "Math study group",
+        organization: "Nogle",
+        period: "Nov 2015 – Oct 2017",
+        summary: "While at Nogle, I started a math study group with colleagues to encourage technical exchange, and we shared what we learned with one another.",
+        blocks: [{
+          type: "image", src: "media/math-study-group.jpg",
+          alt: "A whiteboard in a small meeting room is covered with tensor analysis equations, with topics such as Tensor Def., Tensor Product, Basis, Contraction and Tensor Field listed on the right. Five people sit in front of it: I’m second from the right, in a navy knit hoodie, holding up a tablet playing a recorded lecture. The other four have a 🥸 emoji over their faces, and the second from the left gives a thumbs-up.",
+          caption: "Together in front of a whiteboard full of equations",
+        }],
+      }],
     },
   },
 };

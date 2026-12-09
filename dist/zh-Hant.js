@@ -171,10 +171,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       organization: "Nogle",
       period: "2015 年 11 月 – 2017 年 10 月",
       location: "臺北",
-      points: [
-        "針對 3D 重建的服裝與配件，最佳化網格對應與物體動態演算法，讓虛擬試衣間更逼真。",
-        "籌組張量分析讀書會，提升數學能力，也促進同事之間的交流。",
-      ],
+      points: ["針對 3D 重建的服裝與配件，最佳化網格對應與物體動態演算法，讓虛擬試衣間更逼真。"],
       languages: "C++",
       links: [{ href: "https://style.me/", label: "前往 Style.me" }],
     }, {
@@ -259,11 +256,21 @@ window.fieldnotesChapters["zh-Hant"] = {
       notes: ["十分鐘後，轉身面向海。"],
     }],
     showEssay: false, // 暫時隱藏
-    showRecords: false, // 暫時隱藏
     essayTitle: "把片刻留下來",
     essay: ["照片能留住落在桌面上的光，或遠處山稜的輪廓。在旁邊寫幾句，就能把畫面外的事也留下來，像是當時聽到的聲音、閃過的念頭，或第一眼吸引自己停下來看的細節。"],
     recordsTitle: "日常手記", empty: "個人故事與生活照片待補。",
     fields: { place: "地點", subject: "主題", reflection: "隨筆" },
-    records: [],
+    // 新的放最前面。
+    records: [{
+      title: "數學讀書會",
+      organization: "Nogle",
+      period: "2015 年 11 月 – 2017 年 10 月",
+      summary: "在 Nogle 任職期間，和同事一起籌組數學讀書會，促進同事之間的技術交流，也彼此分享學習心得。",
+      blocks: [{
+        type: "image", src: "media/math-study-group.jpg",
+        alt: "小會議室的白板上寫滿張量分析的算式，右側列著 Tensor Def.、Tensor Product、Basis、Contraction、Tensor Field 等主題。白板前有五個人：右邊數來第二位是我，穿著深藍色針織連帽衫，手上拿著正在播放課程影片的平板；其他四人臉上都蓋著 🥸 表情符號，左邊數來第二位比了個讚。",
+        caption: "在寫滿算式的白板前合影",
+      }],
+    }],
   },
 };
