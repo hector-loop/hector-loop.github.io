@@ -300,6 +300,16 @@ window.fieldnotesChapters = {
           type: "image", src: "media/math-study-group.jpg",
           alt: "A whiteboard in a small meeting room is covered with tensor analysis equations, with topics such as Tensor Def., Tensor Product, Basis, Contraction and Tensor Field listed on the right. Five people sit in front of it: I’m second from the right, in a navy knit hoodie, holding up a tablet playing a recorded lecture. The other four have a 🥸 emoji over their faces, and the second from the left gives a thumbs-up.",
         }],
+      }, {
+        title: "Pop dance club",
+        organization: "Nogle",
+        organizationLink: { href: "#chapter/work/nogle", label: "See my role at Nogle in Work experience" },
+        period: "Nov 2015 – Oct 2017",
+        summary: "At Nogle, I also started a pop dance club to bring colleagues from different departments closer and give everyone a chance to stretch and unwind after a long day at their desks.",
+        blocks: [{
+          type: "image", src: "media/pop-dance-club.jpg",
+          alt: "A still from a video of a club session: a group of people dance in a room with blue carpet, with cardboard boxes and odds and ends along the walls. I’m in front, in a black T-shirt and khaki trousers; everyone else has a 😄 emoji over their face.",
+        }],
       }],
     },
   },

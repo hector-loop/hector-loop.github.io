@@ -272,6 +272,16 @@ window.fieldnotesChapters["zh-Hant"] = {
         type: "image", src: "media/math-study-group.jpg",
         alt: "小會議室的白板上寫滿張量分析的算式，右側列著 Tensor Def.、Tensor Product、Basis、Contraction、Tensor Field 等主題。白板前有五個人：右邊數來第二位是我，穿著深藍色針織連帽衫，手上拿著正在播放課程影片的平板；其他四人臉上都蓋著 🥸 表情符號，左邊數來第二位比了個讚。",
       }],
+    }, {
+      title: "熱舞社",
+      organization: "Nogle",
+      organizationLink: { href: "#chapter/work/nogle", label: "到工作經歷看在 Nogle 的工作" },
+      period: "2015 年 11 月 – 2017 年 10 月",
+      summary: "在 Nogle 期間也成立了熱舞社，聯絡不同部門同事之間的感情，並讓大家在久坐一天後動動筋骨、紓解壓力。",
+      blocks: [{
+        type: "image", src: "media/pop-dance-club.jpg",
+        alt: "社課影片的一個畫面：一群人在鋪著藍色地毯的房間裡跳舞，牆邊堆著紙箱和雜物。前方穿黑色 T 恤、卡其褲的是我，其他人臉上都蓋著 😄 表情符號。",
+      }],
     }],
   },
 };
