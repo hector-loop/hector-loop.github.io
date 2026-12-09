@@ -235,8 +235,11 @@ window.fieldnotesChapters["zh-Hant"] = {
       summary: "罕見疾病基金會《螢火蟲故事島》系列的英文版繪本與有聲書，用故事帶孩子認識罕見疾病。",
       initiative: "罕見翻譯社",
       role: "英文版錄音",
-      // 照片待補：在這裡加上 { type: "image", src: "media/…", alt: "…", caption: "…" }。
-      blocks: [],
+      blocks: [{
+        type: "image", src: "media/nana-dreamland.jpg",
+        alt: "綠幕攝影棚裡，我戴著深藍色棒球帽坐在木桌後，轉頭看向左邊，面前架著麥克風懸臂。左邊一位長髮女生彎著腰，前方一位戴耳機的人背對鏡頭，右邊抱著玩偶的人臉上蓋著 🥸 表情符號。",
+        caption: "在錄音室錄製英文版",
+      }],
       links: [{ href: "https://www.tfrd2.org.tw/tfrd_eng/index.php/tfrd3/content/id/25", label: "到罕病基金會網站看書籍介紹（英文）" }],
     }],
   },

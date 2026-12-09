@@ -259,8 +259,11 @@ window.fieldnotesChapters = {
         summary: "The English edition of a picture book and audiobook in TFRD’s Firefly Story Island series, which introduces children to rare diseases through stories.",
         initiative: "TFRD Translation Club",
         role: "English audio recording",
-        // Photos to come: add { type: "image", src: "media/…", alt: "…", caption: "…" } here.
-        blocks: [],
+        blocks: [{
+          type: "image", src: "media/nana-dreamland.jpg",
+          alt: "In a green-screen studio, I sit at a wooden table in a navy cap, turning to my left, with a boom-arm microphone in front of me. A woman with long hair leans over on the left, someone in headphones sits with their back to the camera, and the person on the right, holding a plush toy, has a 🥸 emoji over their face.",
+          caption: "Recording the English edition in the studio",
+        }],
         links: [{ href: "https://www.tfrd2.org.tw/tfrd_eng/index.php/tfrd3/content/id/25", label: "View the book on TFRD’s site" }],
       }],
     },
