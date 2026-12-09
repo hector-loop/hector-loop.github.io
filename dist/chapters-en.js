@@ -198,6 +198,7 @@ window.fieldnotesChapters = {
         languages: "C++",
         links: [{ href: "https://style.me/", label: "Visit Style.me" }],
       }, {
+        id: "igs", // the IGS pop dance club in Personal life links here: #chapter/work/igs
         title: "Game Developer",
         organization: "International Game System (IGS)",
         period: "Mar 2012 – Nov 2015",
@@ -309,6 +310,16 @@ window.fieldnotesChapters = {
         blocks: [{
           type: "image", src: "media/pop-dance-club.jpg",
           alt: "A still from a video of a club session: a group of people dance in a room with blue carpet, with cardboard boxes and odds and ends along the walls. I’m in front, in a black T-shirt and khaki trousers; everyone else has a 😄 emoji over their face.",
+        }],
+      }, {
+        title: "Pop dance club",
+        organization: "International Game System (IGS)",
+        organizationLink: { href: "#chapter/work/igs", label: "See my role at IGS in Work experience" },
+        period: "Mar 2012 – Nov 2015",
+        summary: "At IGS, I started a pop dance club as well, and we put on two showcases that gave departments with little day-to-day contact a rare chance to get together.",
+        blocks: [{
+          type: "image", src: "media/igs-pop-dance-club.jpg",
+          alt: "On an indoor basketball court, a group in white POP DANCE T-shirts, with plaid shirts tied around their waists, dance together beneath the hoop. I’m second from the right, in red-and-white sneakers; everyone else has a 😊 emoji over their face.",
         }],
       }],
     },

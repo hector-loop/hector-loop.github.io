@@ -176,6 +176,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       languages: "C++",
       links: [{ href: "https://style.me/", label: "前往 Style.me" }],
     }, {
+      id: "igs", // 個人生活的 IGS「熱舞社」連到這裡：#chapter/work/igs
       title: "遊戲開發工程師",
       organization: "鈊象電子（IGS）",
       period: "2012 年 3 月 – 2015 年 11 月",
@@ -281,6 +282,16 @@ window.fieldnotesChapters["zh-Hant"] = {
       blocks: [{
         type: "image", src: "media/pop-dance-club.jpg",
         alt: "社課影片的一個畫面：一群人在鋪著藍色地毯的房間裡跳舞，牆邊堆著紙箱和雜物。前方穿黑色 T 恤、卡其褲的是我，其他人臉上都蓋著 😄 表情符號。",
+      }],
+    }, {
+      title: "熱舞社",
+      organization: "鈊象電子（IGS）",
+      organizationLink: { href: "#chapter/work/igs", label: "到工作經歷看在鈊象電子（IGS）的工作" },
+      period: "2012 年 3 月 – 2015 年 11 月",
+      summary: "在 IGS 期間同樣成立了熱舞社，並舉辦過兩次成果發表會，讓平時少有交集的各個單位，有了難得的互動機會。",
+      blocks: [{
+        type: "image", src: "media/igs-pop-dance-club.jpg",
+        alt: "室內籃球場上，一群人穿著印有 POP DANCE 的白色 T 恤、腰間綁著格子襯衫，在籃球架下一起跳舞。右邊數來第二位、穿紅白球鞋的是我，其他人臉上都蓋著 😊 表情符號。",
       }],
     }],
   },
