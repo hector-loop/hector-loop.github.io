@@ -211,7 +211,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       role: "開幕式英文導覽",
       blocks: [{
         type: "image", src: "media/night-market-exhibition.jpg",
-        alt: "我拿著麥克風，站在一幅色彩繽紛的大畫旁講解。畫中是擠滿人潮的夜市街道，紅色布條寫著「打狗夜市」；我身後還掛著另一幅鮮豔的畫。",
+        alt: "我拿著麥克風，站在兩幅色彩繽紛的夜市畫作之間，向觀眾講解。左邊那幅畫著月光下擠滿人潮的街道，紅色布條寫著「打狗夜市」。",
         caption: "開幕當天用英文導覽",
       }],
       links: [{ href: "https://www.tfrd.org.tw/tfrd/news/content/id/3804", label: "到罕病基金會網站看展覽公告" }],
