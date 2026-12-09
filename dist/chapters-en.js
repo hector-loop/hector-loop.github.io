@@ -224,6 +224,7 @@ window.fieldnotesChapters = {
       ],
       recordsTitle: "Service & involvement",
       empty: "Personal volunteering and community partnership details are being prepared.",
+      recordMedia: "side", // each photo or video sits beside its text, smaller; photos open larger when clicked
       fields: { initiative: "Initiative", organization: "Community partner", role: "Role", period: "Dates", contribution: "Contribution", reflection: "Reflection" },
       // Newest first. Copy a record to add another; leave out any field you don't need.
       // Every record follows one shape: period, title, organization, summary,

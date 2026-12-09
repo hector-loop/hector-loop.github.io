@@ -167,7 +167,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .record-card .chapter-media,.record-card .chapter-video{margin-block:.9rem 0}
 .record-card .chapter-resource{margin:.8rem 1rem 0 0}
 /* Photos beside the text (chapter.recordMedia "side"): a narrower column on the right, click to enlarge */
-.record-card--side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);column-gap:1.5rem;align-items:start}
+.record-card--side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);grid-template-rows:auto 1fr;column-gap:1.5rem;align-items:start}
+.record-card--side>.record-text{grid-column:1;grid-row:1}
+.record-card--side>.record-links{grid-column:1;grid-row:2}
+.record-card--side>.record-aside{grid-column:2;grid-row:1/span 2}
 .record-aside{display:grid;gap:.75rem}
 .record-aside .chapter-media,.record-aside .chapter-video{margin:0}
 .record-aside .chapter-photo img{width:100%;height:auto}

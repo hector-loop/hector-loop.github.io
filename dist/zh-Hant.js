@@ -198,6 +198,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       "了解這些背景，就能看見每件小事在整體行動中的作用。回顧時，也值得記下參與者從中學到什麼，以及社區決定繼續做哪些事。"
     ],
     recordsTitle: "服務參與", empty: "志願服務經歷與社區合作紀錄待補。",
+    recordMedia: "side", // 照片或影片縮小放在文字右邊，照片點一下可以放大
     fields: { initiative: "服務計畫", organization: "社區合作夥伴", role: "擔任角色", period: "服務期間", contribution: "服務內容", reflection: "心得與反思" },
     // 新的放最前面。要新增一筆就複製一筆修改；用不到的欄位可以省略。
     // 每一筆的格式都一樣：時間、標題、單位、說明、服務計畫與角色，接著影片或照片，最後一個連結。

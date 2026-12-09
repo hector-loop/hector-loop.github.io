@@ -176,8 +176,9 @@
   }
 
   // Blocks and links go at the end of the card. With an aside (side layout),
-  // photos and videos go there instead, and photos can be enlarged.
-  function recordExtras(article, record, labels, aside) {
+  // photos and videos go there instead, and photos can be enlarged; links go
+  // in their own box, so on a phone they still come after the photos.
+  function recordExtras(article, record, labels, aside, links = article) {
     for (const block of record.blocks || []) {
       if (!block) continue;
       let content;
@@ -194,7 +195,7 @@
       if (!url) continue;
       const link = element("a", "chapter-resource", resource.label || labels.resource);
       link.href = url;
-      article.append(link);
+      links.append(link);
     }
   }
 
@@ -227,13 +228,14 @@
   // Every record, in a list or on a timeline, is the same card: period, title
   // (or role), organization, summary, points, other fields, then blocks and links.
   // A record with an id can be opened directly at #chapter/<chapter>/<id>.
-  // With side set (chapter.recordMedia "side"), the text goes in a column on the
-  // left and the photos and videos in a narrower one on the right.
+  // With side set (chapter.recordMedia "side"), the text and links go in a column
+  // on the left and the photos and videos in a narrower one on the right.
   function recordCard(record, fields, labels, className, side = false) {
     const card = element("article", "record-card" + (className ? " " + className : ""));
     if (record.id) card.id = "record-" + record.id;
     const text = side ? element("div", "record-text") : card;
     const aside = side ? element("div", "record-aside") : null;
+    const links = side ? element("div", "record-links") : card;
     const heading = record.title || record.role;
     const where = record.organization || record.institution;
     if (record.period) text.append(element("p", "record-period", record.period));
@@ -249,13 +251,14 @@
       details.classList.add("record-meta");
       text.append(details);
     }
-    recordExtras(text, record, labels, aside);
+    recordExtras(text, record, labels, aside, links);
     if (side) {
       card.append(text);
       if (aside.childElementCount) {
         card.classList.add("record-card--side");
         card.append(aside);
       }
+      if (links.childElementCount) card.append(links);
     }
     return card;
   }
