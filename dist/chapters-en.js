@@ -224,9 +224,19 @@ window.fieldnotesChapters = {
       empty: "Personal volunteering and community partnership details are being prepared.",
       fields: { initiative: "Initiative", organization: "Community partner", role: "Role", period: "Dates", contribution: "Contribution", reflection: "Reflection" },
       // Newest first. Copy a record to add another; leave out any field you don't need.
-      // Both records follow one shape: period, title, organization, summary,
+      // Every record follows one shape: period, title, organization, summary,
       // initiative and role, then a film or photos, then one link.
       records: [{
+        title: "Let’s Go to the Night Market: TFRD 2026 Creative Arts Exhibition",
+        organization: "Taiwan Foundation for Rare Disorders",
+        period: "Oct 17, 2026",
+        summary: "TFRD’s 2026 creative arts exhibition, where people with rare diseases painted the bustling Taiwanese night markets they dream of. It ran at the National Chiang Kai-shek Memorial Hall from Oct 15 to Nov 26, 2026.",
+        initiative: "TFRD Translation Club",
+        role: "English tour guide at the opening",
+        // Photos to come: add { type: "image", src: "media/…", alt: "…", caption: "…" } here.
+        blocks: [],
+        links: [{ href: "https://www.tfrd.org.tw/tfrd/news/content/id/3804", label: "Read the exhibition notice on TFRD’s site (in Chinese)" }],
+      }, {
         title: "TFRD Welfare Center English introduction",
         organization: "Taiwan Foundation for Rare Disorders",
         period: "Dec 2025",

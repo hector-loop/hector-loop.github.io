@@ -201,8 +201,18 @@ window.fieldnotesChapters["zh-Hant"] = {
     recordsTitle: "服務參與", empty: "志願服務經歷與社區合作紀錄待補。",
     fields: { initiative: "服務計畫", organization: "社區合作夥伴", role: "擔任角色", period: "服務期間", contribution: "服務內容", reflection: "心得與反思" },
     // 新的放最前面。要新增一筆就複製一筆修改；用不到的欄位可以省略。
-    // 兩筆的格式一致：時間、標題、單位、說明、服務計畫與角色，接著影片或照片，最後一個連結。
+    // 每一筆的格式都一樣：時間、標題、單位、說明、服務計畫與角色，接著影片或照片，最後一個連結。
     records: [{
+      title: "相揪迺夜市：2026 罕見疾病文創成果展",
+      organization: "罕見疾病基金會",
+      period: "2026 年 10 月 17 日",
+      summary: "罕見疾病基金會 2026 年的文創成果展，展出病友用畫筆畫下、心中嚮往的熱鬧夜市。10 月 15 日至 11 月 26 日在中正紀念堂展出。",
+      initiative: "罕見翻譯社",
+      role: "開幕式英文導覽",
+      // 照片待補：在這裡加上 { type: "image", src: "media/…", alt: "…", caption: "…" }。
+      blocks: [],
+      links: [{ href: "https://www.tfrd.org.tw/tfrd/news/content/id/3804", label: "到罕病基金會網站看展覽公告" }],
+    }, {
       title: "罕見家園英文簡介",
       organization: "罕見疾病基金會",
       period: "2025 年 12 月",
