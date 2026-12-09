@@ -271,7 +271,6 @@ window.fieldnotesChapters["zh-Hant"] = {
       blocks: [{
         type: "image", src: "media/math-study-group.jpg",
         alt: "小會議室的白板上寫滿張量分析的算式，右側列著 Tensor Def.、Tensor Product、Basis、Contraction、Tensor Field 等主題。白板前有五個人：右邊數來第二位是我，穿著深藍色針織連帽衫，手上拿著正在播放課程影片的平板；其他四人臉上都蓋著 🥸 表情符號，左邊數來第二位比了個讚。",
-        caption: "在寫滿算式的白板前合影",
       }],
     }],
   },

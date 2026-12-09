@@ -299,7 +299,6 @@ window.fieldnotesChapters = {
         blocks: [{
           type: "image", src: "media/math-study-group.jpg",
           alt: "A whiteboard in a small meeting room is covered with tensor analysis equations, with topics such as Tensor Def., Tensor Product, Basis, Contraction and Tensor Field listed on the right. Five people sit in front of it: I’m second from the right, in a navy knit hoodie, holding up a tablet playing a recorded lecture. The other four have a 🥸 emoji over their faces, and the second from the left gives a thumbs-up.",
-          caption: "Together in front of a whiteboard full of equations",
         }],
       }],
     },
