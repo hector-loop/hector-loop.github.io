@@ -237,7 +237,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       role: "英文版錄音",
       blocks: [{
         type: "image", src: "media/nana-dreamland.jpg",
-        alt: "綠幕攝影棚裡，我戴著深藍色棒球帽坐在木桌後，轉頭看向左邊，面前架著麥克風懸臂。左邊一位長髮女生彎著腰，前方一位戴耳機的人背對鏡頭，右邊抱著玩偶的人臉上蓋著 🥸 表情符號。",
+        alt: "綠幕攝影棚裡，我戴著深藍色棒球帽坐在木桌後，轉頭看向左邊，面前架著麥克風懸臂。左邊一位長髮女生彎著腰，前方一位戴耳機的人背對鏡頭，右邊抱著玩偶的人臉上蓋著 😊 表情符號。",
         caption: "在錄音室錄製英文版",
       }],
       links: [{ href: "https://www.tfrd2.org.tw/tfrd_eng/index.php/tfrd3/content/id/25", label: "到罕病基金會網站看書籍介紹（英文）" }],
