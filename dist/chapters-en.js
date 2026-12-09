@@ -289,6 +289,7 @@ window.fieldnotesChapters = {
       essayTitle: "A moment on the page",
       essay: ["A photograph holds the light on a table or the shape of a distant ridge. A few lines alongside it can keep the sound of the room, a passing thought, or what first drew the eye."],
       recordsTitle: "Everyday stories", empty: "Personal stories and snapshots will appear here.",
+      recordMedia: "side", // each photo sits beside its text, smaller, and opens larger when clicked
       fields: { place: "Place", subject: "Subject", reflection: "Reflection" },
       // Newest first.
       records: [{

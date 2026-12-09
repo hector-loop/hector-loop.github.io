@@ -160,14 +160,34 @@
     return details.childElementCount ? details : null;
   }
 
-  function recordExtras(article, record, labels) {
+  // A record's photo as a button that opens it in the viewer, titled with its
+  // caption or the record's title, and the organization and dates underneath.
+  function enlargeable(frame, block, record, labels) {
+    const image = frame.querySelector("img");
+    const zoom = element("button", "chapter-photo");
+    zoom.type = "button";
+    zoom.dataset.enlarge = "";
+    zoom.dataset.title = block.caption || record.title || record.role || "";
+    zoom.dataset.credit = [record.organization || record.institution, record.period].filter(Boolean).join(" · ");
+    zoom.setAttribute("aria-label", labels.enlarge + " — " + zoom.dataset.title);
+    image.replaceWith(zoom);
+    zoom.append(image);
+    return frame;
+  }
+
+  // Blocks and links go at the end of the card. With an aside (side layout),
+  // photos and videos go there instead, and photos can be enlarged.
+  function recordExtras(article, record, labels, aside) {
     for (const block of record.blocks || []) {
       if (!block) continue;
       let content;
       if (block.type === "text") content = element("p", "chapter-text", block.text);
-      if (block.type === "image") content = figure(block.src, block.alt, block.caption, "chapter-media");
+      if (block.type === "image") {
+        content = figure(block.src, block.alt, block.caption, "chapter-media");
+        if (content && aside) content = enlargeable(content, block, record, labels);
+      }
       if (block.type === "youtube") content = video(block, labels);
-      if (content) article.append(content);
+      if (content) (aside && block.type !== "text" ? aside : article).append(content);
     }
     for (const resource of record.links || []) {
       const url = safeURL(resource.href);
@@ -207,25 +227,36 @@
   // Every record, in a list or on a timeline, is the same card: period, title
   // (or role), organization, summary, points, other fields, then blocks and links.
   // A record with an id can be opened directly at #chapter/<chapter>/<id>.
-  function recordCard(record, fields, labels, className) {
+  // With side set (chapter.recordMedia "side"), the text goes in a column on the
+  // left and the photos and videos in a narrower one on the right.
+  function recordCard(record, fields, labels, className, side = false) {
     const card = element("article", "record-card" + (className ? " " + className : ""));
     if (record.id) card.id = "record-" + record.id;
+    const text = side ? element("div", "record-text") : card;
+    const aside = side ? element("div", "record-aside") : null;
     const heading = record.title || record.role;
     const where = record.organization || record.institution;
-    if (record.period) card.append(element("p", "record-period", record.period));
-    card.append(element("h3", "record-title", heading));
-    if (where) card.append(recordOrg(record, where));
-    if (record.summary) card.append(element("p", "record-summary", record.summary));
+    if (record.period) text.append(element("p", "record-period", record.period));
+    text.append(element("h3", "record-title", heading));
+    if (where) text.append(recordOrg(record, where));
+    if (record.summary) text.append(element("p", "record-summary", record.summary));
     const points = recordPoints(record);
-    if (points) card.append(points);
+    if (points) text.append(points);
     const skip = new Set(["period", "organization", "institution"]);
     for (const key of Object.keys(fields)) if (record[key] === heading) skip.add(key);
     const details = recordDetails(record, fields, skip);
     if (details) {
       details.classList.add("record-meta");
-      card.append(details);
+      text.append(details);
     }
-    recordExtras(card, record, labels);
+    recordExtras(text, record, labels, aside);
+    if (side) {
+      card.append(text);
+      if (aside.childElementCount) {
+        card.classList.add("record-card--side");
+        card.append(aside);
+      }
+    }
     return card;
   }
 
@@ -365,7 +396,8 @@
         block.append(list);
       } else if (group.records.length) {
         const list = element("div", "record-list");
-        for (const record of group.records) list.append(recordCard(record, group.fields, labels));
+        const side = chapter.recordMedia === "side";
+        for (const record of group.records) list.append(recordCard(record, group.fields, labels, "", side));
         block.append(list);
       } else {
         block.append(element("p", "chapter-empty", group.empty));

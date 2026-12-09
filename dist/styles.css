@@ -166,6 +166,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .record-meta dt{font-size:.83rem;color:var(--muted)}
 .record-card .chapter-media,.record-card .chapter-video{margin-block:.9rem 0}
 .record-card .chapter-resource{margin:.8rem 1rem 0 0}
+/* Photos beside the text (chapter.recordMedia "side"): a narrower column on the right, click to enlarge */
+.record-card--side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);column-gap:1.5rem;align-items:start}
+.record-aside{display:grid;gap:.75rem}
+.record-aside .chapter-media,.record-aside .chapter-video{margin:0}
+.record-aside .chapter-photo img{width:100%;height:auto}
 .chapter-meta{margin-block:1rem}
 .chapter-meta-pair{display:grid;grid-template-columns:minmax(5.5rem,30%) 1fr;gap:.6rem;margin:.35rem 0}
 .chapter-meta-pair dt{font-weight:600}
@@ -278,6 +283,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
   .footer-inner{flex-wrap:wrap;gap:.5rem;padding-block:1.15rem}
   .footer-inner>span{display:none}
   .footer-inner>a:last-child{margin-left:0;flex-basis:100%}
+  .record-card--side{display:block}
+  .record-aside{margin-top:.9rem}
 }
 @media (max-width:380px){
   .hero h1{font-size:4.8rem}

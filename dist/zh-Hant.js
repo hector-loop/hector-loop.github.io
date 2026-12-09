@@ -261,6 +261,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     essayTitle: "把片刻留下來",
     essay: ["照片能留住落在桌面上的光，或遠處山稜的輪廓。在旁邊寫幾句，就能把畫面外的事也留下來，像是當時聽到的聲音、閃過的念頭，或第一眼吸引自己停下來看的細節。"],
     recordsTitle: "日常手記", empty: "個人故事與生活照片待補。",
+    recordMedia: "side", // 照片縮小放在文字右邊，點一下可以放大
     fields: { place: "地點", subject: "主題", reflection: "隨筆" },
     // 新的放最前面。
     records: [{
