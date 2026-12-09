@@ -233,8 +233,11 @@ window.fieldnotesChapters = {
         summary: "TFRD’s 2026 creative arts exhibition, where people with rare diseases painted the bustling Taiwanese night markets they dream of. It ran at the National Chiang Kai-shek Memorial Hall from Oct 15 to Nov 26, 2026.",
         initiative: "TFRD Translation Club",
         role: "English tour guide at the opening",
-        // Photos to come: add { type: "image", src: "media/…", alt: "…", caption: "…" } here.
-        blocks: [],
+        blocks: [{
+          type: "image", src: "media/night-market-exhibition.jpg",
+          alt: "Holding a microphone, I speak beside a large, colorful painting of a crowded night market street under a red banner reading “打狗夜市”. Another bright painting hangs behind me.",
+          caption: "Guiding visitors in English at the opening",
+        }],
         links: [{ href: "https://www.tfrd.org.tw/tfrd/news/content/id/3804", label: "Read the exhibition notice on TFRD’s site (in Chinese)" }],
       }, {
         title: "TFRD Welfare Center English introduction",

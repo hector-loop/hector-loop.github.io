@@ -209,8 +209,11 @@ window.fieldnotesChapters["zh-Hant"] = {
       summary: "罕見疾病基金會 2026 年的文創成果展，展出病友用畫筆畫下、心中嚮往的熱鬧夜市。10 月 15 日至 11 月 26 日在中正紀念堂展出。",
       initiative: "罕見翻譯社",
       role: "開幕式英文導覽",
-      // 照片待補：在這裡加上 { type: "image", src: "media/…", alt: "…", caption: "…" }。
-      blocks: [],
+      blocks: [{
+        type: "image", src: "media/night-market-exhibition.jpg",
+        alt: "我拿著麥克風，站在一幅色彩繽紛的大畫旁講解。畫中是擠滿人潮的夜市街道，紅色布條寫著「打狗夜市」；我身後還掛著另一幅鮮豔的畫。",
+        caption: "開幕當天用英文導覽",
+      }],
       links: [{ href: "https://www.tfrd.org.tw/tfrd/news/content/id/3804", label: "到罕病基金會網站看展覽公告" }],
     }, {
       title: "罕見家園英文簡介",
