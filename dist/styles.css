@@ -174,6 +174,28 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .record-aside{display:grid;gap:.75rem}
 .record-aside .chapter-media,.record-aside .chapter-video{margin:0}
 .record-aside .chapter-photo img{width:100%;height:auto}
+/* Gallery (chapter.layout "gallery"): square photo tiles, three across, with the title and the start of the summary along the bottom; a tile opens its whole record in the viewer */
+.gallery{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem}
+.gallery-item{scroll-margin-top:1.5rem}
+.gallery-tile{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;overflow:hidden;background:#2b302a;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.gallery-tile:focus-visible{outline-offset:-3px}
+.gallery-photo{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.gallery-tile:hover .gallery-photo{transform:scale(1.04)}
+.gallery-text{position:absolute;inset:auto 0 0;display:grid;gap:.2rem;padding:2.6rem .85rem .8rem;background:linear-gradient(#0000,#000000b8 62%)}
+.gallery-title{font-size:1rem;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-summary{font-size:.83rem;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.gallery-tile--text{background:#fffef9;border:1px solid var(--rule);color:var(--ink)}
+.gallery-tile--text .gallery-text{background:none;padding-top:.85rem}
+.gallery-tile--text .gallery-summary{-webkit-line-clamp:6;line-clamp:6}
+/* A gallery record in the viewer: the photo on the left, the whole text on the right */
+.viewer-record{width:min(60rem,calc(90vw - 1.5rem))}
+.viewer-record .record-card{border:0;border-radius:0;padding:0;background:none}
+.viewer-record .record-card--side{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:1.75rem}
+.viewer-record .record-card--side>.record-aside{grid-column:1}
+.viewer-record .record-card--side>.record-text,.viewer-record .record-card--side>.record-links{grid-column:2}
+.viewer-record .record-text{padding:.5rem 3rem 0 0}
+.viewer-record .record-links{padding-bottom:.5rem}
+.viewer-record .record-aside img{max-height:80dvh}
 .chapter-meta{margin-block:1rem}
 .chapter-meta-pair{display:grid;grid-template-columns:minmax(5.5rem,30%) 1fr;gap:.6rem;margin:.35rem 0}
 .chapter-meta-pair dt{font-weight:600}
@@ -246,6 +268,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
   .chapter-intro{max-width:none}
   .chapter-body--wide .chapter-essay{display:block}
   .chapter-body--wide .chapter-records{margin-top:2.5rem;padding-top:2rem}
+  .viewer-record .record-card--side{display:flex;flex-direction:column}
+  .viewer-record .record-aside{order:-1;margin:0 0 1rem}
+  .viewer-record .record-text{padding:0}
   .timeline::before{left:.6875rem;margin-left:-1px}
   .timeline-item{grid-template-columns:1.375rem minmax(0,1fr);column-gap:1.1rem;row-gap:.45rem}
   .timeline .timeline-item:nth-child(n) .timeline-dot{grid-column:1;grid-row:1;margin-top:.2rem}
@@ -288,6 +313,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
   .footer-inner>a:last-child{margin-left:0;flex-basis:100%}
   .record-card--side{display:block}
   .record-aside{margin-top:.9rem}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-text{padding:2rem .6rem .6rem}
+  .gallery-title{font-size:.92rem}
+  .gallery-summary{font-size:.76rem}
 }
 @media (max-width:380px){
   .hero h1{font-size:4.8rem}

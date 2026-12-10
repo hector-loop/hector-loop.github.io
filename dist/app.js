@@ -84,6 +84,15 @@
   }
   viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
   viewer.addEventListener("close", () => viewer.replaceChildren());
+  // A gallery tile (chapters.js) opens its whole record in the viewer.
+  main.addEventListener("record-open", event => {
+    viewer.innerHTML = '<div class="viewer-inner viewer-record"><button class="icon-button viewer-close" aria-label="' + esc(ui.close) + '">' + icon("close") + '</button></div>';
+    const title = event.detail.querySelector(".record-title");
+    if (title) title.id = "viewer-title";
+    viewer.firstChild.append(event.detail);
+    viewer.querySelector("button").onclick = () => viewer.close();
+    viewer.showModal();
+  });
 
   function renderCards() {
     const cards = document.getElementById("theme-cards");
@@ -122,6 +131,8 @@
     refreshEditionLinks();
   }
   function route(initial) {
+    // A link inside the viewer (such as a record's organization) leaves it.
+    if (viewer.open) viewer.close();
     const url = new URL(location.href);
     if (url.hash === "#media") {
       const film = url.searchParams.get("media") === "film";

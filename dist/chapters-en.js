@@ -290,7 +290,7 @@ window.fieldnotesChapters = {
       essayTitle: "A moment on the page",
       essay: ["A photograph holds the light on a table or the shape of a distant ridge. A few lines alongside it can keep the sound of the room, a passing thought, or what first drew the eye."],
       recordsTitle: "Everyday stories", empty: "Personal stories and snapshots will appear here.",
-      recordMedia: "side", // each photo sits beside its text, smaller, and opens larger when clicked
+      layout: "gallery", // square photo tiles; each opens the whole story
       fields: { place: "Place", subject: "Subject", reflection: "Reflection" },
       // Newest first.
       records: [{
@@ -310,7 +310,7 @@ window.fieldnotesChapters = {
         period: "Nov 2015 – Oct 2017",
         summary: "At Nogle, I also started a pop dance club to bring colleagues from different departments closer and give everyone a chance to stretch and unwind after a long day at their desks.",
         blocks: [{
-          type: "image", src: "media/pop-dance-club.jpg",
+          type: "image", src: "media/pop-dance-club.jpg", position: "70% 50%", // keeps me in the square tile
           alt: "A still from a video of a club session: a group of people dance in a room with blue carpet, with cardboard boxes and odds and ends along the walls. I’m in front, in a black T-shirt and khaki trousers; everyone else has a 😄 emoji over their face.",
         }],
       }, {
@@ -320,7 +320,7 @@ window.fieldnotesChapters = {
         period: "Mar 2012 – Nov 2015",
         summary: "At IGS, I started a pop dance club as well, and we put on two showcases that gave departments with little day-to-day contact a rare chance to get together.",
         blocks: [{
-          type: "image", src: "media/igs-pop-dance-club.jpg",
+          type: "image", src: "media/igs-pop-dance-club.jpg", position: "75% 50%", // keeps me in the square tile
           alt: "On an indoor basketball court, a group in white POP DANCE T-shirts, with plaid shirts tied around their waists, dance together beneath the hoop. I’m second from the right, in red-and-white sneakers; everyone else has a 😊 emoji over their face.",
         }],
       }],

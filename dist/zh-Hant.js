@@ -262,7 +262,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     essayTitle: "把片刻留下來",
     essay: ["照片能留住落在桌面上的光，或遠處山稜的輪廓。在旁邊寫幾句，就能把畫面外的事也留下來，像是當時聽到的聲音、閃過的念頭，或第一眼吸引自己停下來看的細節。"],
     recordsTitle: "日常手記", empty: "個人故事與生活照片待補。",
-    recordMedia: "side", // 照片縮小放在文字右邊，點一下可以放大
+    layout: "gallery", // 方形照片格，點開才是完整內容
     fields: { place: "地點", subject: "主題", reflection: "隨筆" },
     // 新的放最前面。
     records: [{
@@ -282,7 +282,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       period: "2015 年 11 月 – 2017 年 10 月",
       summary: "在 Nogle 期間也成立了熱舞社，聯絡不同部門同事之間的感情，並讓大家在久坐一天後動動筋骨、紓解壓力。",
       blocks: [{
-        type: "image", src: "media/pop-dance-club.jpg",
+        type: "image", src: "media/pop-dance-club.jpg", position: "70% 50%", // 方形格裁切時保留我
         alt: "社課影片的一個畫面：一群人在鋪著藍色地毯的房間裡跳舞，牆邊堆著紙箱和雜物。前方穿黑色 T 恤、卡其褲的是我，其他人臉上都蓋著 😄 表情符號。",
       }],
     }, {
@@ -292,7 +292,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       period: "2012 年 3 月 – 2015 年 11 月",
       summary: "在 IGS 期間同樣成立了熱舞社，並舉辦過兩次成果發表會，讓平時少有交集的各個單位，有了難得的互動機會。",
       blocks: [{
-        type: "image", src: "media/igs-pop-dance-club.jpg",
+        type: "image", src: "media/igs-pop-dance-club.jpg", position: "75% 50%", // 方形格裁切時保留我
         alt: "室內籃球場上，一群人穿著印有 POP DANCE 的白色 T 恤、腰間綁著格子襯衫，在籃球架下一起跳舞。右邊數來第二位、穿紅白球鞋的是我，其他人臉上都蓋著 😊 表情符號。",
       }],
     }],

@@ -176,16 +176,17 @@
   }
 
   // Blocks and links go at the end of the card. With an aside (side layout),
-  // photos and videos go there instead, and photos can be enlarged; links go
-  // in their own box, so on a phone they still come after the photos.
-  function recordExtras(article, record, labels, aside, links = article) {
+  // photos and videos go there instead, and photos can be enlarged unless
+  // enlarge is false; links go in their own box, so on a phone they still come
+  // after the photos.
+  function recordExtras(article, record, labels, aside, links = article, enlarge = true) {
     for (const block of record.blocks || []) {
       if (!block) continue;
       let content;
       if (block.type === "text") content = element("p", "chapter-text", block.text);
       if (block.type === "image") {
         content = figure(block.src, block.alt, block.caption, "chapter-media");
-        if (content && aside) content = enlargeable(content, block, record, labels);
+        if (content && aside && enlarge) content = enlargeable(content, block, record, labels);
       }
       if (block.type === "youtube") content = video(block, labels);
       if (content) (aside && block.type !== "text" ? aside : article).append(content);
@@ -228,11 +229,13 @@
   // Every record, in a list or on a timeline, is the same card: period, title
   // (or role), organization, summary, points, other fields, then blocks and links.
   // A record with an id can be opened directly at #chapter/<chapter>/<id>.
-  // With side set (chapter.recordMedia "side"), the text and links go in a column
-  // on the left and the photos and videos in a narrower one on the right.
-  function recordCard(record, fields, labels, className, side = false) {
+  // Options: side (chapter.recordMedia "side") puts the text and links in a
+  // column on the left and the photos and videos in a narrower one on the
+  // right; enlarge (default: side) lets those photos open in the viewer;
+  // anchor (default: true) gives the card its #chapter/<chapter>/<id> id.
+  function recordCard(record, fields, labels, className, { side = false, enlarge = side, anchor = true } = {}) {
     const card = element("article", "record-card" + (className ? " " + className : ""));
-    if (record.id) card.id = "record-" + record.id;
+    if (record.id && anchor) card.id = "record-" + record.id;
     const text = side ? element("div", "record-text") : card;
     const aside = side ? element("div", "record-aside") : null;
     const links = side ? element("div", "record-links") : card;
@@ -251,7 +254,7 @@
       details.classList.add("record-meta");
       text.append(details);
     }
-    recordExtras(text, record, labels, aside, links);
+    recordExtras(text, record, labels, aside, links, enlarge);
     if (side) {
       card.append(text);
       if (aside.childElementCount) {
@@ -347,6 +350,43 @@
     return item;
   }
 
+  // One tile of a gallery (chapter.layout "gallery"): the record's first photo
+  // (or video poster) as a square, with its title and the start of its summary
+  // along the bottom edge. A click builds the whole record, photo beside text,
+  // and hands it to app.js in a "record-open" event to show in the viewer.
+  // An image block's position (CSS object-position, e.g. "70% 40%") picks
+  // which part of the photo the square keeps.
+  function galleryTile(record, group, labels) {
+    const item = element("li", "gallery-item");
+    if (record.id) item.id = "record-" + record.id;
+    const tile = element("button", "gallery-tile");
+    tile.type = "button";
+    tile.setAttribute("aria-haspopup", "dialog");
+    const cover = (record.blocks || []).find(block => block && (block.type === "image" || (block.type === "youtube" && block.poster)));
+    const src = cover && safeURL(cover.type === "image" ? cover.src : cover.poster);
+    if (src) {
+      const photo = element("img", "gallery-photo");
+      photo.src = src;
+      photo.alt = "";
+      photo.loading = "lazy";
+      photo.decoding = "async";
+      if (cover.position) photo.style.objectPosition = cover.position;
+      tile.append(photo);
+    } else {
+      tile.classList.add("gallery-tile--text");
+    }
+    const text = element("span", "gallery-text");
+    text.append(element("span", "gallery-title", record.title || record.role));
+    if (record.summary) text.append(element("span", "gallery-summary", record.summary));
+    tile.append(text);
+    tile.addEventListener("click", () => {
+      const detail = recordCard(record, group.fields, labels, "record-detail", { side: true, enlarge: false, anchor: false });
+      tile.dispatchEvent(new CustomEvent("record-open", { bubbles: true, detail }));
+    });
+    item.append(tile);
+    return item;
+  }
+
   window.renderChapter = function renderChapter(slug, locale = "en", ui = {}, selectedMedia = "photo") {
     const result = document.createDocumentFragment();
     const edition = window.fieldnotesChapters[locale] || window.fieldnotesChapters.en;
@@ -397,10 +437,14 @@
         const list = element("ol", "timeline");
         for (const record of group.records) list.append(timelineItem(record, group, labels));
         block.append(list);
+      } else if (group.records.length && chapter.layout === "gallery") {
+        const list = element("ul", "gallery");
+        for (const record of group.records) list.append(galleryTile(record, group, labels));
+        block.append(list);
       } else if (group.records.length) {
         const list = element("div", "record-list");
         const side = chapter.recordMedia === "side";
-        for (const record of group.records) list.append(recordCard(record, group.fields, labels, "", side));
+        for (const record of group.records) list.append(recordCard(record, group.fields, labels, "", { side }));
         block.append(list);
       } else {
         block.append(element("p", "chapter-empty", group.empty));
