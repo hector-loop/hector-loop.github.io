@@ -351,7 +351,7 @@
   }
 
   // One tile of a gallery (chapter.layout "gallery"): the record's first photo
-  // (or video poster) as a square, with its title and the start of its summary
+  // (or video poster, marked ▶) as a square, with its title and the start of its summary
   // along the bottom edge. A click builds the whole record, photo beside text,
   // and hands it to app.js in a "record-open" event to show in the viewer.
   // An image block's position (CSS object-position, e.g. "70% 40%") picks
@@ -372,6 +372,11 @@
       photo.decoding = "async";
       if (cover.position) photo.style.objectPosition = cover.position;
       tile.append(photo);
+      if (cover.type === "youtube") {
+        const badge = element("span", "gallery-badge", "▶");
+        badge.setAttribute("aria-hidden", "true");
+        tile.append(badge);
+      }
     } else {
       tile.classList.add("gallery-tile--text");
     }
