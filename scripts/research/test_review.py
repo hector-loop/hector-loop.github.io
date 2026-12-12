@@ -17,6 +17,8 @@ class ReviewTests(unittest.TestCase):
             ("同意發布\n\nHector 於 2026年12月12日 寫道：\n> 原信", True),
             ("先改標題\n> 同意發佈", False),
             ("同意發佈\n等我最後看過再上線", False),
+            ("同意發佈\n> 前一版原稿\n但等我下週再確認", False),
+            ("On Sat, Hector wrote:\n同意發佈", False),
             ("> 同意發佈", False),
             ("", False),
         ]:

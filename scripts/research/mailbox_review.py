@@ -90,13 +90,9 @@ def explicit_approval(msg):
     part = msg.get_body(preferencelist=("plain",))
     if not part:
         return False
-    lines = []
-    for line in part.get_content().splitlines():
-        line = line.strip()
-        if line.startswith(">") or re.match(r"^(?:On |在 |於 ).*(?:wrote:|寫道[：:]|提到[：:])$", line, re.I):
-            break
-        if line.endswith(("寫道：", "寫道:", "wrote:", "提到：")):
-            break
-        if line:
-            lines.append(line)
-    return lines in (["同意發佈"], ["同意發布"])
+    lines = [line.strip() for line in part.get_content().splitlines() if line.strip()]
+    if not lines or lines[0] not in ("同意發佈", "同意發布"):
+        return False
+    # An unquoted qualification below a quotation still belongs to the owner.
+    return all(line.startswith(">") or line.endswith(("寫道：", "寫道:", "wrote:", "提到："))
+               for line in lines[1:])
