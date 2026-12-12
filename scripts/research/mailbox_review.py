@@ -15,10 +15,7 @@ HEADERS = "SUBJECT FROM TO MESSAGE-ID IN-REPLY-TO X-HL-PAPER"
 
 
 def credentials():
-    user = os.environ["GMAIL_USER"].strip().lower()
-    if user != OWNER:
-        raise ValueError("The review mailbox must belong to the site owner")
-    return user, os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
+    return os.environ["GMAIL_USER"].strip(), os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
 
 
 def checked(result):
@@ -36,13 +33,18 @@ def sent_mail():
             if b"\\sent" in folder.lower().split(b")", 1)[0].split(b"(")[-1].split():
                 name = re.search(rb'\)\s+(?:"[^"]+"|NIL)\s+(.+)$', folder).group(1)
                 checked(mail.select(name, readonly=True))
+                # A Gmail login can be a short name or alias. Let Gmail resolve
+                # "me" and verify the owner against the site's actual sent mail.
+                query = f'"from:me from:{OWNER} {{subject:HL-AI subject:hector-loop.github.io}}"'
+                if not checked(mail.uid("search", None, "X-GM-RAW", query))[0]:
+                    raise ValueError("Could not verify the owner's site mail in Gmail Sent")
                 yield mail
                 return
         raise RuntimeError("Gmail Sent folder was not available")
 
 
 def review_headers(mail):
-    uids = checked(mail.uid("search", None, 'X-GM-RAW', '"subject:HL-AI"'))[0].split()
+    uids = checked(mail.uid("search", None, 'X-GM-RAW', '"from:me subject:HL-AI"'))[0].split()
     result = []
     for start in range(0, len(uids), 75):
         rows = checked(mail.uid("fetch", b",".join(uids[start:start + 75]), f"(UID BODY.PEEK[HEADER.FIELDS ({HEADERS})])"))
