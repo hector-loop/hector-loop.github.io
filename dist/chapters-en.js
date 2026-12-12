@@ -321,7 +321,7 @@ window.fieldnotesChapters = {
         summary: "At IGS, I started a pop dance club as well, and we put on two showcases that gave departments with little day-to-day contact a rare chance to get together.",
         blocks: [{
           type: "image", src: "media/igs-pop-dance-club.jpg", position: "75% 50%", // keeps me in the square tile
-          alt: "On an indoor basketball court, a group in white POP DANCE T-shirts, with plaid shirts tied around their waists, dance together beneath the hoop. I’m second from the right, in red-and-white sneakers; everyone else has a 😊 emoji over their face.",
+          alt: "On an indoor basketball court, a group in white POP DANCE T-shirts, with plaid shirts tied around their waists, dance together beneath the hoop. I’m second from the right, in red-and-white sneakers; everyone else has a 😎 emoji over their face.",
         }],
       }],
     },
