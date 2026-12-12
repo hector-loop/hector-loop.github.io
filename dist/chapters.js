@@ -266,10 +266,68 @@
     return card;
   }
 
+  // A long body (group.collapseLines: n) shows its first n lines of paragraph
+  // text, fading out, above a "Read more" button that opens the rest and then
+  // closes it again; a body with n lines or fewer has no button. The lines are
+  // counted again whenever their width or font changes, and on a hidden tab
+  // when it is first shown. Tabbing into the hidden part opens it.
+  function readMore(content, lines, labels, id) {
+    const wrap = element("div", "read-more");
+    const clip = element("div", "read-more-clip");
+    const toggle = element("button", "read-more-toggle");
+    clip.id = id;
+    toggle.type = "button";
+    toggle.hidden = true;
+    toggle.setAttribute("aria-controls", id);
+    clip.append(content);
+    wrap.append(clip, toggle);
+    let open = false;
+    // How far below the top of the content the nth line ends, or null if it all fits.
+    function cutoff() {
+      const rows = [...content.querySelectorAll(".chapter-text")].map(paragraph => {
+        const box = paragraph.getBoundingClientRect();
+        const height = parseFloat(getComputedStyle(paragraph).lineHeight);
+        return { top: box.top, height, count: Math.round(box.height / height) };
+      });
+      if (rows.reduce((sum, row) => sum + row.count, 0) <= lines) return null;
+      const origin = content.getBoundingClientRect().top;
+      let left = lines;
+      for (const row of rows) {
+        if (row.count >= left) return row.top - origin + left * row.height;
+        left -= row.count;
+      }
+    }
+    function show(value) {
+      open = value;
+      wrap.classList.toggle("read-more--closed", !open && !toggle.hidden);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? labels.readLess : labels.readMore;
+    }
+    function measure() {
+      if (!content.offsetWidth) return;
+      const height = cutoff();
+      toggle.hidden = height == null;
+      if (height != null) clip.style.setProperty("--read-more-height", Math.ceil(height) + "px");
+      show(open);
+    }
+    toggle.addEventListener("click", () => {
+      show(!open);
+      if (!open) toggle.scrollIntoView({ block: "nearest" });
+    });
+    clip.addEventListener("focusin", event => {
+      if (open || toggle.hidden) return;
+      show(true);
+      event.target.scrollIntoView({ block: "nearest" });
+    });
+    new ResizeObserver(measure).observe(content);
+    return wrap;
+  }
+
   // Tabs: a list of short labels beside one open record. The label is
   // record.tab, or else its institution, organization or title.
-  function tabPanel(record, group, labels) {
+  function tabPanel(record, group, labels, id) {
     const panel = element("div", "tabs-panel");
+    panel.id = id;
     const heading = element("h3", "tabs-title", record.title);
     const where = record.institution || record.organization;
     if (where) heading.append(" ", element("span", "tabs-where", "@ " + where));
@@ -286,7 +344,13 @@
       details.classList.add("record-meta");
       panel.append(details);
     }
-    recordExtras(panel, record, labels);
+    if (group.collapseLines > 0) {
+      const body = element("div", "read-more-content");
+      recordExtras(body, record, labels);
+      panel.append(readMore(body, group.collapseLines, labels, id + "-more"));
+    } else {
+      recordExtras(panel, record, labels);
+    }
     return panel;
   }
 
@@ -298,11 +362,10 @@
     list.setAttribute("aria-label", group.title);
     const tabs = group.records.map((record, index) => {
       const tab = element("button", "tabs-tab", record.tab || record.institution || record.organization || record.title);
-      const panel = tabPanel(record, group, labels);
+      // A record with an id opens directly at #chapter/<chapter>/<id>, on its own tab.
+      const panel = tabPanel(record, group, labels, record.id ? "record-" + record.id : idBase + "-panel-" + index);
       tab.type = "button";
       tab.id = idBase + "-tab-" + index;
-      // A record with an id opens directly at #chapter/<chapter>/<id>, on its own tab.
-      panel.id = record.id ? "record-" + record.id : idBase + "-panel-" + index;
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", panel.id);
       panel.setAttribute("role", "tabpanel");

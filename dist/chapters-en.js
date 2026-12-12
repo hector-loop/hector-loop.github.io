@@ -10,6 +10,8 @@ window.fieldnotesChapterLabels = {
     externalVideo: "Watch on YouTube",
     video: "YouTube video",
     resource: "View resource",
+    readMore: "Read more",
+    readLess: "Show less",
   },
 };
 

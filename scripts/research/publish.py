@@ -16,7 +16,7 @@ SUFFIX = '''
 
 for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI"]]) {
   window.fieldnotesChapters[locale]["education-research"].groups.unshift({
-    title, fields: {}, linkTabs: true, records: window.fieldnotesAIArticles[locale],
+    title, fields: {}, linkTabs: true, collapseLines: 10, records: window.fieldnotesAIArticles[locale],
   });
 }
 '''
