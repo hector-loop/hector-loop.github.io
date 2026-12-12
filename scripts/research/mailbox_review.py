@@ -99,6 +99,12 @@ def originals(headers):
     return found
 
 
+def tested_papers(headers):
+    """Papers of earlier test emails, so each new test shows another paper."""
+    return {str(msg["X-HL-Paper"]).strip() for _, msg in headers
+            if str(msg["Subject"]).startswith("[HL-AI 測試] ") and msg["X-HL-Paper"] and not msg["In-Reply-To"]}
+
+
 def review_state(mail, today, recent_days=7):
     """Whether today's bilingual review was sent, every paper sent for review, and those of the past week.
 

@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 from article import make_message, reviewed_content
 from mailbox_review import (credentials, deliver_to_inbox, inbox_report, originals, review_headers,
-                            review_state, sent_mail)
+                            review_state, sent_mail, tested_papers)
 
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 TODAY = datetime.now(ZoneInfo("Asia/Taipei")).date()
@@ -224,6 +224,9 @@ def select_source(used, recent):
 def prepare_selection():
     with sent_mail() as mail:
         sent_today, used, recent = review_state(mail, TODAY.isoformat(), RECENT_DAYS)
+        if os.environ.get("TEST") == "true":
+            # Tests never count as reviews, but a new test should not repeat an earlier test's paper.
+            used |= tested_papers(review_headers(mail))
     if sent_today:
         print("The owner's Sent folder already contains today's bilingual review.")
         if os.environ.get("PREVIEW") != "true":

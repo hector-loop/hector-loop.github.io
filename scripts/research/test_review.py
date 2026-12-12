@@ -10,7 +10,7 @@ from unittest import mock
 import draft
 import mailbox_review
 from article import PNG_SIGNATURE, make_message, reviewed_content
-from mailbox_review import explicit_approval, label_state, originals, reply_shape, review_state
+from mailbox_review import explicit_approval, label_state, originals, reply_shape, review_state, tested_papers
 from publish import FILENAME, PREFIX, bilingual_ids, records_from, store_approved
 
 
@@ -159,6 +159,10 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue(str(test["Subject"]).startswith("[HL-AI 測試] "))
         self.assertEqual(originals([(b"1", test)]), {})
         self.assertEqual(reviewed_content(test, self.article["date"]), (self.article, self.figures))
+        review = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures).as_bytes())
+        paper = self.article["editions"]["zh-Hant"]["sources"][0]["href"]
+        self.assertEqual(tested_papers([(b"1", test), (b"2", review)]), {paper})
+        self.assertEqual(tested_papers([(b"2", review)]), set())
 
     def choose(self, candidates, covered, past_words=()):
         def page(url, *args, **kwargs):
