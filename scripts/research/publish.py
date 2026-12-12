@@ -1,12 +1,17 @@
 """Add the exact emailed text and image after a direct, explicit owner reply."""
 import json
 import os
+from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import urlopen
+from zoneinfo import ZoneInfo
 
 from article import LOCALES, check_article, reviewed_content
-from mailbox_review import explicit_approval, full_message, originals, review_headers, sent_mail
+from mailbox_review import explicit_approval, full_message, originals, reply_shape, review_headers, sent_mail
+
+# Replies to recently published days are still read, so the run log confirms how they were understood.
+AUDIT_DAYS = 7
 
 ROOT = Path(__file__).resolve().parents[2]
 FILENAME = "ai-explorations.js"
@@ -88,14 +93,18 @@ def live_ids():
     except HTTPError as exc:
         if exc.code == 404:
             return set()
-        raise
+        print(f"The live site answered {exc.code}; it is checked again next hour.")
+    except (OSError, ValueError) as exc:
+        print(f"Could not read the live site ({type(exc).__name__}); it is checked again next hour.")
+    return None
 
 
 def main():
     dist = ROOT / "dist"
     archive = dist / FILENAME
     existing = bilingual_ids(records_from(archive.read_text())) if archive.exists() else set()
-    approved = []
+    audit_from = (datetime.now(ZoneInfo("Asia/Taipei")).date() - timedelta(days=AUDIT_DAYS)).isoformat()
+    approved, queued = [], set()
     with sent_mail() as mail:
         headers = review_headers(mail)
         drafts = originals(headers)
@@ -104,17 +113,28 @@ def main():
             if not parent:
                 continue
             original, day, _ = parent
-            if "ai-" + day in existing:
+            published = "ai-" + day in existing
+            if day in queued or (published and day < audit_from):
                 continue
-            if not explicit_approval(full_message(mail, uid)):
+            reply = full_message(mail, uid)
+            if not explicit_approval(reply):
+                print(f"{day}: a reply is not an approval, so nothing is published ({reply_shape(reply)}).")
+                continue
+            if published:
+                print(f"{day}: approved and already published.")
                 continue
             article, figures = reviewed_content(full_message(mail, original), day)
-            if "en" in article["editions"]:
-                approved.append((article, figures))
-                existing.add("ai-" + day)
+            if "en" not in article["editions"]:
+                print(f"{day}: the approved email has only the Chinese edition, so it is not published.")
+                continue
+            print(f"{day}: approved; publishing both editions.")
+            approved.append((article, figures))
+            queued.add(day)
     changed = store_approved(dist, approved)
+    existing |= changed
     # A successful git push with a failed deploy is retried on subsequent checks.
-    deploy = bool(changed) or bool(existing and not existing.issubset(live_ids()))
+    live = live_ids() if existing and not changed else None
+    deploy = bool(changed) or (live is not None and not existing.issubset(live))
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print("changed=" + str(bool(changed)).lower(), file=out)
         print("deploy=" + str(deploy).lower(), file=out)

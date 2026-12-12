@@ -26,8 +26,8 @@ In the repository's Settings → Pages, set Source to "GitHub Actions" once.
 
 ## 與 AI 的探索
 
-「Research articles」在台灣時間每天 09:00 排程選題，從 arXiv 與 Hugging Face Daily Papers 找近期研究，撰寫繁體中文稿、譯成英文，再將兩版全文、來源與各自語言的配圖合寄到 Hector 的個人 Gmail。11:37 的備援排程只補寄當天缺少的審稿信。
+「Research articles」在台灣時間每天 09:00 排程選題，從 arXiv 與 Hugging Face Daily Papers 找近期研究，撰寫繁體中文稿、譯成英文，再將兩版全文、來源與各自語言的配圖合寄到 Hector 的個人 Gmail。11:37 的備援排程只在當天還沒寄出中英文審稿信時補寄；只有中文的舊格式信不算。寄出後會確認審稿信以未讀狀態出現在收件匣。
 
-直接回覆原信，只寫「同意發佈」，即可一併核准同封信內的中英文版本。每小時第 23 分的排程會在 Hector 的寄件備份中核對回覆與原稿，將兩版刊登在「學歷與研究」最上方的「與 AI 的探索」。切換網站語言會開啟同一篇文章的另一個版本。
+直接回覆原信，只寫「同意發佈」，即可一併核准同封信內的中英文版本。每小時第 23 分的排程會在 Hector 的寄件備份中核對回覆與原稿，將兩版刊登在「學歷與研究」最上方的「與 AI 的探索」。Gmail 自動折行的引用標頭、手機預設簽名，以及「-- 」之後的簽名檔都不影響判斷；回覆裡有其他文字就不會刊登。Actions 紀錄會寫出每封回覆的判斷，只記錄版面結構，不含內容。切換網站語言會開啟同一篇文章的另一個版本。
 
 可在 GitHub Actions 手動執行 `preview` 驗證選題、撰稿、配圖與郵件格式，`draft` 寄出當日稿件，或 `approvals` 處理核准信。排程沿用現有的 `GMAIL_USER` 與 `GMAIL_APP_PASSWORD`。

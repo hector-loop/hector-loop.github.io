@@ -17,7 +17,8 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from article import make_message, reviewed_content
-from mailbox_review import credentials, prior_drafts, sent_mail
+from mailbox_review import (credentials, deliver_to_inbox, inbox_report, originals, review_headers,
+                            review_state, sent_mail)
 
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 TODAY = datetime.now(ZoneInfo("Asia/Taipei")).date()
@@ -48,6 +49,11 @@ def text_only(html):
     return " ".join(unescape(re.sub(r"<[^>]+>", " ", html)).split())
 
 
+def one_line(text):
+    # arXiv wraps titles and abstracts; review email values must survive an HTML round trip.
+    return " ".join(str(text).split())
+
+
 def recent_papers(topics):
     pool = {}
     # arXiv searches also find specialist subjects that rarely appear on Daily Papers.
@@ -58,7 +64,8 @@ def recent_papers(topics):
         ns = "{http://www.w3.org/2005/Atom}"
         for item in atom.findall(ns + "entry"):
             paper_id = re.sub(r"v\d+$", "", item.findtext(ns + "id").split("/abs/")[-1])
-            pool[paper_id] = {"id": paper_id, "title": item.findtext(ns + "title"), "summary": item.findtext(ns + "summary"),
+            pool[paper_id] = {"id": paper_id, "title": one_line(item.findtext(ns + "title")),
+                              "summary": one_line(item.findtext(ns + "summary")),
                               "date": item.findtext(ns + "published")[:10]}
     except NETWORK_ERRORS:
         print("The specialist feed is unavailable; checking the community index.")
@@ -69,7 +76,7 @@ def recent_papers(topics):
             for row in rows:
                 paper = row["paper"]
                 key = paper["id"]
-                pool[key] = {"id": key, "title": paper["title"], "summary": paper["summary"],
+                pool[key] = {"id": key, "title": one_line(paper["title"]), "summary": one_line(paper["summary"]),
                              "date": paper["publishedAt"][:10], "community": True}
         except (KeyError, *NETWORK_ERRORS):
             continue
@@ -138,9 +145,9 @@ def select_source(used):
 
 def prepare_selection():
     with sent_mail() as mail:
-        days, used = prior_drafts(mail)
-    if TODAY.isoformat() in days:
-        print("The owner's Sent folder already contains today's review.")
+        sent_today, used = review_state(mail, TODAY.isoformat())
+    if sent_today:
+        print("The owner's Sent folder already contains today's bilingual review.")
         if os.environ.get("PREVIEW") != "true":
             return
     paper = select_source(used)
@@ -172,6 +179,7 @@ def generate_fields(locale, prompt, context):
             continue
         if not isinstance(draft, dict) or not all(isinstance(draft.get(k), str) and draft[k].strip() for k in fields):
             continue
+        draft = {k: one_line(draft[k]) for k in fields}
         body = " ".join(draft[key] for key in PARAGRAPH_FIELDS)
         if locale == "zh-Hant" and len(body) >= 140 and re.search(r"[\u4e00-\u9fff]", draft["title"]):
             return draft
@@ -282,15 +290,22 @@ def send():
             smtp.login(*credentials())
             smtp.noop()
         print("Gmail SMTP verified for delivery.")
+        with sent_mail() as mail:
+            latest = max(originals(review_headers(mail)).values(), key=lambda original: original[1])
+        print(f"Latest review email ({latest[1]}) in Gmail: {inbox_report(latest[2]['Message-ID'])}.")
         return
     with sent_mail() as mail:
-        days, _ = prior_drafts(mail)
-        if TODAY.isoformat() in days:
+        sent_today, _ = review_state(mail, TODAY.isoformat())
+        if sent_today:
+            print("Today's bilingual review was already sent.")
             return
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=45) as smtp:
         smtp.login(*credentials())
         smtp.send_message(message)
     print("Gmail accepted the review message.")
+    in_inbox, unread = deliver_to_inbox(message["Message-ID"])
+    print("The review email is unread in the Inbox" + ("." if in_inbox and unread else
+          f" (Gmail had filed it {'in the Inbox as read' if in_inbox else 'under Sent only'}; corrected)."))
 
 
 if __name__ == "__main__":

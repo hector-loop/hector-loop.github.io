@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 OWNER = "hectormao1025@gmail.com"
+SENDER_NAME = "Hector’s Loop"
 LOCALES = ("zh-Hant", "en")
 FIGURE_IDS = {"zh-Hant": "research-figure", "en": "research-figure-en"}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
@@ -58,10 +59,10 @@ def make_message(article, figures):
     check_article(article, figures)
     day, editions = article["date"], article["editions"]
     greeting = f"Hector，你好。請審閱 {day} 的繁體中文、英文全文與兩版配圖。"
-    guide = "若同意兩個版本一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封信，只寫「同意發佈」。若要修改，請在原本的 ChatGPT 對話告訴我想改的地方，修訂稿會再送審。"
+    guide = "若同意兩個版本一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封信，只寫「同意發佈」。沒有這則回覆，稿件就不會刊登；若想修改或不刊登，不回覆即可。"
     sections = [edition_parts(locale, editions[locale]) for locale in LOCALES]
     msg = EmailMessage()
-    msg["From"] = f"Hector’s Loop <{OWNER}>"
+    msg["From"] = f"{SENDER_NAME} <{OWNER}>"
     msg["To"] = OWNER
     msg["Subject"] = f"[HL-AI {day}] 與 AI 的探索｜中英文審稿｜{editions['zh-Hant']['title']}"
     msg["Date"] = formatdate(localtime=False)
