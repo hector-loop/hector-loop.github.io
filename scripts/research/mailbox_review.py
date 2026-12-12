@@ -91,7 +91,8 @@ def explicit_approval(msg):
     if not part:
         return False
     lines = [line.strip() for line in part.get_content().splitlines() if line.strip()]
-    if not lines or lines[0] not in ("同意發佈", "同意發布"):
+    # Gmail wraps bold or italic text in matching markers in the plain-text part.
+    if not lines or not re.fullmatch(r"(?P<emphasis>\*{0,3}|_{1,3})同意發[佈布](?P=emphasis)", lines[0]):
         return False
     # An unquoted qualification below a quotation still belongs to the owner.
     return all(line.startswith(">") or line.endswith(("寫道：", "寫道:", "wrote:", "提到："))

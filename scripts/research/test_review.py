@@ -15,6 +15,12 @@ class ReviewTests(unittest.TestCase):
         for body, expected in [
             ("同意發佈\n\nOn Sat, Hector wrote:\n> 原信", True),
             ("同意發布\n\nHector 於 2026年12月12日 寫道：\n> 原信", True),
+            ("*同意發佈*\r\n\r\nOn Sat, Hector wrote:\r\n> 原信", True),
+            ("**同意發布**", True),
+            ("_同意發佈_", True),
+            ("*同意發佈", False),
+            ("> *同意發佈*", False),
+            ("*同意發佈*\n> 原信\n圖表先改好再上線", False),
             ("先改標題\n> 同意發佈", False),
             ("同意發佈\n等我最後看過再上線", False),
             ("同意發佈\n> 前一版原稿\n但等我下週再確認", False),
