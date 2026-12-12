@@ -15,17 +15,20 @@ SUFFIX = '''
 ;
 
 for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI · 繁體中文"]]) {
-  window.fieldnotesChapters[locale]["education-research"].groups.push({
+  window.fieldnotesChapters[locale]["education-research"].groups.unshift({
     title, fields: {}, records: window.fieldnotesAIArticles,
   });
 }
 '''
+# Pages can still serve an archive that added the section at the end.
+LEGACY_SUFFIX = SUFFIX.replace(".groups.unshift(", ".groups.push(")
 
 
 def records_from(script):
-    if not script.startswith(PREFIX) or not script.endswith(SUFFIX):
+    suffix = SUFFIX if script.endswith(SUFFIX) else LEGACY_SUFFIX
+    if not script.startswith(PREFIX) or not script.endswith(suffix):
         raise ValueError("Unrecognized research archive format")
-    return json.loads(script[len(PREFIX):-len(SUFFIX)])
+    return json.loads(script[len(PREFIX):-len(suffix)])
 
 
 def store_approved(dist, approved):

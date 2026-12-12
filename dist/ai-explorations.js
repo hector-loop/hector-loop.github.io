@@ -49,7 +49,7 @@ window.fieldnotesAIArticles = [
 ;
 
 for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI · 繁體中文"]]) {
-  window.fieldnotesChapters[locale]["education-research"].groups.push({
+  window.fieldnotesChapters[locale]["education-research"].groups.unshift({
     title, fields: {}, records: window.fieldnotesAIArticles,
   });
 }

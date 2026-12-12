@@ -54,6 +54,13 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual([p["text"] for p in records[0]["blocks"][:-1]], a["paragraphs"])
             self.assertEqual((root / records[0]["blocks"][-1]["src"]).read_bytes(), png)
 
+            archive = root / FILENAME
+            archive.write_text(archive.read_text().replace(".groups.unshift(", ".groups.push("))
+            newer = dict(a, date="2020-01-03")
+            self.assertEqual(store_approved(root, [(newer, png)]), {"ai-2020-01-03"})
+            self.assertIn(".groups.unshift(", archive.read_text())
+            self.assertEqual([r["id"] for r in records_from(archive.read_text())], ["ai-2020-01-03", "ai-2020-01-02"])
+
 
 if __name__ == "__main__":
     unittest.main()
