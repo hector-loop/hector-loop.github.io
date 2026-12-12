@@ -375,6 +375,42 @@
       panels.append(panel);
       return { tab, panel };
     });
+    // On narrow screens the labels form one row that scrolls sideways. Arrows
+    // over its ends show which way more labels are hidden and page the row
+    // by tap, which works even where a swipe does not. Keyboard and screen
+    // reader users reach every tab through the tab list itself.
+    const bar = element("div", "tabs-bar");
+    const arrows = [-1, 1].map(direction => {
+      const arrow = element("button", "tabs-scroll " + (direction < 0 ? "tabs-scroll--back" : "tabs-scroll--ahead"));
+      arrow.type = "button";
+      arrow.tabIndex = -1;
+      arrow.hidden = true;
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.addEventListener("click", () => {
+        list.scrollBy({ left: direction * Math.max(list.clientWidth - 2 * arrow.offsetWidth, list.clientWidth / 2), behavior: motion() });
+      });
+      return arrow;
+    });
+    bar.append(list, ...arrows);
+    function motion() {
+      return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    }
+    function edges() {
+      const room = list.scrollWidth - list.clientWidth;
+      arrows[0].hidden = list.scrollLeft <= 1;
+      arrows[1].hidden = list.scrollLeft >= room - 1;
+    }
+    list.addEventListener("scroll", edges, { passive: true });
+    const resize = new ResizeObserver(edges);
+    resize.observe(list);
+    for (const { tab } of tabs) resize.observe(tab);
+    // Bring the chosen label to the middle of the row, so a label cut off at
+    // an edge comes fully into view along with the start of its neighbors.
+    function reveal(tab) {
+      if (list.scrollWidth <= list.clientWidth) return;
+      const left = tab.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
+      list.scrollTo({ left: left - (list.clientWidth - tab.offsetWidth) / 2, behavior: motion() });
+    }
     function select(index, focus, notify = true) {
       tabs.forEach(({ tab, panel }, i) => {
         tab.setAttribute("aria-selected", String(i === index));
@@ -382,6 +418,7 @@
         panel.hidden = i !== index;
       });
       if (focus) tabs[index].tab.focus();
+      reveal(tabs[index].tab);
       if (notify && onSelect) onSelect(group.records[index].id);
     }
     list.addEventListener("click", event => {
@@ -397,7 +434,7 @@
       select((next + tabs.length) % tabs.length, true);
     });
     select(0, false, false);
-    wrap.append(list, panels);
+    wrap.append(bar, panels);
     return wrap;
   }
 
