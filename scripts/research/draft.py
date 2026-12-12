@@ -4,6 +4,7 @@ import os
 import re
 import smtplib
 import ssl
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
@@ -138,9 +139,10 @@ def select_source(used):
 def prepare_selection():
     with sent_mail() as mail:
         days, used = prior_drafts(mail)
-    if TODAY.isoformat() in days and os.environ.get("PREVIEW") != "true":
-        print("A review email already exists for this Taipei date.")
-        return
+    if TODAY.isoformat() in days:
+        print("The owner's Sent folder already contains today's review.")
+        if os.environ.get("PREVIEW") != "true":
+            return
     paper = select_source(used)
     (TMP / "hl-research-source.json").write_text(json.dumps(paper, ensure_ascii=False))
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -165,7 +167,11 @@ title 是有辨識度的繁中標題。另為本篇繪圖提供 figure_title（2
                              ("title", "date", "summary", "anchor", "comments")}, ensure_ascii=False)}]}
     for attempt in range(2):
         response = json.loads(request("http://127.0.0.1:11434/api/chat", payload, timeout=1000))
-        draft = json.loads(response["message"]["content"])
+        # Match the site's Taiwan Traditional Chinese edition even when the model
+        # mixes simplified characters into an otherwise valid response.
+        converted = subprocess.run(["opencc", "-c", "s2twp.json"], input=response["message"]["content"],
+                                   capture_output=True, text=True, check=True)
+        draft = json.loads(converted.stdout)
         if all(isinstance(draft.get(k), str) and draft[k].strip() for k in fields):
             if len("".join(draft[k] for k in fields[1:5])) >= 140 and re.search(r"[\u4e00-\u9fff]", draft["title"]):
                 break
@@ -232,6 +238,12 @@ def send():
     from email import policy
     from email.parser import BytesParser
     message = BytesParser(policy=policy.default).parsebytes((TMP / "hl-review.eml").read_bytes())
+    if os.environ.get("PREVIEW") == "true":
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=45) as smtp:
+            smtp.login(*credentials())
+            smtp.noop()
+        print("Gmail SMTP verified for delivery.")
+        return
     with sent_mail() as mail:
         days, _ = prior_drafts(mail)
         if TODAY.isoformat() in days:

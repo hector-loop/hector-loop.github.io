@@ -52,20 +52,21 @@ jobs:
           docker run --detach --name research-writer --publish 127.0.0.1:11434:11434 \
             --volume "$HOME/.ollama/models:/root/.ollama/models" \
             ollama/ollama@sha256:a5409cb903d30f9cd67e9f430dd336ddc9274e16fd78f75b675c42065991b4fd
-          curl --silent --fail --retry 12 --retry-connrefused http://localhost:11434/api/version
+          curl --silent --show-error --fail --max-time 5 --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:11434/api/version
           docker exec research-writer ollama pull qwen3:4b-instruct-2507-q4_K_M
       - name: Prepare article and illustration
         if: steps.selection.outputs.ready == 'true'
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install -y python3-pil fonts-noto-cjk
+          sudo apt-get -qq install -y python3-pil fonts-noto-cjk opencc
           /usr/bin/python3 scripts/research/draft.py write
-      - name: Send for review
-        if: steps.selection.outputs.ready == 'true' && github.event_name != 'push' && inputs.task != 'preview'
+      - name: Verify delivery or send for review
+        if: steps.selection.outputs.ready == 'true'
         run: python3 scripts/research/draft.py send
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PREVIEW: ${{ github.event_name == 'push' || inputs.task == 'preview' }}
 
   approvals:
     if: github.event.schedule == '23 * * * *' || inputs.task == 'approvals'
