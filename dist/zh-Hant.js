@@ -269,7 +269,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     records: [{
       title: "確診多發性硬化症",
       period: "2021 年 12 月 30 日",
-      summary: "萬分一的 MS 確診，生活轉了個彎。",
+      summary: "萬分之一的 MS 確診，生活轉了個彎。",
       place: "臺北榮民總醫院",
       blocks: [{
         type: "image", src: "media/brain-mri.jpg",
