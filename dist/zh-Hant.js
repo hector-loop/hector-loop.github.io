@@ -268,9 +268,9 @@ window.fieldnotesChapters["zh-Hant"] = {
     // 新的放最前面。
     records: [{
       title: "確診多發性硬化症",
+      organization: "臺北榮民總醫院",
       period: "2021 年 12 月 30 日",
       summary: "萬分之一的 MS 確診，生活轉了個彎。",
-      place: "臺北榮民總醫院",
       blocks: [{
         type: "image", src: "media/brain-mri.jpg",
         alt: "2021 年 12 月 30 日我的腦部 MRI 橫切面影像。中間左右兩側各有一個小亮點，用青色圓圈標出 A、B。下方註記寫著「AI 參考圈選　畫面左為病人右側」。",

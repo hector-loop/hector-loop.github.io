@@ -296,9 +296,9 @@ window.fieldnotesChapters = {
       // Newest first.
       records: [{
         title: "Diagnosed with multiple sclerosis",
+        organization: "Taipei Veterans General Hospital",
         period: "Dec 30, 2021",
         summary: "A one-in-ten-thousand MS diagnosis, and life took a turn.",
-        place: "Taipei Veterans General Hospital",
         blocks: [{
           type: "image", src: "media/brain-mri.jpg",
           alt: "An axial MRI scan of my brain from Dec 30, 2021. Two small bright spots near the middle, one on each side, are circled in cyan and labeled A and B. A note at the bottom, in Chinese, says the circles were suggested by AI and that the left of the image is the patient’s right.",
