@@ -2,3 +2,4 @@
 *.bak
 digest-title.txt
 digest-body.txt
+__pycache__/
