@@ -290,7 +290,7 @@
     return panel;
   }
 
-  function recordTabs(group, idBase, labels) {
+  function recordTabs(group, idBase, labels, onSelect) {
     const wrap = element("div", "tabs");
     const list = element("div", "tabs-list");
     const panels = element("div", "tabs-panels");
@@ -312,13 +312,14 @@
       panels.append(panel);
       return { tab, panel };
     });
-    function select(index, focus) {
+    function select(index, focus, notify = true) {
       tabs.forEach(({ tab, panel }, i) => {
         tab.setAttribute("aria-selected", String(i === index));
         tab.tabIndex = i === index ? 0 : -1;
         panel.hidden = i !== index;
       });
       if (focus) tabs[index].tab.focus();
+      if (notify && onSelect) onSelect(group.records[index].id);
     }
     list.addEventListener("click", event => {
       const index = tabs.findIndex(({ tab }) => tab === event.target.closest('[role="tab"]'));
@@ -332,7 +333,7 @@
       event.preventDefault();
       select((next + tabs.length) % tabs.length, true);
     });
-    select(0, false);
+    select(0, false, false);
     wrap.append(list, panels);
     return wrap;
   }
@@ -393,7 +394,7 @@
     return item;
   }
 
-  window.renderChapter = function renderChapter(slug, locale = "en", ui = {}, selectedMedia = "photo") {
+  window.renderChapter = function renderChapter(slug, locale = "en", ui = {}, selectedMedia = "photo", onRecordSelect) {
     const result = document.createDocumentFragment();
     const edition = window.fieldnotesChapters[locale] || window.fieldnotesChapters.en;
     const labels = ui.chapter || window.fieldnotesChapterLabels[locale] || window.fieldnotesChapterLabels.en;
@@ -437,7 +438,7 @@
       block.append(element("h2", "chapter-subheading", group.title));
       if (group.records.length && tabbed) {
         block.classList.add("chapter-group--tabs");
-        block.append(recordTabs(group, slug + "-" + groupIndex, labels));
+        block.append(recordTabs(group, slug + "-" + groupIndex, labels, group.linkTabs && onRecordSelect));
       } else if (group.records.length && timeline) {
         block.classList.add("chapter-group--timeline");
         const list = element("ol", "timeline");

@@ -149,9 +149,39 @@ def prepare_selection():
         print("ready=true", file=out)
 
 
-def write_article(paper):
-    fields = ["title", "opening", "method", "finding", "application", "figure_title", "input", "approach", "observation"]
+PARAGRAPH_FIELDS = ("opening", "method", "finding", "application")
+ILLUSTRATION_FIELDS = ("input", "approach", "observation")
+
+
+def generate_fields(locale, prompt, context):
+    fields = ("title", *PARAGRAPH_FIELDS, "figure_title", *ILLUSTRATION_FIELDS)
     schema = {"type": "object", "properties": {k: {"type": "string"} for k in fields}, "required": fields}
+    payload = {"model": MODEL, "format": schema, "stream": False,
+               "options": {"temperature": 0.25, "num_ctx": 8192, "num_predict": 2000},
+               "messages": [{"role": "system", "content": prompt},
+                            {"role": "user", "content": json.dumps(context, ensure_ascii=False)}]}
+    for _ in range(2):
+        response = json.loads(request("http://127.0.0.1:11434/api/chat", payload, timeout=1000))
+        text = response["message"]["content"]
+        if locale == "zh-Hant":
+            text = subprocess.run(["opencc", "-c", "s2twp.json"], input=text, capture_output=True,
+                                  text=True, check=True).stdout
+        try:
+            draft = json.loads(text)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(draft, dict) or not all(isinstance(draft.get(k), str) and draft[k].strip() for k in fields):
+            continue
+        body = " ".join(draft[key] for key in PARAGRAPH_FIELDS)
+        if locale == "zh-Hant" and len(body) >= 140 and re.search(r"[\u4e00-\u9fff]", draft["title"]):
+            return draft
+        if locale == "en" and len(body.split()) >= 40 and all(
+                re.search(r"[A-Za-z]", draft[key]) and not re.search(r"[\u4e00-\u9fff]", draft[key]) for key in fields):
+            return draft
+    raise ValueError(f"Writer returned an incomplete {locale} edition")
+
+
+def write_article(paper):
     prompt = """用台灣繁體中文替 Hector 的「與 AI 的探索」寫一篇可獨立閱讀的研究短文。
 讀者懂科技但不一定讀過論文。根據提供的原始摘要寫 4 個自然段，每段 60 到 110 字，避免照譯。
 opening 用一個具體問題開頭。method 解釋作者怎麼做。finding 說明查證得到的結果與邊界。
@@ -160,34 +190,36 @@ application 將這份發現連到提供的公開經歷，提出一個具體可�
 若有具體讀者留言，可註明是討論並摘要，留言不當作研究證據。絕不編造數字、引文或結果。
 title 是有辨識度的繁中標題。另為本篇繪圖提供 figure_title（20 字以內），以及三段源自本研究的
 短圖說 input、approach、observation（各 12 到 32 個字）。所有欄位都是純文字。"""
-    payload = {"model": MODEL, "format": schema, "stream": False,
-               "options": {"temperature": 0.25, "num_ctx": 8192, "num_predict": 2000},
-               "messages": [{"role": "system", "content": prompt},
-                            {"role": "user", "content": json.dumps({k: paper[k] for k in
-                             ("title", "date", "summary", "anchor", "comments")}, ensure_ascii=False)}]}
-    for attempt in range(2):
-        response = json.loads(request("http://127.0.0.1:11434/api/chat", payload, timeout=1000))
-        # Match the site's Taiwan Traditional Chinese edition even when the model
-        # mixes simplified characters into an otherwise valid response.
-        converted = subprocess.run(["opencc", "-c", "s2twp.json"], input=response["message"]["content"],
-                                   capture_output=True, text=True, check=True)
-        draft = json.loads(converted.stdout)
-        if all(isinstance(draft.get(k), str) and draft[k].strip() for k in fields):
-            if len("".join(draft[k] for k in fields[1:5])) >= 140 and re.search(r"[\u4e00-\u9fff]", draft["title"]):
-                break
-        if attempt:
-            raise ValueError("Writer returned an incomplete draft")
-    sources = [{"label": f"{paper['title']}（arXiv，{paper['date']}）", "href": paper["url"]}]
-    if paper.get("forum_url"):
-        sources.append({"label": "Hugging Face Daily Papers｜研究社群討論頁", "href": paper["forum_url"]})
-    labels = [draft[k] for k in ("input", "approach", "observation")]
-    article = {"date": TODAY.isoformat(), "title": draft["title"],
-               "paragraphs": [draft[key] for key in ("opening", "method", "finding", "application")],
-               "alt": "、".join(labels), "caption": "依論文摘要繪製的研究流程示意圖。", "sources": sources}
-    return article, draw_figure(draft["figure_title"], labels)
+    context = {k: paper[k] for k in ("title", "date", "summary", "anchor", "comments")}
+    zh = generate_fields("zh-Hant", prompt, context)
+    translate = """Translate every field of the Traditional Chinese research article into natural English.
+Keep the same four paragraphs, claims, numbers, units, caveats and relationship to Hector's work.
+Use the English paper title and abstract to recover scientific terminology. Add no new findings.
+Write all titles, body text and figure text in English. Keep the figure title short. The three figure
+labels must fit on a diagram, ideally 5 to 12 words each. Return plain text in every field."""
+    en = generate_fields("en", translate, {"draft": zh, "paper_title": paper["title"], "abstract": paper["summary"]})
+    article = {"date": TODAY.isoformat(), "editions": {}}
+    figures = {}
+    for locale, draft in (("zh-Hant", zh), ("en", en)):
+        english = locale == "en"
+        citation = (f"{paper['title']} (arXiv, {paper['date']})" if english else
+                    f"{paper['title']}（arXiv，{paper['date']}）")
+        sources = [{"label": citation, "href": paper["url"]}]
+        if paper.get("forum_url"):
+            label = "Community discussion on Hugging Face Daily Papers" if english else "Hugging Face Daily Papers｜研究社群討論頁"
+            sources.append({"label": label, "href": paper["forum_url"]})
+        labels = [draft[k] for k in ILLUSTRATION_FIELDS]
+        article["editions"][locale] = {
+            "title": draft["title"], "paragraphs": [draft[k] for k in PARAGRAPH_FIELDS],
+            "alt": " · ".join(labels) if english else "、".join(labels),
+            "caption": "Diagram based on the paper’s abstract." if english else "依論文摘要繪製的研究流程示意圖。",
+            "sources": sources,
+        }
+        figures[locale] = draw_figure(draft["figure_title"], labels, locale)
+    return article, figures
 
 
-def draw_figure(title, labels):
+def draw_figure(title, labels, locale):
     from PIL import Image, ImageDraw, ImageFont
     image = Image.new("RGB", (1200, 620), "#f6f6ef")
     draw = ImageDraw.Draw(image)
@@ -196,23 +228,28 @@ def draw_figure(title, labels):
         return ImageFont.truetype(path, size, index=3)
     def lines(text, max_width, face):
         result, line = [], ""
-        for char in text:
-            if line and draw.textlength(line + char, font=face) > max_width:
+        tokens = text.split() if locale == "en" else text
+        separator = " " if locale == "en" else ""
+        for token in tokens:
+            candidate = line + separator + token if line else token
+            if line and draw.textlength(candidate, font=face) > max_width:
                 result.append(line)
-                line = ""
-            line += char
+                line = token
+            else:
+                line = candidate
         return result + [line]
     def fit(text, width, size, count):
         while size > 14:
             face = font(size)
             rows = lines(text, width, face)
-            if len(rows) <= count:
+            if len(rows) <= count and all(draw.textlength(row, font=face) <= width for row in rows):
                 return face, rows
             size -= 2
         raise ValueError("Figure text does not fit")
     heading, rows = fit(title, 1080, 48, 2)
     draw.multiline_text((58, 26), "\n".join(rows), fill="#163c38", font=heading, spacing=1)
-    for i, (label, value) in enumerate(zip(["研究對象", "研究方法", "觀察結果"], labels)):
+    headings = ("Study subject", "Method", "Finding") if locale == "en" else ("研究對象", "研究方法", "觀察結果")
+    for i, (label, value) in enumerate(zip(headings, labels)):
         y = 160 + i * 145
         draw.line((60, y, 1140, y), fill="#a9bab1", width=2)
         draw.text((62, y + 27), label, fill="#23716a", font=font(28))
@@ -225,13 +262,15 @@ def draw_figure(title, labels):
 
 def write():
     paper = json.loads((TMP / "hl-research-source.json").read_text())
-    article, figure = write_article(paper)
-    message = make_message(article, figure)
-    saved, picture = reviewed_content(message, article["date"])
-    if saved != article or picture != figure:
-        raise ValueError("Review email did not preserve the text and image")
-    (TMP / "hl-review.eml").write_bytes(message.as_bytes())
-    print("Article, sources, illustration and email round-trip verified.")
+    from email import policy
+    from email.parser import BytesParser
+    article, figures = write_article(paper)
+    contents = make_message(article, figures).as_bytes()
+    saved, pictures = reviewed_content(BytesParser(policy=policy.default).parsebytes(contents), article["date"])
+    if saved != article or pictures != figures:
+        raise ValueError("Review email did not preserve both editions and both images")
+    (TMP / "hl-review.eml").write_bytes(contents)
+    print("Chinese and English text, sources and both illustrations verified in the review email.")
 
 
 def send():

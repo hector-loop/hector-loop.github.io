@@ -1,4 +1,4 @@
-"""The private review email is the source for the article and its published image."""
+"""Keep both language editions and their reviewed illustrations in one email."""
 from datetime import date
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
@@ -7,73 +7,121 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 OWNER = "hectormao1025@gmail.com"
-FIGURE_ID = "research-figure"
+LOCALES = ("zh-Hant", "en")
+FIGURE_IDS = {"zh-Hant": "research-figure", "en": "research-figure-en"}
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
-def check_article(article):
+def check_article(article, figures, *, legacy=False):
     date.fromisoformat(article["date"])
-    if not all(isinstance(article.get(k), str) and article[k].strip()
-               for k in ("title", "alt", "caption")):
-        raise ValueError("Missing article or illustration text")
-    if not article["paragraphs"] or not all(isinstance(p, str) and p.strip() for p in article["paragraphs"]):
-        raise ValueError("Missing article paragraphs")
-    if not article["sources"] or not all(s["label"] and urlsplit(s["href"]).scheme == "https"
-                                         and urlsplit(s["href"]).hostname for s in article["sources"]):
-        raise ValueError("Missing dated research source")
+    locales = ("zh-Hant",) if legacy else LOCALES
+    editions = article["editions"]
+    if set(editions) != set(locales) or set(figures) != set(locales):
+        raise ValueError("Missing language edition or illustration")
+    for locale in locales:
+        copy = editions[locale]
+        if not all(isinstance(copy.get(k), str) and copy[k].strip() for k in ("title", "alt", "caption")):
+            raise ValueError(f"Missing {locale} article or illustration text")
+        if not copy["paragraphs"] or not all(isinstance(p, str) and p.strip() for p in copy["paragraphs"]):
+            raise ValueError(f"Missing {locale} paragraphs")
+        if not copy["sources"] or not all(s["label"] and urlsplit(s["href"]).scheme == "https"
+                                          and urlsplit(s["href"]).hostname for s in copy["sources"]):
+            raise ValueError(f"Missing {locale} research source")
+        if not figures[locale].startswith(PNG_SIGNATURE):
+            raise ValueError(f"Invalid {locale} PNG")
+    if not legacy:
+        zh, en = (editions[locale] for locale in LOCALES)
+        if [s["href"] for s in zh["sources"]] != [s["href"] for s in en["sources"]]:
+            raise ValueError("Both editions must cite the same sources")
+        if zh["paragraphs"] == en["paragraphs"]:
+            raise ValueError("English and Chinese article text must be distinct")
 
 
-def email_parts(article, test=False):
-    check_article(article)
-    title = article["title"]
-    heading = "測試審稿" if test else "審稿"
-    subject = f"[HL-AI {article['date']}] 與 AI 的探索｜{heading}｜{title}"
-    guide = "若同意將這篇文章與配圖刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封信，只寫「同意發佈」。若要修改，請在原本的 ChatGPT 對話告訴我想改的地方，修訂稿會再送審。"
-    greeting = f"Hector，你好。請審閱 {article['date']} 的文章與配圖。"
-    plain = "\n\n".join([greeting, title,
-                         *article["paragraphs"], "圖說｜" + article["caption"],
-                         *[s["label"] + "\n" + s["href"] for s in article["sources"]], guide])
-    paragraphs = "".join(f'<p data-article="paragraph">{escape(p)}</p>' for p in article["paragraphs"])
+def edition_parts(locale, copy):
+    language, figure_label, reading = (("繁體中文", "圖說", "延伸閱讀") if locale == "zh-Hant"
+                                       else ("English", "Figure", "Further reading"))
+    plain = "\n\n".join([language, copy["title"], *copy["paragraphs"], f"{figure_label} · {copy['caption']}",
+                         reading, *[s["label"] + "\n" + s["href"] for s in copy["sources"]]])
+    paragraphs = "".join(f'<p data-article="paragraph">{escape(p)}</p>' for p in copy["paragraphs"])
     links = "".join(f'<li><a data-article="source" href="{escape(s["href"], quote=True)}">{escape(s["label"])}</a></li>'
-                    for s in article["sources"])
-    html = f'''<html lang="zh-Hant"><body style="color:#243330;font-family:sans-serif;line-height:1.8">
-<div style="max-width:660px;margin:auto;padding:12px"><p>{greeting}</p>
-<h1 data-article="title" style="font-size:25px;line-height:1.45">{escape(title)}</h1>
+                    for s in copy["sources"])
+    html = f'''<section lang="{locale}" data-edition="{locale}"><p><b>{language}</b></p>
+<h2 data-article="title" style="font-size:25px;line-height:1.45">{escape(copy["title"])}</h2>
 {paragraphs}
-<img data-article="figure" src="cid:{FIGURE_ID}" width="620" style="display:block;width:100%;max-width:620px;height:auto" alt="{escape(article["alt"], quote=True)}">
-<p data-article="caption" style="font-size:14px;color:#465951">{escape(article["caption"])}</p>
-<h2 style="font-size:18px">延伸閱讀</h2><ul>{links}</ul><hr><p>{guide}</p></div></body></html>'''
-    return subject, plain, html
+<img data-article="figure" src="cid:{FIGURE_IDS[locale]}" width="620" style="display:block;width:100%;max-width:620px;height:auto" alt="{escape(copy["alt"], quote=True)}">
+<p data-article="caption" style="font-size:14px;color:#465951">{escape(copy["caption"])}</p>
+<h3 style="font-size:18px">{reading}</h3><ul>{links}</ul></section>'''
+    return plain, html
+
+
+def make_message(article, figures):
+    check_article(article, figures)
+    day, editions = article["date"], article["editions"]
+    greeting = f"Hector，你好。請審閱 {day} 的繁體中文、英文全文與兩版配圖。"
+    guide = "若同意兩個版本一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封信，只寫「同意發佈」。若要修改，請在原本的 ChatGPT 對話告訴我想改的地方，修訂稿會再送審。"
+    sections = [edition_parts(locale, editions[locale]) for locale in LOCALES]
+    msg = EmailMessage()
+    msg["From"] = f"Hector’s Loop <{OWNER}>"
+    msg["To"] = OWNER
+    msg["Subject"] = f"[HL-AI {day}] 與 AI 的探索｜中英文審稿｜{editions['zh-Hant']['title']}"
+    msg["Date"] = formatdate(localtime=False)
+    msg["Message-ID"] = make_msgid(domain="hector-loop.github.io")
+    msg["X-HL-Paper"] = editions["zh-Hant"]["sources"][0]["href"]
+    msg.set_content("\n\n".join([greeting, *(plain for plain, _ in sections), guide]))
+    body = "<hr>".join(html for _, html in sections)
+    msg.add_alternative(f'''<html lang="zh-Hant"><body style="color:#243330;font-family:sans-serif;line-height:1.8">
+<div style="max-width:660px;margin:auto;padding:12px"><p>{greeting}</p>{body}<hr><p>{guide}</p></div></body></html>''', subtype="html")
+    related = msg.get_payload()[-1]
+    for locale in LOCALES:
+        related.add_related(figures[locale], maintype="image", subtype="png", cid=f"<{FIGURE_IDS[locale]}>",
+                            disposition="inline", filename=f"ai-{day}-{locale}.png")
+    return msg
 
 
 class ArticleHTML(HTMLParser):
     def __init__(self, day):
         super().__init__()
-        self.article = {"date": day, "paragraphs": [], "sources": []}
+        self.article = {"date": day, "editions": {}}
+        # The original review format had one unmarked Chinese edition.
+        self.locale = "zh-Hant"
+        self.legacy = True
         self.part = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "section" and "data-edition" in attrs:
+            self.legacy = False
+            self.locale = attrs["data-edition"]
+            if self.locale not in LOCALES or self.locale in self.article["editions"]:
+                raise ValueError("Unexpected or repeated review edition")
         role = attrs.get("data-article")
-        if role == "figure" and tag == "img" and attrs.get("src") == "cid:" + FIGURE_ID:
-            self.article["alt"] = attrs["alt"]
+        if not role:
+            return
+        if self.locale not in LOCALES:
+            raise ValueError("Article content outside its language edition")
+        copy = self.article["editions"].setdefault(self.locale, {"paragraphs": [], "sources": []})
+        if role == "figure" and tag == "img" and attrs.get("src") == "cid:" + FIGURE_IDS[self.locale]:
+            copy["alt"] = attrs["alt"]
         if role in ("title", "paragraph", "caption", "source"):
-            self.part = (tag, role, attrs.get("href"), [])
+            self.part = (tag, role, attrs.get("href"), [], copy)
 
     def handle_data(self, data):
         if self.part:
             self.part[3].append(data)
 
     def handle_endtag(self, tag):
+        if tag == "section":
+            self.locale = None
         if not self.part or self.part[0] != tag:
             return
-        _, role, href, pieces = self.part
+        _, role, href, pieces, copy = self.part
         value = "".join(pieces).strip()
         if role == "paragraph":
-            self.article["paragraphs"].append(value)
+            copy["paragraphs"].append(value)
         elif role == "source":
-            self.article["sources"].append({"label": value, "href": href})
+            copy["sources"].append({"label": value, "href": href})
         else:
-            self.article[role] = value
+            copy[role] = value
         self.part = None
 
 
@@ -81,27 +129,13 @@ def reviewed_content(message, day):
     parser = ArticleHTML(day)
     parser.feed(message.get_body(preferencelist=("html",)).get_content())
     parser.close()
-    check_article(parser.article)
+    images = {}
     for part in message.walk():
-        if part.get_content_type() == "image/png" and str(part.get("Content-ID", "")).strip("<>") == FIGURE_ID:
-            data = part.get_payload(decode=True)
-            if data and data.startswith(b"\x89PNG\r\n\x1a\n"):
-                return parser.article, data
-    raise ValueError("Reviewed email has no matching PNG")
-
-
-def make_message(article, figure):
-    subject, plain, html = email_parts(article)
-    msg = EmailMessage()
-    msg["From"] = f"Hector’s Loop <{OWNER}>"
-    msg["To"] = OWNER
-    msg["Subject"] = subject
-    msg["Date"] = formatdate(localtime=False)
-    msg["Message-ID"] = make_msgid(domain="hector-loop.github.io")
-    msg["X-HL-Paper"] = article["sources"][0]["href"]
-    msg.set_content(plain)
-    msg.add_alternative(html, subtype="html")
-    msg.get_payload()[-1].add_related(figure, maintype="image", subtype="png",
-                                      cid=f"<{FIGURE_ID}>", disposition="inline",
-                                      filename=f"ai-{article['date']}.png")
-    return msg
+        if part.get_content_type() == "image/png":
+            cid = str(part.get("Content-ID", "")).strip("<>")
+            if cid in images:
+                raise ValueError("Repeated image Content-ID in the review message")
+            images[cid] = part.get_payload(decode=True)
+    figures = {locale: images[cid] for locale, cid in FIGURE_IDS.items() if cid in images}
+    check_article(parser.article, figures, legacy=parser.legacy)
+    return parser.article, figures

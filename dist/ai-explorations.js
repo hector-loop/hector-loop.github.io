@@ -1,55 +1,103 @@
 "use strict";
 
-window.fieldnotesAIArticles = [
-  {
-    "id": "ai-2026-12-12",
-    "tab": "2026-12-12",
-    "period": "2026-12-12",
-    "title": "把冰球畫面倒著放，AI 還看得懂嗎？",
-    "blocks": [
-      {
-        "type": "text",
-        "text": "冰球擦過球員的冰刀。把重播放慢，很容易認出這是一場冰球比賽。難的是說清楚，在剛才那一瞬間，球和冰刀是越來越近，還是越來越遠。Hector 在 SimplyLive 做過即時慢動作與冰球越位判讀。這兩項工作背後都碰到同一個問題。一套影像系統怎麼證明自己看懂了動作的先後？"
-      },
-      {
-        "type": "text",
-        "text": "去年在 CVPR 發表的 MotionBench 已經把細微動作拆成六類問題來考模型。12 月 6 日，Kuniaki Saito、Risa Shinoda 與 Yoichi Sato 在 arXiv 公開 VideoDelta 預印本。他們讓視覺語言模型看同一段通常不到一秒的變化，先問正向發生了什麼，再顛倒順序問一次。兩題都答對才得分。這個設計能抓出一種平常不容易察覺的錯誤。模型如果總愛猜「靠近」，即使碰巧猜中正向，也會在反向失分。"
-      },
-      {
-        "type": "text",
-        "text": "論文表 3(c) 比較了同一個模型 Qwen3.5-27B 的四種輸入。把首、末兩格左右並排，正反都答對的比率是 50.3%，分開給兩張圖是 49.8%。給影片時，每秒取 8 格為 34.5%，提高到 16 格則為 36.6%。在這組題目裡，並排的兩張圖比每秒 8 格的短片高出 15.8 個百分點。這個比較只測畫面變化的問答能力，沒有測冰球越位判定的準確率。"
-      },
-      {
-        "type": "text",
-        "text": "若把這個方法帶回轉播現場，可以從一個小實驗開始。保留高速攝影的原始畫面，挑出球與冰刀接近、分離的片段，請兩位標註者各自看正放和倒放的版本。再把同一批片段交給模型，單獨記下人看得出方向、模型卻在反向答錯的那些球。工程團隊便有一份具體的回放清單，可以逐格查看問題出在取樣、遮擋，還是模型對方向詞的偏好。"
-      },
-      {
-        "type": "image",
-        "src": "media/ai-explorations/2026-12-12.png",
-        "alt": "Qwen3.5-27B 在 VideoDelta 的成對答對率。首末兩格並排 50.3%，分開給兩張圖 49.8%，每秒 8 格影片 34.5%，每秒 16 格影片 36.6%。",
-        "caption": "同一模型的四種輸入方式。「成對答對率」要求同一段變化正放、倒放兩題都答對。依 VideoDelta 預印本表 3(c) 重繪。"
-      }
-    ],
-    "links": [
-      {
-        "label": "Saito、Shinoda、Sato｜VideoDelta 預印本與提交日期",
-        "href": "https://arxiv.org/abs/2612.10121"
-      },
-      {
-        "label": "VideoDelta 全文｜表 3(c) 的輸入方式比較",
-        "href": "https://arxiv.org/html/2612.10121v1"
-      },
-      {
-        "label": "MotionBench｜CVPR 2025 對細微動作理解的早期評測",
-        "href": "https://openaccess.thecvf.com/content/CVPR2025/papers/Hong_MotionBench_Benchmarking_and_Improving_Fine-grained_Video_Motion_Understanding_for_Vision_CVPR_2025_paper.pdf"
-      }
-    ]
-  }
-]
+window.fieldnotesAIArticles = {
+  "zh-Hant": [
+    {
+      "id": "ai-2026-12-12",
+      "tab": "2026-12-12",
+      "period": "2026-12-12",
+      "title": "把冰球畫面倒著放，AI 還看得懂嗎？",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "冰球擦過球員的冰刀。把重播放慢，很容易認出這是一場冰球比賽。難的是說清楚，在剛才那一瞬間，球和冰刀是越來越近，還是越來越遠。Hector 在 SimplyLive 做過即時慢動作與冰球越位判讀。這兩項工作背後都碰到同一個問題。一套影像系統怎麼證明自己看懂了動作的先後？"
+        },
+        {
+          "type": "text",
+          "text": "去年在 CVPR 發表的 MotionBench 已經把細微動作拆成六類問題來考模型。12 月 6 日，Kuniaki Saito、Risa Shinoda 與 Yoichi Sato 在 arXiv 公開 VideoDelta 預印本。他們讓視覺語言模型看同一段通常不到一秒的變化，先問正向發生了什麼，再顛倒順序問一次。兩題都答對才得分。這個設計能抓出一種平常不容易察覺的錯誤。模型如果總愛猜「靠近」，即使碰巧猜中正向，也會在反向失分。"
+        },
+        {
+          "type": "text",
+          "text": "論文表 3(c) 比較了同一個模型 Qwen3.5-27B 的四種輸入。把首、末兩格左右並排，正反都答對的比率是 50.3%，分開給兩張圖是 49.8%。給影片時，每秒取 8 格為 34.5%，提高到 16 格則為 36.6%。在這組題目裡，並排的兩張圖比每秒 8 格的短片高出 15.8 個百分點。這個比較只測畫面變化的問答能力，沒有測冰球越位判定的準確率。"
+        },
+        {
+          "type": "text",
+          "text": "若把這個方法帶回轉播現場，可以從一個小實驗開始。保留高速攝影的原始畫面，挑出球與冰刀接近、分離的片段，請兩位標註者各自看正放和倒放的版本。再把同一批片段交給模型，單獨記下人看得出方向、模型卻在反向答錯的那些球。工程團隊便有一份具體的回放清單，可以逐格查看問題出在取樣、遮擋，還是模型對方向詞的偏好。"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-12.png",
+          "alt": "Qwen3.5-27B 在 VideoDelta 的成對答對率。首末兩格並排 50.3%，分開給兩張圖 49.8%，每秒 8 格影片 34.5%，每秒 16 格影片 36.6%。",
+          "caption": "同一模型的四種輸入方式。「成對答對率」要求同一段變化正放、倒放兩題都答對。依 VideoDelta 預印本表 3(c) 重繪。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Saito、Shinoda、Sato｜VideoDelta 預印本與提交日期",
+          "href": "https://arxiv.org/abs/2612.10121"
+        },
+        {
+          "label": "VideoDelta 全文｜表 3(c) 的輸入方式比較",
+          "href": "https://arxiv.org/html/2612.10121v1"
+        },
+        {
+          "label": "MotionBench｜CVPR 2025 對細微動作理解的早期評測",
+          "href": "https://openaccess.thecvf.com/content/CVPR2025/papers/Hong_MotionBench_Benchmarking_and_Improving_Fine-grained_Video_Motion_Understanding_for_Vision_CVPR_2025_paper.pdf"
+        }
+      ]
+    }
+  ],
+  "en": [
+    {
+      "id": "ai-2026-12-12",
+      "tab": "2026-12-12",
+      "period": "2026-12-12",
+      "title": "Can AI follow a hockey replay in reverse?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A puck skims past a player’s skate. Slow the replay down and it’s easy to recognize a hockey game. The harder question is whether, in that instant, the puck and the skate were getting closer together or farther apart. At SimplyLive, Hector worked on real-time slow motion and tools for reviewing offside plays in hockey. Both projects raise the same question. How can we tell whether a vision system understands the order in which things happen?"
+        },
+        {
+          "type": "text",
+          "text": "At CVPR in 2025, MotionBench grouped questions about fine-grained motion into six categories. On December 6, 2026, Kuniaki Saito, Risa Shinoda and Yoichi Sato posted their VideoDelta preprint on arXiv. They showed vision-language models changes that typically unfold in less than a second. For each change, they asked what happened, reversed the sequence and asked again. A model earned credit only if it answered both questions correctly. A model that tends to guess “closer” might get the forward question right by chance. The reverse question exposes that habit."
+        },
+        {
+          "type": "text",
+          "text": "Table 3(c) compares four ways to show Qwen3.5-27B the same visual change. With the first and last frames placed side by side, the model answered both questions correctly 50.3% of the time. With the two frames supplied as separate images, it scored 49.8%. Video sampled at 8 frames per second scored 34.5%, rising to 36.6% at 16 frames per second. On these questions, the model scored 15.8 percentage points higher with two frames side by side than with the 8 fps clip. The benchmark measures how well the model answers questions about visual change. Its accuracy on hockey offside calls would need a separate test."
+        },
+        {
+          "type": "text",
+          "text": "A broadcast team could try a small version of this experiment. Keep the original high-speed footage and select clips in which the puck and a skate move toward or away from each other. Ask two annotators to review each clip independently, both forward and backward. Then give the model the same clips and flag the plays where people can tell the direction but the model gets the reverse question wrong. The engineers would have a concrete set of replays to examine frame by frame for gaps in sampling, an obstructed view or a preference for particular words describing direction."
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-12-en.png",
+          "alt": "Qwen3.5-27B’s paired accuracy on VideoDelta was 50.3% with the first and last frames side by side, 49.8% with separate images, 34.5% with video at 8 fps and 36.6% with video at 16 fps.",
+          "caption": "Four input formats for the same model. Paired accuracy counts a trial only when the model answers both the forward and reverse questions correctly. Chart redrawn from Table 3(c) of the VideoDelta preprint."
+        }
+      ],
+      "links": [
+        {
+          "label": "Saito, Shinoda and Sato · VideoDelta preprint and submission history",
+          "href": "https://arxiv.org/abs/2612.10121"
+        },
+        {
+          "label": "VideoDelta full text · Input formats in Table 3(c)",
+          "href": "https://arxiv.org/html/2612.10121v1"
+        },
+        {
+          "label": "MotionBench · An earlier benchmark for fine-grained motion understanding (CVPR 2025)",
+          "href": "https://openaccess.thecvf.com/content/CVPR2025/papers/Hong_MotionBench_Benchmarking_and_Improving_Fine-grained_Video_Motion_Understanding_for_Vision_CVPR_2025_paper.pdf"
+        }
+      ]
+    }
+  ]
+}
 ;
 
-for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI · 繁體中文"]]) {
+for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI"]]) {
   window.fieldnotesChapters[locale]["education-research"].groups.unshift({
-    title, fields: {}, records: window.fieldnotesAIArticles,
+    title, fields: {}, linkTabs: true, records: window.fieldnotesAIArticles[locale],
   });
 }

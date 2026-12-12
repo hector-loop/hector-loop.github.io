@@ -149,7 +149,13 @@
     const [slug, recordId] = hash.startsWith("chapter/") ? hash.slice(8).split("/") : [];
     if (slug && Object.hasOwn(themes, slug)) {
       main.className = "chapter-page shell";
-      main.replaceChildren(window.renderChapter(slug, locale, ui, url.searchParams.get("media")));
+      main.replaceChildren(window.renderChapter(slug, locale, ui, url.searchParams.get("media"), id => {
+        const hash = "#chapter/" + slug + "/" + id;
+        if (location.hash !== hash) {
+          history.replaceState(history.state, "", hash);
+          refreshEditionLinks();
+        }
+      }));
       syncMediaSelection();
       atHome = false;
       markNav("collection");

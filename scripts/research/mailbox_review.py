@@ -82,7 +82,7 @@ def prior_drafts(mail):
         else:
             # Mail composed in Gmail can omit our optional bookkeeping header.
             article, _ = reviewed_content(full_message(mail, uid), day)
-            papers.add(article["sources"][0]["href"])
+            papers.add(article["editions"]["zh-Hant"]["sources"][0]["href"])
     return days, papers
 
 

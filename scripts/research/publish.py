@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-from article import reviewed_content
+from article import LOCALES, check_article, reviewed_content
 from mailbox_review import explicit_approval, full_message, originals, review_headers, sent_mail
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,45 +14,61 @@ PREFIX = '"use strict";\n\nwindow.fieldnotesAIArticles = '
 SUFFIX = '''
 ;
 
-for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI · 繁體中文"]]) {
+for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI"]]) {
   window.fieldnotesChapters[locale]["education-research"].groups.unshift({
-    title, fields: {}, records: window.fieldnotesAIArticles,
+    title, fields: {}, linkTabs: true, records: window.fieldnotesAIArticles[locale],
   });
 }
 '''
-# Pages can still serve an archive that added the section at the end.
-LEGACY_SUFFIX = SUFFIX.replace(".groups.unshift(", ".groups.push(")
 
 
 def records_from(script):
-    suffix = SUFFIX if script.endswith(SUFFIX) else LEGACY_SUFFIX
-    if not script.startswith(PREFIX) or not script.endswith(suffix):
+    if not script.startswith(PREFIX):
         raise ValueError("Unrecognized research archive format")
-    return json.loads(script[len(PREFIX):-len(suffix)])
+    records, end = json.JSONDecoder().raw_decode(script, len(PREFIX))
+    if not script[end:].lstrip().startswith(";"):
+        raise ValueError("Incomplete research archive assignment")
+    if isinstance(records, list):
+        # Older archives stored Chinese records in a single array.
+        return {"zh-Hant": records, "en": []}
+    if not isinstance(records, dict) or not all(isinstance(records.get(locale), list) for locale in LOCALES):
+        raise ValueError("Unrecognized research archive format")
+    return records
+
+
+def bilingual_ids(records):
+    return {r["id"] for r in records["zh-Hant"]} & {r["id"] for r in records["en"]}
 
 
 def store_approved(dist, approved):
     archive = dist / FILENAME
-    records = records_from(archive.read_text()) if archive.exists() else []
-    known = {record["id"] for record in records}
+    records = records_from(archive.read_text()) if archive.exists() else {locale: [] for locale in LOCALES}
+    known = bilingual_ids(records)
+    by_id = {locale: {r["id"]: r for r in records[locale]} for locale in LOCALES}
     added = set()
-    for article, png in approved:
+    for article, figures in approved:
+        check_article(article, figures)
         day = article["date"]
         identifier = "ai-" + day
         if identifier in known:
             continue
-        src = f"media/ai-explorations/{day}.png"
-        image = dist / src
-        image.parent.mkdir(parents=True, exist_ok=True)
-        image.write_bytes(png)
-        records.append({"id": identifier, "tab": day, "period": day, "title": article["title"],
-                        "blocks": [*({"type": "text", "text": p} for p in article["paragraphs"]),
-                                   {"type": "image", "src": src, "alt": article["alt"], "caption": article["caption"]}],
-                        "links": article["sources"]})
+        for locale in LOCALES:
+            copy = article["editions"][locale]
+            filename = day + ("-en.png" if locale == "en" else ".png")
+            src = f"media/ai-explorations/{filename}"
+            image = dist / src
+            image.parent.mkdir(parents=True, exist_ok=True)
+            image.write_bytes(figures[locale])
+            by_id[locale][identifier] = {
+                "id": identifier, "tab": day, "period": day, "title": copy["title"],
+                "blocks": [*({"type": "text", "text": p} for p in copy["paragraphs"]),
+                           {"type": "image", "src": src, "alt": copy["alt"], "caption": copy["caption"]}],
+                "links": copy["sources"],
+            }
         known.add(identifier)
         added.add(identifier)
     if added:
-        records.sort(key=lambda record: record["id"], reverse=True)
+        records = {locale: [items[key] for key in sorted(items, reverse=True)] for locale, items in by_id.items()}
         archive.write_text(PREFIX + json.dumps(records, ensure_ascii=False, indent=2) + SUFFIX)
         index = dist / "index.html"
         html = index.read_text()
@@ -68,7 +84,7 @@ def store_approved(dist, approved):
 def live_ids():
     try:
         with urlopen("https://hector-loop.github.io/" + FILENAME, timeout=30) as response:
-            return {r["id"] for r in records_from(response.read().decode())}
+            return bilingual_ids(records_from(response.read().decode()))
     except HTTPError as exc:
         if exc.code == 404:
             return set()
@@ -78,7 +94,7 @@ def live_ids():
 def main():
     dist = ROOT / "dist"
     archive = dist / FILENAME
-    existing = {r["id"] for r in records_from(archive.read_text())} if archive.exists() else set()
+    existing = bilingual_ids(records_from(archive.read_text())) if archive.exists() else set()
     approved = []
     with sent_mail() as mail:
         headers = review_headers(mail)
@@ -90,8 +106,11 @@ def main():
             original, day, _ = parent
             if "ai-" + day in existing:
                 continue
-            if explicit_approval(full_message(mail, uid)):
-                approved.append(reviewed_content(full_message(mail, original), day))
+            if not explicit_approval(full_message(mail, uid)):
+                continue
+            article, figures = reviewed_content(full_message(mail, original), day)
+            if "en" in article["editions"]:
+                approved.append((article, figures))
                 existing.add("ai-" + day)
     changed = store_approved(dist, approved)
     # A successful git push with a failed deploy is retried on subsequent checks.
