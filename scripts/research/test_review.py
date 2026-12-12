@@ -7,6 +7,7 @@ from email.parser import BytesParser
 from pathlib import Path
 from unittest import mock
 
+import draft
 import mailbox_review
 from article import PNG_SIGNATURE, make_message, reviewed_content
 from mailbox_review import explicit_approval, label_state, originals, reply_shape, review_state
@@ -140,11 +141,48 @@ class ReviewTests(unittest.TestCase):
                  mock.patch.object(mailbox_review, "full_message", lambda mail, uid: mails[uid]):
                 return review_state(None, "2020-01-02")
 
-        self.assertEqual(state(b"1", b"2"), (False, {"https://example.org/old"}))
-        self.assertEqual(state(b"1", b"2", b"3"), (True, {"https://example.org/old", "https://example.org/?x=1&y=2"}))
+        self.assertEqual(state(b"1", b"2")[:2], (False, {"https://example.org/old"}))
+        self.assertEqual(state(b"1", b"2", b"3")[:2], (True, {"https://example.org/old", "https://example.org/?x=1&y=2"}))
         self.assertEqual(state(b"3")[0], True)
         with mock.patch.object(mailbox_review, "review_headers", lambda mail: [(b"3", bilingual)]):
-            self.assertEqual(review_state(None, "2020-01-03"), (False, {"https://example.org/?x=1&y=2"}))
+            self.assertEqual(review_state(None, "2020-01-03")[:2], (False, {"https://example.org/?x=1&y=2"}))
+            # The past week includes today and the seven days before it.
+            self.assertEqual(review_state(None, "2020-01-09")[2], {"https://example.org/?x=1&y=2": "2020-01-02"})
+            self.assertEqual(review_state(None, "2020-01-10")[2], {})
+
+    def test_a_test_email_is_never_a_review(self):
+        test = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, test=True).as_bytes())
+        self.assertTrue(str(test["Subject"]).startswith("[HL-AI 測試] "))
+        self.assertEqual(originals([(b"1", test)]), {})
+        self.assertEqual(reviewed_content(test, self.article["date"]), (self.article, self.figures))
+
+    def choose(self, candidates, covered, past_words=()):
+        def page(url, *args, **kwargs):
+            return f'<blockquote class="abstract">Abstract: {pool[url.rsplit("/", 1)[1]]["summary"]}</blockquote>'.encode()
+        pool = {paper["id"]: paper for paper in candidates}
+        with mock.patch.object(draft, "TODAY", draft.date(2026, 12, 13)), \
+             mock.patch.object(draft, "past_week", lambda recent: (covered, [draft.keywords(w) for w in past_words])), \
+             mock.patch.object(draft, "recent_papers", lambda topics: [dict(paper) for paper in candidates]), \
+             mock.patch.object(draft, "request", page):
+            return draft.select_source(set(), {})
+
+    def test_topics_differ_from_the_past_week(self):
+        def paper(id, day, text):
+            return {"id": id, "date": day, "title": text, "summary": text}
+        sports = paper("2612.00001", "2026-12-12", "Temporal reasoning in sports video replays")
+        ocr = paper("2612.00002", "2026-12-01", "Scene text recognition with optical character recognition")
+        vlm = paper("2612.00003", "2026-12-13", "Visual grounding for vision-language assistants")
+        # SimplyLive (1) and Eslite (2) were covered this week: an older paper on an uncovered topic wins.
+        chosen = self.choose([sports, ocr, vlm], {1: "2026-12-12", 2: "2026-12-12"})
+        self.assertEqual((chosen["id"], chosen["anchor"]), ("2612.00002", draft.TOPICS[3][0]))
+        # With every topic covered, the one covered longest ago comes first.
+        covered = {0: "2026-12-12", 1: "2026-12-11", 2: "2026-12-07", 3: "2026-12-10", 4: "2026-12-09", 5: "2026-12-08"}
+        self.assertEqual(self.choose([sports, ocr, vlm], covered)["id"], "2612.00003")
+        # Within an uncovered topic, the paper least like the past week's papers wins over a newer one.
+        hockey = paper("2612.00004", "2026-12-13", "Sports video of hockey replays: temporal reasoning about puck motion")
+        skating = paper("2612.00005", "2026-12-06", "Motion understanding of figure skating jumps from sports video")
+        chosen = self.choose([hockey, skating], {}, ["Hockey replays: temporal reasoning about the puck and players"])
+        self.assertEqual(chosen["id"], "2612.00005")
 
     def test_gmail_label_responses(self):
         for response, expected in [

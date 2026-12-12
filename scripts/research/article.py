@@ -55,16 +55,22 @@ def edition_parts(locale, copy):
     return plain, html
 
 
-def make_message(article, figures):
+def make_message(article, figures, test=False):
     check_article(article, figures)
     day, editions = article["date"], article["editions"]
     greeting = f"Hector，你好。請審閱 {day} 的繁體中文、英文全文與兩版配圖。"
     guide = "若同意兩個版本一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封信，只寫「同意發佈」。沒有這則回覆，稿件就不會刊登；若想修改或不刊登，不回覆即可。"
+    stamp = f"[HL-AI {day}]"
+    if test:
+        # Without the dated stamp a test is never a review: replies to it cannot publish.
+        stamp = "[HL-AI 測試]"
+        greeting = f"Hector，你好。這是一封測試信，內容與格式和每天的審稿信相同（{day} 的繁體中文、英文全文與兩版配圖）。"
+        guide = "這封是測試信，回覆它不會刊登任何內容。正式審稿信的主旨以「[HL-AI 日期]」開頭，回覆「同意發佈」才會刊登。"
     sections = [edition_parts(locale, editions[locale]) for locale in LOCALES]
     msg = EmailMessage()
     msg["From"] = f"{SENDER_NAME} <{OWNER}>"
     msg["To"] = OWNER
-    msg["Subject"] = f"[HL-AI {day}] 與 AI 的探索｜中英文審稿｜{editions['zh-Hant']['title']}"
+    msg["Subject"] = f"{stamp} 與 AI 的探索｜中英文審稿｜{editions['zh-Hant']['title']}"
     msg["Date"] = formatdate(localtime=False)
     msg["Message-ID"] = make_msgid(domain="hector-loop.github.io")
     msg["X-HL-Paper"] = editions["zh-Hant"]["sources"][0]["href"]

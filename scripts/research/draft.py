@@ -100,25 +100,85 @@ class Discussion(HTMLParser):
                 self.notes.append(body.strip()[:850])
 
 
-def select_source(used):
+RECENT_DAYS = 7
+# Words too common in abstracts to tell two research subjects apart.
+COMMON = set("""about across also among approach approaches based benchmark benchmarks between both data dataset
+datasets demonstrate demonstrates different each evaluate evaluation existing experiments first framework from have
+however including into large learning method methods model models more novel only other over paper performance
+problem propose proposed results show shows significantly such task tasks than that their these this through
+training under using various well when where which while with within without work""".split())
+
+
+def matched_topics(text):
+    text = text.lower()
+    return {index: hits for index, (_, terms) in enumerate(TOPICS) if (hits := sum(term in text for term in terms))}
+
+
+def keywords(text):
+    return {word for word in re.findall(r"[a-z][a-z0-9-]{3,}", text.lower()) if word not in COMMON}
+
+
+def overlap(a, b):
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def past_week(recent):
+    """When each topic was last covered, and the words of each paper emailed for review in the past week."""
+    ids = {}
+    for url, day in recent.items():
+        match = re.fullmatch(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?", url)
+        if match:
+            ids[match[1]] = day
+    covered, words = {}, []
+    if not ids:
+        return covered, words
+    try:
+        params = urlencode({"id_list": ",".join(ids), "max_results": len(ids)})
+        atom = ET.fromstring(request("https://export.arxiv.org/api/query?" + params))
+    except NETWORK_ERRORS:
+        print("Could not read the past week's papers; choosing by the daily topic rotation.")
+        return covered, words
+    ns = "{http://www.w3.org/2005/Atom}"
+    for item in atom.findall(ns + "entry"):
+        day = ids.get(re.sub(r"v\d+$", "", (item.findtext(ns + "id") or "").split("/abs/")[-1]))
+        if not day:
+            continue
+        text = one_line(item.findtext(ns + "title")) + " " + one_line(item.findtext(ns + "summary"))
+        for index in matched_topics(text):
+            covered[index] = max(day, covered.get(index, day))
+        words.append(keywords(text))
+    return covered, words
+
+
+def select_source(used, recent):
+    covered, past_words = past_week(recent)
+
+    def freshness(index):
+        day = covered.get(index)
+        return RECENT_DAYS + 1 if day is None else (TODAY - date.fromisoformat(day)).days
+
     start = TODAY.toordinal() % len(TOPICS)
-    topics = TOPICS[start:] + TOPICS[:start]
+    # Topics the past week did not cover come first, then the longest unused; the daily rotation breaks ties.
+    order = sorted(((start + step) % len(TOPICS) for step in range(len(TOPICS))), key=freshness, reverse=True)
+    print("Covered in the past week:", "; ".join(f"{TOPICS[i][0]} ({covered[i]})" for i in sorted(covered, key=covered.get)) or "nothing")
     choices = []
-    for paper in recent_papers(topics):
+    for paper in recent_papers([TOPICS[index] for index in order]):
         if not re.fullmatch(r"\d{4}\.\d{4,5}", paper["id"]):
             continue
         url = "https://arxiv.org/abs/" + paper["id"]
         age = (TODAY - date.fromisoformat(paper["date"])).days
         if url in used or not 0 <= age <= 31:
             continue
-        content = (paper["title"] + " " + paper["summary"]).lower()
-        for index, (anchor, terms) in enumerate(topics):
-            hits = sum(term in content for term in terms)
-            if hits:
-                score = (age <= 7, -index, hits, -age, paper["id"])
-                choices.append((score, paper, anchor, url))
-                break
-    for _, paper, anchor, url in sorted(choices, key=lambda candidate: candidate[0], reverse=True)[:15]:
+        content = paper["title"] + " " + paper["summary"]
+        found = matched_topics(content)
+        if not found:
+            continue
+        best = min(found, key=order.index)
+        similar = max((overlap(keywords(content), words) for words in past_words), default=0.0)
+        # A different topic matters most, then a different subject, then how recent the paper is.
+        score = (freshness(best), -round(similar * 20), age <= 7, -order.index(best), found[best], -age, paper["id"])
+        choices.append((score, paper, best, similar, url))
+    for _, paper, best, similar, url in sorted(choices, key=lambda candidate: candidate[0], reverse=True)[:15]:
         try:
             page = request(url).decode()
             abstract = re.search(r'<blockquote\b[^>]*class="abstract[^"]*"[^>]*>(.*?)</blockquote>', page, re.S)
@@ -129,7 +189,7 @@ def select_source(used):
             continue
         if not paper["summary"]:
             continue
-        paper.update(anchor=anchor, url=url, comments=[])
+        paper.update(anchor=TOPICS[best][0], url=url, comments=[])
         if paper.get("community"):
             forum_url = "https://huggingface.co/papers/" + paper["id"]
             try:
@@ -139,18 +199,21 @@ def select_source(used):
                 paper["forum_url"] = forum_url
             except NETWORK_ERRORS:
                 pass
+        last = covered.get(best)
+        print(f"Chose {url} on {TOPICS[best][0]}: " + (f"last covered {last}" if last else "not covered in the past week")
+              + f", word overlap with the past week {similar:.2f}.")
         return paper
     raise RuntimeError("Could not verify a recent, relevant, previously unsent research source")
 
 
 def prepare_selection():
     with sent_mail() as mail:
-        sent_today, used = review_state(mail, TODAY.isoformat())
+        sent_today, used, recent = review_state(mail, TODAY.isoformat(), RECENT_DAYS)
     if sent_today:
         print("The owner's Sent folder already contains today's bilingual review.")
         if os.environ.get("PREVIEW") != "true":
             return
-    paper = select_source(used)
+    paper = select_source(used, recent)
     (TMP / "hl-research-source.json").write_text(json.dumps(paper, ensure_ascii=False))
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print("ready=true", file=out)
@@ -273,7 +336,7 @@ def write():
     from email import policy
     from email.parser import BytesParser
     article, figures = write_article(paper)
-    contents = make_message(article, figures).as_bytes()
+    contents = make_message(article, figures, test=os.environ.get("TEST") == "true").as_bytes()
     saved, pictures = reviewed_content(BytesParser(policy=policy.default).parsebytes(contents), article["date"])
     if saved != article or pictures != figures:
         raise ValueError("Review email did not preserve both editions and both images")
@@ -285,6 +348,9 @@ def send():
     from email import policy
     from email.parser import BytesParser
     message = BytesParser(policy=policy.default).parsebytes((TMP / "hl-review.eml").read_bytes())
+    if os.environ.get("TEST") == "true":
+        deliver(message, "test")
+        return
     if os.environ.get("PREVIEW") == "true":
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=45) as smtp:
             smtp.login(*credentials())
@@ -295,16 +361,20 @@ def send():
         print(f"Latest review email ({latest[1]}) in Gmail: {inbox_report(latest[2]['Message-ID'])}.")
         return
     with sent_mail() as mail:
-        sent_today, _ = review_state(mail, TODAY.isoformat())
+        sent_today, _, _ = review_state(mail, TODAY.isoformat())
         if sent_today:
             print("Today's bilingual review was already sent.")
             return
+    deliver(message, "review")
+
+
+def deliver(message, kind):
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=45) as smtp:
         smtp.login(*credentials())
         smtp.send_message(message)
-    print("Gmail accepted the review message.")
+    print(f"Gmail accepted the {kind} message.")
     in_inbox, unread = deliver_to_inbox(message["Message-ID"])
-    print("The review email is unread in the Inbox" + ("." if in_inbox and unread else
+    print(f"The {kind} email is unread in the Inbox" + ("." if in_inbox and unread else
           f" (Gmail had filed it {'in the Inbox as read' if in_inbox else 'under Sent only'}; corrected)."))
 
 

@@ -5,6 +5,7 @@ import re
 import ssl
 import time
 from contextlib import contextmanager
+from datetime import date, timedelta
 from email import policy
 from email.parser import BytesParser
 from email.utils import getaddresses, parseaddr
@@ -98,29 +99,31 @@ def originals(headers):
     return found
 
 
-def review_state(mail, today):
-    """Whether today's bilingual review was sent, and every paper already sent for review."""
-    sent_today, papers = False, set()
+def review_state(mail, today, recent_days=7):
+    """Whether today's bilingual review was sent, every paper sent for review, and those of the past week."""
+    since = (date.fromisoformat(today) - timedelta(days=recent_days)).isoformat()
+    sent_today, papers, recent = False, set(), {}
     for uid, day, msg in originals(review_headers(mail)).values():
         paper = str(msg["X-HL-Paper"] or "").strip()
-        if paper and day != today:
-            papers.add(paper)
-            continue
         # Mail composed in Gmail can omit our bookkeeping header, and only a
         # review with both editions can publish both editions.
-        try:
-            article, _ = reviewed_content(full_message(mail, uid), day)
-        except (AttributeError, KeyError, TypeError, ValueError) as error:
-            print(f"Could not read the review email of {day} ({type(error).__name__}).")
-            papers.update([paper] if paper else [])
-            continue
-        papers.add(paper or article["editions"]["zh-Hant"]["sources"][0]["href"])
-        if day == today:
-            if "en" in article["editions"]:
-                sent_today = True
-            else:
-                print("Today's review in Sent has no English edition, so a bilingual review is still due.")
-    return sent_today, papers
+        if not paper or day == today:
+            try:
+                article, _ = reviewed_content(full_message(mail, uid), day)
+            except (AttributeError, KeyError, TypeError, ValueError) as error:
+                print(f"Could not read the review email of {day} ({type(error).__name__}).")
+                article = None
+            if article:
+                paper = paper or article["editions"]["zh-Hant"]["sources"][0]["href"]
+                if day == today and "en" in article["editions"]:
+                    sent_today = True
+                elif day == today:
+                    print("Today's review in Sent has no English edition, so a bilingual review is still due.")
+        if paper:
+            papers.add(paper)
+            if since <= day <= today:
+                recent[paper] = max(day, recent.get(paper, day))
+    return sent_today, papers, recent
 
 
 def _lines(msg):
