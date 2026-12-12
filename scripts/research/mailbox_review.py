@@ -8,12 +8,14 @@ from contextlib import contextmanager
 from datetime import date, timedelta
 from email import policy
 from email.parser import BytesParser
-from email.utils import getaddresses, parseaddr
+from email.utils import getaddresses, parseaddr, parsedate_to_datetime
+from zoneinfo import ZoneInfo
 
 from article import OWNER, SENDER_NAME, reviewed_content
 
 STAMP = re.compile(r"^\[HL-AI (\d{4}-\d{2}-\d{2})\] ")
-HEADERS = "SUBJECT FROM TO MESSAGE-ID IN-REPLY-TO X-HL-PAPER X-HL-TOPIC"
+HEADERS = "SUBJECT FROM TO DATE MESSAGE-ID IN-REPLY-TO X-HL-PAPER X-HL-TOPIC"
+TEST_STAMP = "[HL-AI 測試] "
 APPROVAL = re.compile(r"(?P<emphasis>\*{0,3}|_{1,3})同意發[佈布](?P=emphasis)")
 ATTRIBUTION_ENDS = ("寫道：", "寫道:", "wrote:", "提到：")
 # Default signatures that phone mail apps add below the owner's own words.
@@ -99,10 +101,35 @@ def originals(headers):
     return found
 
 
-def tested_papers(headers):
-    """Papers of earlier test emails, so each new test shows another paper."""
-    return {str(msg["X-HL-Paper"]).strip() for _, msg in headers
-            if str(msg["Subject"]).startswith("[HL-AI 測試] ") and msg["X-HL-Paper"] and not msg["In-Reply-To"]}
+def test_history(mail, headers, today, recent_days=7):
+    """Papers of earlier test emails and, for the past week, what each was about.
+
+    Tests never count as reviews. A new test reads them only to show another paper on another topic.
+    """
+    since = (date.fromisoformat(today) - timedelta(days=recent_days)).isoformat()
+    papers, recent = set(), {}
+    for uid, msg in headers:
+        paper = str(msg["X-HL-Paper"] or "").strip()
+        if not str(msg["Subject"]).startswith(TEST_STAMP) or msg["In-Reply-To"] or not paper:
+            continue
+        papers.add(paper)
+        try:
+            day = parsedate_to_datetime(str(msg["Date"])).astimezone(ZoneInfo("Asia/Taipei")).date().isoformat()
+        except (TypeError, ValueError):
+            continue
+        if not since <= day <= today:
+            continue
+        about = str(msg["X-HL-Topic"] or "").strip()
+        if not about:
+            try:
+                article, _ = reviewed_content(full_message(mail, uid), day)
+                about = " ".join(text for copy in article["editions"].values()
+                                 for text in (copy["title"], *copy["paragraphs"]))
+            except (AttributeError, KeyError, TypeError, ValueError) as error:
+                print(f"Could not read the test email of {day} ({type(error).__name__}).")
+        last, before = recent.get(paper, (day, ""))
+        recent[paper] = (max(day, last), (before + " " + about).strip())
+    return papers, recent
 
 
 def review_state(mail, today, recent_days=7):

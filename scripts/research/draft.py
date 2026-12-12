@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 from article import make_message, reviewed_content
 from mailbox_review import (credentials, deliver_to_inbox, inbox_report, originals, review_headers,
-                            review_state, sent_mail, tested_papers)
+                            review_state, sent_mail, test_history)
 
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 TODAY = datetime.now(ZoneInfo("Asia/Taipei")).date()
@@ -190,8 +190,10 @@ def select_source(used, recent):
             continue
         best = min(found, key=order.index)
         similar = max((overlap(keywords(content), words) for words in past_words), default=0.0)
+        # Matching the search terms of a topic the past week covered also repeats it.
+        repeats = sum(index in covered for index in found)
         # A different topic matters most, then a different subject, then how recent the paper is.
-        score = (freshness(best), -round(similar * 20), age <= 7, -order.index(best), found[best], -age, paper["id"])
+        score = (freshness(best), -repeats, -round(similar * 20), age <= 7, -order.index(best), found[best], -age, paper["id"])
         choices.append((score, paper, best, similar, url))
     for _, paper, best, similar, url in sorted(choices, key=lambda candidate: candidate[0], reverse=True)[:15]:
         try:
@@ -225,8 +227,12 @@ def prepare_selection():
     with sent_mail() as mail:
         sent_today, used, recent = review_state(mail, TODAY.isoformat(), RECENT_DAYS)
         if os.environ.get("TEST") == "true":
-            # Tests never count as reviews, but a new test should not repeat an earlier test's paper.
-            used |= tested_papers(review_headers(mail))
+            # Tests never count as reviews, but a new test should not repeat an earlier test's paper or topic.
+            tested, tests = test_history(mail, review_headers(mail), TODAY.isoformat(), RECENT_DAYS)
+            used |= tested
+            for url, (day, about) in tests.items():
+                last, before = recent.get(url, (day, ""))
+                recent[url] = (max(day, last), (before + " " + about).strip())
     if sent_today:
         print("The owner's Sent folder already contains today's bilingual review.")
         if os.environ.get("PREVIEW") != "true":

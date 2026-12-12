@@ -10,7 +10,7 @@ from unittest import mock
 import draft
 import mailbox_review
 from article import PNG_SIGNATURE, make_message, reviewed_content
-from mailbox_review import explicit_approval, label_state, originals, reply_shape, review_state, tested_papers
+from mailbox_review import explicit_approval, label_state, originals, reply_shape, review_state, test_history
 from publish import FILENAME, PREFIX, bilingual_ids, records_from, store_approved
 
 
@@ -159,10 +159,16 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue(str(test["Subject"]).startswith("[HL-AI 測試] "))
         self.assertEqual(originals([(b"1", test)]), {})
         self.assertEqual(reviewed_content(test, self.article["date"]), (self.article, self.figures))
-        review = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures).as_bytes())
+        # A new test reads earlier tests' papers, and this week's topics, but never a review's.
+        anchor = draft.TOPICS[0][0]
+        tested = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, test=True, topic=anchor).as_bytes())
+        review = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, topic=anchor).as_bytes())
         paper = self.article["editions"]["zh-Hant"]["sources"][0]["href"]
-        self.assertEqual(tested_papers([(b"1", test), (b"2", review)]), {paper})
-        self.assertEqual(tested_papers([(b"2", review)]), set())
+        day = mailbox_review.parsedate_to_datetime(str(tested["Date"])).astimezone(draft.ZoneInfo("Asia/Taipei")).date()
+        self.assertEqual(test_history(None, [(b"1", tested), (b"2", review)], day.isoformat()),
+                         ({paper}, {paper: (day.isoformat(), anchor)}))
+        self.assertEqual(test_history(None, [(b"1", tested)], (day + draft.timedelta(days=8)).isoformat()), ({paper}, {}))
+        self.assertEqual(test_history(None, [(b"2", review)], day.isoformat()), (set(), {}))
 
     def choose(self, candidates, covered, past_words=()):
         def page(url, *args, **kwargs):
@@ -191,6 +197,11 @@ class ReviewTests(unittest.TestCase):
         skating = paper("2612.00005", "2026-12-06", "Motion understanding of figure skating jumps from sports video")
         chosen = self.choose([hockey, skating], {}, ["Hockey replays: temporal reasoning about the puck and players"])
         self.assertEqual(chosen["id"], "2612.00005")
+        # A paper that also matches a covered topic's search terms loses to one that does not.
+        chemistry = paper("2612.00006", "2026-12-13", "Scientific discovery of density functional and quantum chemistry methods")
+        proofs = paper("2612.00007", "2026-12-05", "Theorem proving for scientific discovery")
+        chosen = self.choose([chemistry, proofs], {0: "2026-12-12"})
+        self.assertEqual((chosen["id"], chosen["anchor"]), ("2612.00007", draft.TOPICS[5][0]))
 
     def test_the_past_week_is_read_from_recorded_topics_and_article_text(self):
         anchor = draft.TOPICS[4][0]
