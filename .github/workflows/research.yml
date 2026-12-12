@@ -1,0 +1,102 @@
+name: Research articles
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+      timezone: Asia/Taipei
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      task:
+        type: choice
+        options: [preview, draft, approvals]
+        default: preview
+  push:
+    branches: [main]
+    paths: ['scripts/research/**', '.github/workflows/research.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    if: github.event_name == 'push' || github.event.schedule == '0 9 * * *' || (github.event_name == 'workflow_dispatch' && inputs.task != 'approvals')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    concurrency:
+      group: research-draft
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the approval boundary and publication format
+        run: python3 scripts/research/test_review.py
+      - name: Check Gmail and select current research
+        id: selection
+        run: python3 scripts/research/draft.py select
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PREVIEW: ${{ github.event_name == 'push' || inputs.task == 'preview' }}
+      - name: Restore the public writing model
+        if: steps.selection.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: research-qwen3-4b-instruct-2507-v1
+      - name: Start the writer
+        if: steps.selection.outputs.ready == 'true'
+        run: |
+          mkdir -p "$HOME/.ollama/models"
+          docker run --detach --name research-writer --publish 127.0.0.1:11434:11434 \
+            --volume "$HOME/.ollama/models:/root/.ollama/models" \
+            ollama/ollama@sha256:a5409cb903d30f9cd67e9f430dd336ddc9274e16fd78f75b675c42065991b4fd
+          curl --silent --fail --retry 12 --retry-connrefused http://localhost:11434/api/version
+          docker exec research-writer ollama pull qwen3:4b-instruct-2507-q4_K_M
+      - name: Prepare article and illustration
+        if: steps.selection.outputs.ready == 'true'
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y python3-pil fonts-noto-cjk
+          /usr/bin/python3 scripts/research/draft.py write
+      - name: Send for review
+        if: steps.selection.outputs.ready == 'true' && github.event_name != 'push' && inputs.task != 'preview'
+        run: python3 scripts/research/draft.py send
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+
+  approvals:
+    if: github.event.schedule == '23 * * * *' || inputs.task == 'approvals'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: research-approval
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read approvals from the owner's sent mail
+        id: approvals
+        run: python3 scripts/research/publish.py
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - name: Save approved articles
+        if: steps.approvals.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/ai-explorations.js dist/index.html dist/media/ai-explorations
+          git commit -m 'Publish approved AI explorations'
+          git push origin HEAD:main
+      - name: Deploy approved articles
+        if: steps.approvals.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
