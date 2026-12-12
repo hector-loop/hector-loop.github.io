@@ -144,10 +144,14 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(state(b"1", b"2")[:2], (False, {"https://example.org/old"}))
         self.assertEqual(state(b"1", b"2", b"3")[:2], (True, {"https://example.org/old", "https://example.org/?x=1&y=2"}))
         self.assertEqual(state(b"3")[0], True)
-        with mock.patch.object(mailbox_review, "review_headers", lambda mail: [(b"3", bilingual)]):
+        with mock.patch.object(mailbox_review, "review_headers", lambda mail: [(b"3", bilingual)]), \
+             mock.patch.object(mailbox_review, "full_message", lambda mail, uid: bilingual):
             self.assertEqual(review_state(None, "2020-01-03")[:2], (False, {"https://example.org/?x=1&y=2"}))
             # The past week includes today and the seven days before it.
-            self.assertEqual(review_state(None, "2020-01-09")[2], {"https://example.org/?x=1&y=2": "2020-01-02"})
+            day, about = review_state(None, "2020-01-09")[2]["https://example.org/?x=1&y=2"]
+            self.assertEqual(day, "2020-01-02")
+            self.assertIn("An English paragraph.", about)
+            self.assertIn("中文段落", about)
             self.assertEqual(review_state(None, "2020-01-10")[2], {})
 
     def test_a_test_email_is_never_a_review(self):
@@ -183,6 +187,20 @@ class ReviewTests(unittest.TestCase):
         skating = paper("2612.00005", "2026-12-06", "Motion understanding of figure skating jumps from sports video")
         chosen = self.choose([hockey, skating], {}, ["Hockey replays: temporal reasoning about the puck and players"])
         self.assertEqual(chosen["id"], "2612.00005")
+
+    def test_the_past_week_is_read_from_recorded_topics_and_article_text(self):
+        anchor = draft.TOPICS[4][0]
+        sent = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, topic=anchor).as_bytes())
+        self.assertEqual(str(sent["X-HL-Topic"]), anchor)
+        with mock.patch.object(mailbox_review, "review_headers", lambda mail: [(b"1", sent)]), \
+             mock.patch.object(mailbox_review, "full_message", lambda mail, uid: self.fail("the recorded topic is enough")):
+            self.assertEqual(review_state(None, "2020-01-03")[2], {"https://example.org/?x=1&y=2": ("2020-01-02", anchor)})
+        recent = {"https://example.org/a": ("2026-12-12", anchor),
+                  "https://arxiv.org/abs/2612.10121": ("2026-12-11", "Hector 在 SimplyLive 做過即時慢動作與冰球越位判讀。")}
+        def offline(*args, **kwargs):
+            raise OSError("offline")
+        with mock.patch.object(draft, "request", offline):
+            self.assertEqual(draft.past_week(recent), ({4: "2026-12-12", 1: "2026-12-11"}, []))
 
     def test_gmail_label_responses(self):
         for response, expected in [

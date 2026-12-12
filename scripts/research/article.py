@@ -55,7 +55,7 @@ def edition_parts(locale, copy):
     return plain, html
 
 
-def make_message(article, figures, test=False):
+def make_message(article, figures, test=False, topic=None):
     check_article(article, figures)
     day, editions = article["date"], article["editions"]
     greeting = f"Hector，你好。請審閱 {day} 的繁體中文、英文全文與兩版配圖。"
@@ -74,6 +74,9 @@ def make_message(article, figures, test=False):
     msg["Date"] = formatdate(localtime=False)
     msg["Message-ID"] = make_msgid(domain="hector-loop.github.io")
     msg["X-HL-Paper"] = editions["zh-Hant"]["sources"][0]["href"]
+    if topic:
+        # Read back to keep the next week's topics different.
+        msg["X-HL-Topic"] = topic
     msg.set_content("\n\n".join([greeting, *(plain for plain, _ in sections), guide]))
     body = "<hr>".join(html for _, html in sections)
     msg.add_alternative(f'''<html lang="zh-Hant"><body style="color:#243330;font-family:sans-serif;line-height:1.8">

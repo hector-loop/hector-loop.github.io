@@ -13,7 +13,7 @@ from email.utils import getaddresses, parseaddr
 from article import OWNER, SENDER_NAME, reviewed_content
 
 STAMP = re.compile(r"^\[HL-AI (\d{4}-\d{2}-\d{2})\] ")
-HEADERS = "SUBJECT FROM TO MESSAGE-ID IN-REPLY-TO X-HL-PAPER"
+HEADERS = "SUBJECT FROM TO MESSAGE-ID IN-REPLY-TO X-HL-PAPER X-HL-TOPIC"
 APPROVAL = re.compile(r"(?P<emphasis>\*{0,3}|_{1,3})同意發[佈布](?P=emphasis)")
 ATTRIBUTION_ENDS = ("寫道：", "寫道:", "wrote:", "提到：")
 # Default signatures that phone mail apps add below the owner's own words.
@@ -100,29 +100,38 @@ def originals(headers):
 
 
 def review_state(mail, today, recent_days=7):
-    """Whether today's bilingual review was sent, every paper sent for review, and those of the past week."""
+    """Whether today's bilingual review was sent, every paper sent for review, and those of the past week.
+
+    Each paper of the past week maps to its latest day and what it was about: the recorded topic, or
+    for older mail without one, the article text.
+    """
     since = (date.fromisoformat(today) - timedelta(days=recent_days)).isoformat()
     sent_today, papers, recent = False, set(), {}
     for uid, day, msg in originals(review_headers(mail)).values():
         paper = str(msg["X-HL-Paper"] or "").strip()
-        # Mail composed in Gmail can omit our bookkeeping header, and only a
+        about = str(msg["X-HL-Topic"] or "").strip()
+        this_week = since <= day <= today
+        article = None
+        # Mail composed in Gmail can omit our bookkeeping headers, and only a
         # review with both editions can publish both editions.
-        if not paper or day == today:
+        if not paper or day == today or (this_week and not about):
             try:
                 article, _ = reviewed_content(full_message(mail, uid), day)
             except (AttributeError, KeyError, TypeError, ValueError) as error:
                 print(f"Could not read the review email of {day} ({type(error).__name__}).")
-                article = None
-            if article:
-                paper = paper or article["editions"]["zh-Hant"]["sources"][0]["href"]
-                if day == today and "en" in article["editions"]:
-                    sent_today = True
-                elif day == today:
-                    print("Today's review in Sent has no English edition, so a bilingual review is still due.")
+        if article:
+            paper = paper or article["editions"]["zh-Hant"]["sources"][0]["href"]
+            about = about or " ".join(text for copy in article["editions"].values()
+                                      for text in (copy["title"], *copy["paragraphs"]))
+            if day == today and "en" in article["editions"]:
+                sent_today = True
+            elif day == today:
+                print("Today's review in Sent has no English edition, so a bilingual review is still due.")
         if paper:
             papers.add(paper)
-            if since <= day <= today:
-                recent[paper] = max(day, recent.get(paper, day))
+            if this_week:
+                last, before = recent.get(paper, (day, ""))
+                recent[paper] = (max(day, last), (before + " " + about).strip())
     return sent_today, papers, recent
 
 

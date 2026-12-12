@@ -23,14 +23,21 @@ from mailbox_review import (credentials, deliver_to_inbox, inbox_report, origina
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 TODAY = datetime.now(ZoneInfo("Asia/Taipei")).date()
 TMP = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
-# Anchors are drawn from the published education, work and personal-life chapters.
+# Anchors are drawn from the published education, work and personal-life chapters. Each has the
+# search terms that find papers on it, and the words by which an emailed article shows it was about it.
 TOPICS = [
-    ("計算物理、量子化學與 Q-Chem 的密度泛函研究", ["density functional", "quantum chemistry", "electronic structure", "molecular simulation"]),
-    ("SimplyLive 的運動轉播慢動作與冰球影像判讀", ["frame interpolation", "temporal reasoning", "sports video", "motion understanding", "video understanding"]),
-    ("誠品的視覺語言模型與跨鏡頭行人重識別", ["person re-identification", "vision-language", "multimodal perception", "visual grounding"]),
-    ("工研院的文字辨識與回收物件偵測", ["optical character recognition", "scene text", "industrial inspection", "object detection"]),
-    ("成大機械工程、遊戲物理模擬與服裝網格運算", ["physical simulation", "cloth simulation", "3d reconstruction", "rigid body", "deformable"]),
-    ("數學讀書會與計算物理的解題經驗", ["mathematical reasoning", "theorem proving", "scientific reasoning", "scientific discovery"]),
+    ("計算物理、量子化學與 Q-Chem 的密度泛函研究", ["density functional", "quantum chemistry", "electronic structure", "molecular simulation"],
+     ["Q-Chem", "密度泛函", "量子化學"]),
+    ("SimplyLive 的運動轉播慢動作與冰球影像判讀", ["frame interpolation", "temporal reasoning", "sports video", "motion understanding", "video understanding"],
+     ["SimplyLive", "冰球", "hockey", "慢動作", "slow motion", "slow-motion"]),
+    ("誠品的視覺語言模型與跨鏡頭行人重識別", ["person re-identification", "vision-language", "multimodal perception", "visual grounding"],
+     ["誠品", "Eslite", "行人重識別", "re-identification"]),
+    ("工研院的文字辨識與回收物件偵測", ["optical character recognition", "scene text", "industrial inspection", "object detection"],
+     ["工研院", "ITRI", "文字辨識", "回收物"]),
+    ("成大機械工程、遊戲物理模擬與服裝網格運算", ["physical simulation", "cloth simulation", "3d reconstruction", "rigid body", "deformable"],
+     ["成大", "NCKU", "物理模擬", "服裝網格", "cloth simulation"]),
+    ("數學讀書會與計算物理的解題經驗", ["mathematical reasoning", "theorem proving", "scientific reasoning", "scientific discovery"],
+     ["數學讀書會", "math study group"]),
 ]
 NETWORK_ERRORS = (OSError, TimeoutError, ValueError, ET.ParseError)
 
@@ -111,7 +118,14 @@ training under using various well when where which while with within without wor
 
 def matched_topics(text):
     text = text.lower()
-    return {index: hits for index, (_, terms) in enumerate(TOPICS) if (hits := sum(term in text for term in terms))}
+    return {index: hits for index, (_, terms, _) in enumerate(TOPICS) if (hits := sum(term in text for term in terms))}
+
+
+def written_about(about):
+    """Topics an emailed article was written for: its recorded topic, or the words of its text."""
+    about = about.lower()
+    return {index for index, (anchor, _, markers) in enumerate(TOPICS)
+            if anchor.lower() == about.strip() or any(marker.lower() in about for marker in markers)}
 
 
 def keywords(text):
@@ -124,12 +138,13 @@ def overlap(a, b):
 
 def past_week(recent):
     """When each topic was last covered, and the words of each paper emailed for review in the past week."""
-    ids = {}
-    for url, day in recent.items():
+    covered, words, ids = {}, [], {}
+    for url, (day, about) in recent.items():
+        for index in written_about(about):
+            covered[index] = max(day, covered.get(index, day))
         match = re.fullmatch(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?", url)
         if match:
             ids[match[1]] = day
-    covered, words = {}, []
     if not ids:
         return covered, words
     try:
@@ -336,7 +351,7 @@ def write():
     from email import policy
     from email.parser import BytesParser
     article, figures = write_article(paper)
-    contents = make_message(article, figures, test=os.environ.get("TEST") == "true").as_bytes()
+    contents = make_message(article, figures, test=os.environ.get("TEST") == "true", topic=paper["anchor"]).as_bytes()
     saved, pictures = reviewed_content(BytesParser(policy=policy.default).parsebytes(contents), article["date"])
     if saved != article or pictures != figures:
         raise ValueError("Review email did not preserve both editions and both images")
