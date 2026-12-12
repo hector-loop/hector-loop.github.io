@@ -157,13 +157,19 @@
       document.querySelector('meta[name="description"]').content = themes[slug].intro;
       const selection = main.querySelector(".chapter-notebook")?.dataset.selection;
       const record = recordId && document.getElementById("record-" + recordId);
-      // On a timeline, scroll to the whole entry so a year shown above the card stays in view.
-      const target = record?.closest(".timeline-item") || record || (selection && selection !== "photo" && document.getElementById("media-" + selection));
+      // A record in tabs is a tab panel: open its tab first.
+      const tabbed = record?.getAttribute("role") === "tabpanel";
+      if (tabbed) main.querySelector('[role="tab"][aria-controls="' + record.id + '"]')?.click();
+      // On a timeline, scroll to the whole entry so a year shown above the card stays in view;
+      // in tabs, to the whole group so its heading and tab list stay in view.
+      const target = record?.closest(".timeline-item, .chapter-group--tabs") || record || (selection && selection !== "photo" && document.getElementById("media-" + selection));
       if (target) target.scrollIntoView({block: "start"});
       else window.scrollTo(0, 0);
       if (record) {
-        record.tabIndex = -1;
-        record.classList.add("record-card--target");
+        if (!tabbed) {
+          record.tabIndex = -1;
+          record.classList.add("record-card--target");
+        }
         record.focus({preventScroll:true});
       } else if (!initial) main.querySelector("h1").focus({preventScroll:true});
       return;

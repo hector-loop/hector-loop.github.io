@@ -64,6 +64,7 @@ window.fieldnotesChapters["zh-Hant"] = {
         period: "2004 年 8 月 – 2009 年 7 月",
         location: "臺南",
       }, {
+        id: "uiuc", // 個人生活的「赴美進修英文」連到這裡：#chapter/education-research/uiuc
         tab: "伊利諾大學香檳分校",
         title: "密集英語課程",
         institution: "伊利諾大學香檳分校",
@@ -266,6 +267,16 @@ window.fieldnotesChapters["zh-Hant"] = {
     fields: { place: "地點", subject: "主題", reflection: "隨筆" },
     // 新的放最前面。
     records: [{
+      title: "赴美進修英文",
+      organization: "伊利諾大學香檳分校",
+      organizationLink: { href: "#chapter/education-research/uiuc", label: "到學歷與研究看密集英語課程" },
+      period: "2017 年 10 月 – 2018 年 9 月",
+      summary: "利用 between jobs 期間至美國加強英文，並享受不同國家之間的文化交流。",
+      blocks: [{
+        type: "image", src: "media/brooklyn-bridge.jpg",
+        alt: "晴朗的日子裡，我們四個人在布魯克林大橋下的河濱步道上跳起來、擺動作，欄杆上掛著許多鎖頭，後方是東河。左邊數來第二位、戴棕色毛帽、穿黑色連帽外套、笑得很開心的是我，其他三人臉上都蓋著 🤩 表情符號。",
+      }],
+    }, {
       title: "數學讀書會",
       organization: "Nogle",
       organizationLink: { href: "#chapter/work/nogle", label: "到工作經歷看在 Nogle 的工作" },

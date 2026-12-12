@@ -15,7 +15,7 @@ window.fieldnotesChapterLabels = {
 
 // A record has a title, the relevant fields below, and optional summary, points
 // (a list of short lines shown as bullets), links and blocks.
-// In list and timeline chapters, a record with an id opens directly at
+// In list, timeline, tabs and gallery chapters, a record with an id opens directly at
 // #chapter/<chapter>/<id>, and organizationLink: { href, label } turns the
 // organization line into a link (label is its tooltip), e.g. to such a record.
 // Blocks appear in order: { type: "text", text }, { type: "image", src, alt,
@@ -79,6 +79,7 @@ window.fieldnotesChapters = {
           period: "Aug 2004 – Jul 2009",
           location: "Tainan, Taiwan",
         }, {
+          id: "uiuc", // Studying English in the US, in Personal life, links here: #chapter/education-research/uiuc
           tab: "University of Illinois Urbana-Champaign",
           title: "Intensive English Program",
           institution: "University of Illinois Urbana-Champaign",
@@ -294,6 +295,16 @@ window.fieldnotesChapters = {
       fields: { place: "Place", subject: "Subject", reflection: "Reflection" },
       // Newest first.
       records: [{
+        title: "Studying English in the US",
+        organization: "University of Illinois Urbana-Champaign",
+        organizationLink: { href: "#chapter/education-research/uiuc", label: "See the Intensive English Program in Education & research" },
+        period: "Oct 2017 – Sep 2018",
+        summary: "Between jobs, I went to the US to improve my English and enjoyed the cultural exchange between people from different countries.",
+        blocks: [{
+          type: "image", src: "media/brooklyn-bridge.jpg",
+          alt: "On a sunny day beneath the Brooklyn Bridge, four of us jump and dance on the riverside boardwalk, with padlocks hanging on the railing and the East River behind. I’m second from the left, laughing, in a brown beanie and a black hooded jacket; the other three have a 🤩 emoji over their faces.",
+        }],
+      }, {
         title: "Math study group",
         organization: "Nogle",
         organizationLink: { href: "#chapter/work/nogle", label: "See my role at Nogle in Work experience" },

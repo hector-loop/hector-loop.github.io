@@ -156,7 +156,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .record-org{font-size:.9rem;font-weight:600;color:var(--blue);margin-top:.1rem}
 .record-org a{color:inherit;text-underline-offset:.2rem}
 /* A record opened from a link (#chapter/<slug>/<id>) is outlined for a moment */
-.timeline-item{scroll-margin-top:1.5rem}
+.timeline-item,.chapter-group--tabs{scroll-margin-top:1.5rem}
 .record-card:focus-visible{outline:3px solid #4873dd;outline-offset:4px}
 .record-card--target{animation:record-target 2.4s ease-out}
 @keyframes record-target{0%,40%{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}}

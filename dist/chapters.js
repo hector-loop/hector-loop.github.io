@@ -301,7 +301,8 @@
       const panel = tabPanel(record, group, labels);
       tab.type = "button";
       tab.id = idBase + "-tab-" + index;
-      panel.id = idBase + "-panel-" + index;
+      // A record with an id opens directly at #chapter/<chapter>/<id>, on its own tab.
+      panel.id = record.id ? "record-" + record.id : idBase + "-panel-" + index;
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", panel.id);
       panel.setAttribute("role", "tabpanel");
