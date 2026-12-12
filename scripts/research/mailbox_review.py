@@ -5,7 +5,6 @@ import re
 import ssl
 import time
 from contextlib import contextmanager
-from datetime import date, timedelta
 from email import policy
 from email.parser import BytesParser
 from email.utils import getaddresses, parseaddr, parsedate_to_datetime
@@ -14,7 +13,7 @@ from zoneinfo import ZoneInfo
 from article import OWNER, SENDER_NAME, reviewed_content
 
 STAMP = re.compile(r"^\[HL-AI (\d{4}-\d{2}-\d{2})\] ")
-HEADERS = "SUBJECT FROM TO DATE MESSAGE-ID IN-REPLY-TO X-HL-PAPER X-HL-TOPIC"
+HEADERS = "SUBJECT FROM TO DATE MESSAGE-ID IN-REPLY-TO X-HL-PAPER X-HL-CONCEPT"
 TEST_STAMP = "[HL-AI 測試] "
 APPROVAL = re.compile(r"(?P<emphasis>\*{0,3}|_{1,3})同意發[佈布](?P=emphasis)")
 ATTRIBUTION_ENDS = ("寫道：", "寫道:", "wrote:", "提到：")
@@ -101,71 +100,59 @@ def originals(headers):
     return found
 
 
-def test_history(mail, headers, today, recent_days=7):
-    """Papers of earlier test emails and, for the past week, what each was about.
+def latest(days, key, day):
+    days[key] = max(day, days.get(key, day))
 
-    Tests never count as reviews. A new test reads them only to show another paper on another topic.
+
+def test_history(headers):
+    """Papers of earlier test emails, and the day each concept was last tested.
+
+    Tests never count as reviews. A new test reads them only to show another paper on another concept.
     """
-    since = (date.fromisoformat(today) - timedelta(days=recent_days)).isoformat()
-    papers, recent = set(), {}
-    for uid, msg in headers:
+    papers, concepts = set(), {}
+    for _, msg in headers:
         paper = str(msg["X-HL-Paper"] or "").strip()
         if not str(msg["Subject"]).startswith(TEST_STAMP) or msg["In-Reply-To"] or not paper:
             continue
         papers.add(paper)
+        concept = str(msg["X-HL-Concept"] or "").strip()
         try:
             day = parsedate_to_datetime(str(msg["Date"])).astimezone(ZoneInfo("Asia/Taipei")).date().isoformat()
         except (TypeError, ValueError):
             continue
-        if not since <= day <= today:
-            continue
-        about = str(msg["X-HL-Topic"] or "").strip()
-        if not about:
-            try:
-                article, _ = reviewed_content(full_message(mail, uid), day)
-                about = " ".join(text for copy in article["editions"].values()
-                                 for text in (copy["title"], *copy["paragraphs"]))
-            except (AttributeError, KeyError, TypeError, ValueError) as error:
-                print(f"Could not read the test email of {day} ({type(error).__name__}).")
-        last, before = recent.get(paper, (day, ""))
-        recent[paper] = (max(day, last), (before + " " + about).strip())
-    return papers, recent
+        if concept:
+            latest(concepts, concept, day)
+    return papers, concepts
 
 
-def review_state(mail, today, recent_days=7):
-    """Whether today's bilingual review was sent, every paper sent for review, and those of the past week.
+def review_state(mail, today):
+    """Whether today's bilingual review was sent, every paper sent for review, and the day each concept was last reviewed.
 
-    Each paper of the past week maps to its latest day and what it was about: the recorded topic, or
-    for older mail without one, the article text.
+    Reviews written before concepts were recorded have no concept.
     """
-    since = (date.fromisoformat(today) - timedelta(days=recent_days)).isoformat()
-    sent_today, papers, recent = False, set(), {}
+    sent_today, papers, concepts = False, set(), {}
     for uid, day, msg in originals(review_headers(mail)).values():
         paper = str(msg["X-HL-Paper"] or "").strip()
-        about = str(msg["X-HL-Topic"] or "").strip()
-        this_week = since <= day <= today
+        concept = str(msg["X-HL-Concept"] or "").strip()
         article = None
         # Mail composed in Gmail can omit our bookkeeping headers, and only a
         # review with both editions can publish both editions.
-        if not paper or day == today or (this_week and not about):
+        if not paper or day == today:
             try:
                 article, _ = reviewed_content(full_message(mail, uid), day)
             except (AttributeError, KeyError, TypeError, ValueError) as error:
                 print(f"Could not read the review email of {day} ({type(error).__name__}).")
         if article:
             paper = paper or article["editions"]["zh-Hant"]["sources"][0]["href"]
-            about = about or " ".join(text for copy in article["editions"].values()
-                                      for text in (copy["title"], *copy["paragraphs"]))
             if day == today and "en" in article["editions"]:
                 sent_today = True
             elif day == today:
                 print("Today's review in Sent has no English edition, so a bilingual review is still due.")
         if paper:
             papers.add(paper)
-            if this_week:
-                last, before = recent.get(paper, (day, ""))
-                recent[paper] = (max(day, last), (before + " " + about).strip())
-    return sent_today, papers, recent
+        if concept:
+            latest(concepts, concept, day)
+    return sent_today, papers, concepts
 
 
 def _lines(msg):

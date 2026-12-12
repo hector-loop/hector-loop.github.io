@@ -6,6 +6,7 @@ from email.message import EmailMessage
 from email.parser import BytesParser
 from pathlib import Path
 from unittest import mock
+from urllib.parse import parse_qs, urlsplit
 
 import draft
 import mailbox_review
@@ -147,75 +148,104 @@ class ReviewTests(unittest.TestCase):
         with mock.patch.object(mailbox_review, "review_headers", lambda mail: [(b"3", bilingual)]), \
              mock.patch.object(mailbox_review, "full_message", lambda mail, uid: bilingual):
             self.assertEqual(review_state(None, "2020-01-03")[:2], (False, {"https://example.org/?x=1&y=2"}))
-            # The past week includes today and the seven days before it.
-            day, about = review_state(None, "2020-01-09")[2]["https://example.org/?x=1&y=2"]
-            self.assertEqual(day, "2020-01-02")
-            self.assertIn("An English paragraph.", about)
-            self.assertIn("中文段落", about)
-            self.assertEqual(review_state(None, "2020-01-10")[2], {})
+            # A review from before concepts were recorded has none.
+            self.assertEqual(review_state(None, "2020-01-03")[2], {})
 
     def test_a_test_email_is_never_a_review(self):
         test = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, test=True).as_bytes())
         self.assertTrue(str(test["Subject"]).startswith("[HL-AI 測試] "))
         self.assertEqual(originals([(b"1", test)]), {})
         self.assertEqual(reviewed_content(test, self.article["date"]), (self.article, self.figures))
-        # A new test reads earlier tests' papers, and this week's topics, but never a review's.
-        anchor = draft.TOPICS[0][0]
-        tested = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, test=True, topic=anchor).as_bytes())
-        review = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, topic=anchor).as_bytes())
-        paper = self.article["editions"]["zh-Hant"]["sources"][0]["href"]
+        # A new test reads earlier tests' papers and concepts, but never a review's.
+        paper, key = "https://arxiv.org/abs/2612.00001", draft.CONCEPTS[0]["key"]
+        tested = BytesParser(policy=policy.default).parsebytes(
+            make_message(self.article, self.figures, test=True, paper=paper, concept=key).as_bytes())
+        review = BytesParser(policy=policy.default).parsebytes(
+            make_message(self.article, self.figures, paper=paper, concept=key).as_bytes())
+        self.assertEqual(str(tested["X-HL-Paper"]), paper)
         day = mailbox_review.parsedate_to_datetime(str(tested["Date"])).astimezone(draft.ZoneInfo("Asia/Taipei")).date()
-        self.assertEqual(test_history(None, [(b"1", tested), (b"2", review)], day.isoformat()),
-                         ({paper}, {paper: (day.isoformat(), anchor)}))
-        self.assertEqual(test_history(None, [(b"1", tested)], (day + draft.timedelta(days=8)).isoformat()), ({paper}, {}))
-        self.assertEqual(test_history(None, [(b"2", review)], day.isoformat()), (set(), {}))
+        self.assertEqual(test_history([(b"1", tested), (b"2", review)]), ({paper}, {key: day.isoformat()}))
+        self.assertEqual(test_history([(b"2", review)]), (set(), {}))
 
-    def choose(self, candidates, covered, past_words=()):
-        def page(url, *args, **kwargs):
-            return f'<blockquote class="abstract">Abstract: {pool[url.rsplit("/", 1)[1]]["summary"]}</blockquote>'.encode()
-        pool = {paper["id"]: paper for paper in candidates}
+    def feed(self, *entries):
+        """An arXiv API answer listing (id, first published day, title) entries, newest first."""
+        rows = "".join(f"<entry><id>http://arxiv.org/abs/{id}v1</id><published>{day}T00:00:00Z</published>"
+                       f"<title>{title}</title><summary>About {title}.</summary></entry>" for id, day, title in entries)
+        return f'<feed xmlns="http://www.w3.org/2005/Atom">{rows}</feed>'.encode()
+
+    def choose(self, answers, used=(), written=None):
+        """Select with arXiv answering each search from `answers`, keyed by its field and concept key."""
+        searches = []
+
+        def answer(url, *args, **kwargs):
+            if "huggingface.co" in url:
+                raise OSError("not discussed")
+            query = parse_qs(urlsplit(url).query)["search_query"][0]
+            field = query.split(":", 1)[0]
+            concept = next(c for c in draft.CONCEPTS if f'{field}:"{c["terms"][0]}"' in query)
+            searches.append((field, concept["key"]))
+            return answers.get((field, concept["key"]), self.feed())
+
         with mock.patch.object(draft, "TODAY", draft.date(2026, 12, 13)), \
-             mock.patch.object(draft, "past_week", lambda recent: (covered, [draft.keywords(w) for w in past_words])), \
-             mock.patch.object(draft, "recent_papers", lambda topics: [dict(paper) for paper in candidates]), \
-             mock.patch.object(draft, "request", page):
-            return draft.select_source(set(), {})
+             mock.patch.object(draft, "request", answer), mock.patch.object(draft.time, "sleep", lambda seconds: None):
+            return draft.select_source(set(used), written or {}), searches
 
-    def test_topics_differ_from_the_past_week(self):
-        def paper(id, day, text):
-            return {"id": id, "date": day, "title": text, "summary": text}
-        sports = paper("2612.00001", "2026-12-12", "Temporal reasoning in sports video replays")
-        ocr = paper("2612.00002", "2026-12-01", "Scene text recognition with optical character recognition")
-        vlm = paper("2612.00003", "2026-12-13", "Visual grounding for vision-language assistants")
-        # SimplyLive (1) and Eslite (2) were covered this week: an older paper on an uncovered topic wins.
-        chosen = self.choose([sports, ocr, vlm], {1: "2026-12-12", 2: "2026-12-12"})
-        self.assertEqual((chosen["id"], chosen["anchor"]), ("2612.00002", draft.TOPICS[3][0]))
-        # With every topic covered, the one covered longest ago comes first.
-        covered = {0: "2026-12-12", 1: "2026-12-11", 2: "2026-12-07", 3: "2026-12-10", 4: "2026-12-09", 5: "2026-12-08"}
-        self.assertEqual(self.choose([sports, ocr, vlm], covered)["id"], "2612.00003")
-        # Within an uncovered topic, the paper least like the past week's papers wins over a newer one.
-        hockey = paper("2612.00004", "2026-12-13", "Sports video of hockey replays: temporal reasoning about puck motion")
-        skating = paper("2612.00005", "2026-12-06", "Motion understanding of figure skating jumps from sports video")
-        chosen = self.choose([hockey, skating], {}, ["Hockey replays: temporal reasoning about the puck and players"])
-        self.assertEqual(chosen["id"], "2612.00005")
-        # A paper that also matches a covered topic's search terms loses to one that does not.
-        chemistry = paper("2612.00006", "2026-12-13", "Scientific discovery of density functional and quantum chemistry methods")
-        proofs = paper("2612.00007", "2026-12-05", "Theorem proving for scientific discovery")
-        chosen = self.choose([chemistry, proofs], {0: "2026-12-12"})
-        self.assertEqual((chosen["id"], chosen["anchor"]), ("2612.00007", draft.TOPICS[5][0]))
+    def test_concepts_are_written_in_order_then_least_recently(self):
+        keys = [c["key"] for c in draft.CONCEPTS]
+        self.assertEqual(keys[:2], ["precision-recall", "average-precision"])
+        self.assertEqual([c["key"] for c in draft.concept_order({})], keys)
+        # Concepts never written come before written ones, which follow from the longest ago.
+        written = {keys[0]: "2026-12-12", keys[1]: "2026-12-01", keys[2]: "2026-12-05"}
+        order = [c["key"] for c in draft.concept_order(written)]
+        self.assertEqual(order[:len(keys) - 3], keys[3:])
+        self.assertEqual(order[-3:], [keys[1], keys[2], keys[0]])
 
-    def test_the_past_week_is_read_from_recorded_topics_and_article_text(self):
-        anchor = draft.TOPICS[4][0]
-        sent = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, topic=anchor).as_bytes())
-        self.assertEqual(str(sent["X-HL-Topic"]), anchor)
+    def test_a_recent_preprint_supplements_the_concept(self):
+        first, second = (c["key"] for c in draft.CONCEPTS[:2])
+        titled = self.feed(("2612.00003", "2026-12-10", "Used before"), ("2610.00002", "2026-10-30", "Precision-recall trade-offs"))
+        mentioned = self.feed(("2612.00004", "2026-12-12", "A detector reporting precision and recall"))
+        # A paper titled with the concept wins over a newer one that only mentions it; used papers are skipped.
+        paper, searches = self.choose({("ti", first): titled, ("abs", first): mentioned}, ["https://arxiv.org/abs/2612.00003"])
+        self.assertEqual((paper["concept"], paper["id"], paper["date"]), (first, "2610.00002", "2026-10-30"))
+        self.assertEqual((paper["url"], paper["comments"]), ("https://arxiv.org/abs/2610.00002", []))
+        self.assertNotIn("forum_url", paper)
+        self.assertEqual(searches, [("ti", first)])
+        # A title match older than half a year gives way to a recent abstract match.
+        old = self.feed(("2605.00001", "2026-05-01", "Precision-recall in 2026"))
+        paper, searches = self.choose({("ti", first): old, ("abs", first): mentioned})
+        self.assertEqual(paper["id"], "2612.00004")
+        self.assertEqual(searches, [("ti", first), ("abs", first)])
+        # An abstract match must be from the past month; with none, the next concept is written.
+        stale = self.feed(("2610.00009", "2026-11-01", "Mentions precision and recall"))
+        paper, searches = self.choose({("abs", first): stale, ("ti", second): titled})
+        self.assertEqual((paper["concept"], paper["id"]), (second, "2612.00003"))
+        self.assertEqual(searches, [("ti", first), ("abs", first), ("ti", second)])
+        with self.assertRaises(RuntimeError):
+            self.choose({})
+
+    def test_reviews_record_their_concept(self):
+        key = draft.CONCEPTS[3]["key"]
+        sent = BytesParser(policy=policy.default).parsebytes(
+            make_message(self.article, self.figures, paper="https://arxiv.org/abs/2612.00001", concept=key).as_bytes())
+        self.assertEqual((str(sent["X-HL-Paper"]), str(sent["X-HL-Concept"])), ("https://arxiv.org/abs/2612.00001", key))
         with mock.patch.object(mailbox_review, "review_headers", lambda mail: [(b"1", sent)]), \
-             mock.patch.object(mailbox_review, "full_message", lambda mail, uid: self.fail("the recorded topic is enough")):
-            self.assertEqual(review_state(None, "2020-01-03")[2], {"https://example.org/?x=1&y=2": ("2020-01-02", anchor)})
-        recent = {"https://example.org/a": ("2026-12-12", anchor),
-                  "https://arxiv.org/abs/2612.10121": ("2026-12-11", "Hector 在 SimplyLive 做過即時慢動作與冰球越位判讀。")}
-        def offline(*args, **kwargs):
-            raise OSError("offline")
-        with mock.patch.object(draft, "request", offline):
-            self.assertEqual(draft.past_week(recent), ({4: "2026-12-12", 1: "2026-12-11"}, []))
+             mock.patch.object(mailbox_review, "full_message", lambda mail, uid: self.fail("the headers are enough")):
+            self.assertEqual(review_state(None, "2020-01-03"), (False, {"https://arxiv.org/abs/2612.00001"}, {key: "2020-01-02"}))
+
+    def test_concepts_and_writing_guide(self):
+        keys = [c["key"] for c in draft.CONCEPTS]
+        self.assertEqual(len(keys), len(set(keys)))
+        for concept in draft.CONCEPTS:
+            with self.subTest(concept=concept["key"]):
+                self.assertTrue(all(concept["name"][locale].strip() for locale in ("zh-Hant", "en")))
+                self.assertTrue(concept["questions"] and concept["facts"] and concept["terms"])
+                reference = concept["reference"]
+                self.assertEqual(urlsplit(reference["href"]).scheme, "https")
+                self.assertTrue(reference["zh-Hant"].strip() and reference["en"].strip())
+                self.assertTrue(concept["experience"] is None or concept["experience"] in draft.EXPERIENCE)
+        guide = draft.writing_guide()
+        for direction in ("以基礎、核心概念為主，最新研究或討論為輔", "precision 與 recall", "AP 與 mAP", "experience 是空字串時"):
+            self.assertIn(direction, guide)
 
     def test_gmail_label_responses(self):
         for response, expected in [
