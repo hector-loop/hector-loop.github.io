@@ -1,4 +1,4 @@
-"""Choose a core concept and a recent preprint on it, write and illustrate a private draft, then email it."""
+"""Choose a core concept and a recent preprint on it, write a three-line draft beside the concept's illustration, then email it."""
 import json
 import os
 import re
@@ -7,17 +7,17 @@ import ssl
 import subprocess
 import sys
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
-from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from article import make_message, reviewed_content
-from concepts import CONCEPTS, EXPERIENCE
+from concepts import CONCEPTS, EXPERIENCE, PAST_TOPICS
 from mailbox_review import (credentials, deliver_to_inbox, inbox_report, originals, review_headers,
                             review_state, sent_mail, test_history)
 
@@ -26,11 +26,19 @@ TODAY = datetime.now(ZoneInfo("Asia/Taipei")).date()
 TMP = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
 GUIDE = Path(__file__).with_name("writing_guide.md")
 GUIDE_HEADING = "## 撰寫方向"
+ILLUSTRATIONS = Path(__file__).with_name("illustrations")
 NETWORK_ERRORS = (OSError, TimeoutError, ValueError, ET.ParseError)
 # A preprint titled with the concept may be up to half a year old; one that only mentions it, a month.
 RECENCY = (("ti", 183), ("abs", 31))
 # Concepts tried in turn when arXiv has no unsent preprint on the next one.
-ATTEMPTS = 3
+ATTEMPTS = 5
+# A concept waits this many days after a related one was written.
+WEEK = 7
+# The article is at most three lines on a desktop page: Chinese counted in full-width characters
+# (half for Latin letters, digits and spaces), English in characters.
+TEXT_LIMITS = {"zh-Hant": 100, "en": 250}
+TITLE_LIMITS = {"zh-Hant": 22, "en": 70}
+WRITER_ATTEMPTS = 4
 
 
 def request(url, payload=None, timeout=30):
@@ -65,9 +73,35 @@ class Discussion(HTMLParser):
                 self.notes.append(body.strip()[:850])
 
 
+def topics(concept):
+    """A concept is related to itself and to every concept that shares one of its topics."""
+    return {concept["key"], *concept["topics"]}
+
+
+def last_related(written):
+    """The day each topic was last written, from the concepts' last reviews and the reviews before concepts were recorded."""
+    days = {}
+    for concept in CONCEPTS:
+        day = written.get(concept["key"])
+        for topic in topics(concept) if day else ():
+            days[topic] = max(day, days.get(topic, day))
+    for day, past in PAST_TOPICS.items():
+        for topic in past:
+            days[topic] = max(day, days.get(topic, day))
+    return days
+
+
 def concept_order(written):
-    """Concepts never written come first, in their listed order; then the one written longest ago."""
-    return sorted(CONCEPTS, key=lambda concept: written.get(concept["key"], ""))
+    """Concepts unrelated to anything written in the past week come first: those never written, in
+    their listed order, then the one written longest ago. Concepts related to a recent article follow,
+    the one whose related article is oldest first."""
+    days = last_related(written)
+    recent = (TODAY - timedelta(days=WEEK - 1)).isoformat()
+
+    def order(concept):
+        related = max((days.get(topic, "") for topic in topics(concept)), default="")
+        return (True, related) if related >= recent else (False, written.get(concept["key"], ""))
+    return sorted(CONCEPTS, key=order)
 
 
 def recent_research(concept, used):
@@ -144,18 +178,16 @@ def prepare_selection():
         print("ready=true", file=out)
 
 
-PARAGRAPH_FIELDS = ("opening", "concept", "example", "usage", "research")
-ILLUSTRATION_FIELDS = ("idea", "mechanism", "use")
-FIELD_GUIDE = """輸出欄位都是純文字：
-title：有辨識度的繁中標題，點出概念本身。
-opening：用一個具體情境或問題開頭，帶出為什麼需要這個概念。
-concept：用白話說明概念與定義。
-example：用 facts 的數字例子實際算一次。
-usage：什麼情況更適合用它（或該看哪一個）、在哪些實際用途是重要指標，以及常見誤解；有 experience 時，在這段連到那段經歷。
-research：最新研究或討論，作為補充。
-以上五段各寫 60 到 130 字。
-figure_title：本篇配圖的標題，20 字以內。
-idea、mechanism、use：配圖的三段短圖說，各 12 到 32 字，依序是核心概念、運作或計算方式、適用時機。"""
+FIELDS = ("title", "text")
+FIELD_GUIDE = """輸出 JSON，兩個欄位都是純文字：
+title：12 到 20 字的繁中標題，生動、有畫面，讓人想點開；點出概念本身，可以用提問或比喻。
+text：一段 60 到 100 字的短文，網頁上最多三行。先用一句具體、有畫面的情境或提問開場，再用白話說清楚這個概念，最後用 facts 裡的一個數字例子收尾。"""
+TRANSLATION_GUIDE = """Translate the Traditional Chinese title and text into natural, lively English for the same readers.
+Keep the same claims, numbers, formulas and any mention of Hector's work; add nothing.
+The text must stay short, at most 250 characters, so that it fits in three lines on the page: tighten the wording rather than drop the number example.
+Use the English concept name to get the technical terms right. Return plain text in both fields."""
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+HAN = re.compile(r"[一-鿿]")
 
 
 def writing_guide():
@@ -166,14 +198,56 @@ def writing_guide():
     return directions
 
 
-def generate_fields(locale, prompt, context):
-    fields = ("title", *PARAGRAPH_FIELDS, "figure_title", *ILLUSTRATION_FIELDS)
-    schema = {"type": "object", "properties": {k: {"type": "string"} for k in fields}, "required": fields}
-    payload = {"model": MODEL, "format": schema, "stream": False,
-               "options": {"temperature": 0.25, "num_ctx": 8192, "num_predict": 2400},
-               "messages": [{"role": "system", "content": prompt},
-                            {"role": "user", "content": json.dumps(context, ensure_ascii=False)}]}
-    for _ in range(2):
+def width(text):
+    """Width in full-width characters, as the text takes up a line: Latin letters, digits and spaces are half."""
+    return sum(1 if unicodedata.east_asian_width(character) in "WF" else 0.5 for character in text)
+
+
+def numbers(text):
+    return {number.rstrip(",").replace(",", "") for number in NUMBER.findall(text)}
+
+
+def problem_zh(draft, allowed, experience):
+    """Why a Chinese draft cannot be used, for the writer to fix, or None."""
+    title, text = draft["title"], draft["text"]
+    if not HAN.search(title) or not HAN.search(text):
+        return "title 與 text 都要用台灣繁體中文寫。"
+    if width(title) > TITLE_LIMITS["zh-Hant"]:
+        return f"title 太長，請縮短到 {TITLE_LIMITS['zh-Hant']} 字以內。"
+    if not 40 <= width(text) <= TEXT_LIMITS["zh-Hant"]:
+        return (f"text 目前約 {round(width(text))} 字，請改寫成 60 到 {TEXT_LIMITS['zh-Hant']} 字："
+                "一句情境開場、白話說明概念、一個 facts 裡的數字例子。")
+    invented = sorted(numbers(title + " " + text) - allowed)
+    if invented:
+        return f"數字 {'、'.join(invented)} 不在 facts 裡。只能用 facts 裡有的數字，請改寫。"
+    if not experience and "Hector" in title + text:
+        return "experience 是空字串，全文不要提到 Hector，請改寫。"
+    return None
+
+
+def problem_en(draft, allowed):
+    """Why an English draft cannot be used, for the translator to fix, or None."""
+    title, text = draft["title"], draft["text"]
+    if HAN.search(title + text) or not re.search(r"[A-Za-z]", title) or not re.search(r"[A-Za-z]", text):
+        return "Write both fields in English only."
+    if len(title) > TITLE_LIMITS["en"]:
+        return f"The title is too long: keep it under {TITLE_LIMITS['en']} characters."
+    if len(text) > TEXT_LIMITS["en"]:
+        return f"The text is {len(text)} characters: shorten it to at most {TEXT_LIMITS['en']} and keep the number example."
+    invented = sorted(numbers(title + " " + text) - allowed)
+    if invented:
+        return f"{', '.join(invented)} is not in the Chinese text: keep its numbers exactly and add none."
+    return None
+
+
+def generate_fields(locale, prompt, context, problem):
+    """Ask the writer for a title and text; while problem() finds one, show it the problem and ask again."""
+    schema = {"type": "object", "properties": {k: {"type": "string"} for k in FIELDS}, "required": list(FIELDS)}
+    messages = [{"role": "system", "content": prompt},
+                {"role": "user", "content": json.dumps(context, ensure_ascii=False)}]
+    for attempt in range(WRITER_ATTEMPTS):
+        payload = {"model": MODEL, "format": schema, "stream": False, "messages": messages,
+                   "options": {"temperature": 0.3 + 0.1 * attempt, "num_ctx": 8192, "num_predict": 800}}
         response = json.loads(request("http://127.0.0.1:11434/api/chat", payload, timeout=1000))
         text = response["message"]["content"]
         if locale == "zh-Hant":
@@ -182,34 +256,35 @@ def generate_fields(locale, prompt, context):
         try:
             draft = json.loads(text)
         except json.JSONDecodeError:
-            continue
-        if not isinstance(draft, dict) or not all(isinstance(draft.get(k), str) and draft[k].strip() for k in fields):
-            continue
-        draft = {k: one_line(draft[k]) for k in fields}
-        body = " ".join(draft[key] for key in PARAGRAPH_FIELDS)
-        if locale == "zh-Hant" and len(body) >= 200 and re.search(r"[一-鿿]", draft["title"]):
+            draft = None
+        if isinstance(draft, dict) and all(isinstance(draft.get(k), str) and draft[k].strip() for k in FIELDS):
+            draft = {k: one_line(draft[k]) for k in FIELDS}
+            issue = problem(draft)
+        else:
+            issue = "Return JSON with a title and a text field." if locale == "en" else "請只回傳 JSON，包含 title 與 text 兩個欄位。"
+        if not issue:
             return draft
-        if locale == "en" and len(body.split()) >= 80 and all(
-                re.search(r"[A-Za-z]", draft[key]) and not re.search(r"[一-鿿]", draft[key]) for key in fields):
-            return draft
-    raise ValueError(f"Writer returned an incomplete {locale} edition")
+        print(f"The writer revised the {locale} draft (attempt {attempt + 1} did not pass the checks).")
+        messages += [{"role": "assistant", "content": text}, {"role": "user", "content": issue}]
+    raise ValueError(f"Writer could not write a usable {locale} edition")
+
+
+def illustration(key, locale):
+    """The concept's illustration, drawn in illustrations/src and rendered for each language."""
+    return (ILLUSTRATIONS / f"{key}.{locale}.png").read_bytes()
 
 
 def write_article(paper):
     concept = next(c for c in CONCEPTS if c["key"] == paper["concept"])
-    prompt = ("用台灣繁體中文替 Hector 的「與 AI 的探索」寫一篇可獨立閱讀的短文，依下列注意事項撰寫。\n\n"
+    experience = EXPERIENCE.get(concept["experience"], "")
+    prompt = ("用台灣繁體中文替 Hector 的「與 AI 的探索」寫一篇可獨立閱讀的極短文，依下列注意事項撰寫。\n\n"
               + writing_guide() + "\n\n" + FIELD_GUIDE)
     context = {"concept": concept["name"]["zh-Hant"], "questions": concept["questions"], "facts": concept["facts"],
-               "experience": EXPERIENCE.get(concept["experience"], ""),
-               "paper": {k: paper[k] for k in ("title", "date", "summary")}, "comments": paper["comments"]}
-    zh = generate_fields("zh-Hant", prompt, context)
-    translate = """Translate every field of the Traditional Chinese article into natural English.
-Keep the same five paragraphs, claims, numbers, formulas, units, caveats and any mention of Hector's work; add nothing.
-Use the English concept name, the paper title and the abstract to recover technical terms. Write every field in English.
-Keep the figure title short. The three figure labels must fit on a diagram, ideally 5 to 12 words each.
-Return plain text in every field."""
-    en = generate_fields("en", translate, {"draft": zh, "concept": concept["name"]["en"],
-                                           "paper_title": paper["title"], "abstract": paper["summary"]})
+               "experience": experience}
+    allowed = numbers(" ".join([*concept["facts"], *concept["name"].values(), *concept["questions"], experience]))
+    zh = generate_fields("zh-Hant", prompt, context, lambda draft: problem_zh(draft, allowed, experience))
+    en = generate_fields("en", TRANSLATION_GUIDE, {"draft": zh, "concept": concept["name"]["en"]},
+                         lambda draft: problem_en(draft, allowed | numbers(zh["title"] + " " + zh["text"])))
     article = {"date": TODAY.isoformat(), "editions": {}}
     figures = {}
     for locale, draft in (("zh-Hant", zh), ("en", en)):
@@ -221,56 +296,13 @@ Return plain text in every field."""
         if paper.get("forum_url"):
             label = "Community discussion on Hugging Face Daily Papers" if english else "Hugging Face Daily Papers｜研究社群討論頁"
             sources.append({"label": label, "href": paper["forum_url"]})
-        labels = [draft[k] for k in ILLUSTRATION_FIELDS]
+        picture = concept["illustration"][locale]
         article["editions"][locale] = {
-            "title": draft["title"], "paragraphs": [draft[k] for k in PARAGRAPH_FIELDS],
-            "alt": " · ".join(labels) if english else "、".join(labels),
-            "caption": "Key points of the concept, as explained in this article." if english else "依本文重點整理的概念示意圖。",
-            "sources": sources,
+            "title": draft["title"], "paragraphs": [draft["text"]],
+            "alt": picture["alt"], "caption": picture["caption"], "sources": sources,
         }
-        figures[locale] = draw_figure(draft["figure_title"], labels, locale)
+        figures[locale] = illustration(concept["key"], locale)
     return article, figures
-
-
-def draw_figure(title, labels, locale):
-    from PIL import Image, ImageDraw, ImageFont
-    image = Image.new("RGB", (1200, 620), "#f6f6ef")
-    draw = ImageDraw.Draw(image)
-    path = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
-    def font(size):
-        return ImageFont.truetype(path, size, index=3)
-    def lines(text, max_width, face):
-        result, line = [], ""
-        tokens = text.split() if locale == "en" else text
-        separator = " " if locale == "en" else ""
-        for token in tokens:
-            candidate = line + separator + token if line else token
-            if line and draw.textlength(candidate, font=face) > max_width:
-                result.append(line)
-                line = token
-            else:
-                line = candidate
-        return result + [line]
-    def fit(text, width, size, count):
-        while size > 14:
-            face = font(size)
-            rows = lines(text, width, face)
-            if len(rows) <= count and all(draw.textlength(row, font=face) <= width for row in rows):
-                return face, rows
-            size -= 2
-        raise ValueError("Figure text does not fit")
-    heading, rows = fit(title, 1080, 48, 2)
-    draw.multiline_text((58, 26), "\n".join(rows), fill="#163c38", font=heading, spacing=1)
-    headings = ("Core idea", "How it works", "When to use") if locale == "en" else ("核心概念", "運作方式", "適用時機")
-    for i, (label, value) in enumerate(zip(headings, labels)):
-        y = 160 + i * 145
-        draw.line((60, y, 1140, y), fill="#a9bab1", width=2)
-        draw.text((62, y + 27), label, fill="#23716a", font=font(28))
-        face, rows = fit(value, 820, 36, 2)
-        draw.multiline_text((294, y + 17), "\n".join(rows), fill="#243630", font=face, spacing=3)
-    stream = BytesIO()
-    image.save(stream, format="PNG", optimize=True)
-    return stream.getvalue()
 
 
 def write():

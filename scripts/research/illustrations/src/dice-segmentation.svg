@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .truth{fill:var(--mint)}
+    .model{fill:var(--sky)}
+    .both{fill:var(--plum)}
+    .key{font-size:21px;font-weight:600;fill:var(--ink)}
+    .inside{font-size:28px;font-weight:600;fill:#fff}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Image segmentation and the Dice coefficient</text>
+  <text class="title zh" x="58" y="134">影像分割與 Dice 係數</text>
+
+  <!-- A schematic MRI slice (not a real scan): lesions show as bright spots -->
+  <rect x="60" y="230" width="252" height="252" rx="20" fill="#2a2e28"/>
+  <ellipse cx="186" cy="356" rx="98" ry="112" fill="none" stroke="#7d8378" stroke-width="7"/>
+  <ellipse cx="186" cy="356" rx="86" ry="100" fill="#596055"/>
+  <path d="M186 260V452" stroke="#454b42" stroke-width="3"/>
+  <ellipse cx="150" cy="314" rx="7" ry="5" fill="#f4f1e4"/>
+  <ellipse cx="214" cy="396" rx="6" ry="5" fill="#f4f1e4"/>
+  <ellipse cx="140" cy="404" rx="5" ry="4" fill="#f4f1e4"/>
+  <path d="M226 316c6-5 15-4 18 2 3 7-2 13-10 13-8 0-13-9-8-15z" fill="#fffbe8"/>
+  <rect x="218" y="308" width="34" height="30" rx="3" fill="none" stroke="var(--amber)" stroke-width="3"/>
+  <path d="M252 308L384 229M252 338L384 482" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="384" y="229" width="292" height="253" rx="10" fill="#fff" fill-opacity=".7" stroke="var(--amber)" stroke-width="3"/>
+
+  <text class="note en" x="60" y="518">MRI of MS: lesions often</text>
+  <text class="note en" x="60" y="546">show as bright spots</text>
+  <text class="note zh" x="60" y="518">多發性硬化症的 MRI：</text>
+  <text class="note zh" x="60" y="546">病灶常呈現亮點</text>
+
+  <!-- One lesion, voxel by voxel: truth 100, model 80, overlap 60 -->
+  <text class="label en" x="384" y="208">One lesion, voxel by voxel</text>
+  <text class="label zh" x="384" y="208">一個病灶，逐個體素比對</text>
+    <rect class="model" x="531" y="243" width="16" height="16" rx="2"/>
+  <rect class="model" x="550" y="243" width="16" height="16" rx="2"/>
+  <rect class="model" x="569" y="243" width="16" height="16" rx="2"/>
+  <rect class="model" x="588" y="243" width="16" height="16" rx="2"/>
+  <rect class="model" x="512" y="262" width="16" height="16" rx="2"/>
+  <rect class="model" x="531" y="262" width="16" height="16" rx="2"/>
+  <rect class="model" x="550" y="262" width="16" height="16" rx="2"/>
+  <rect class="model" x="569" y="262" width="16" height="16" rx="2"/>
+  <rect class="model" x="588" y="262" width="16" height="16" rx="2"/>
+  <rect class="model" x="607" y="262" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="281" width="16" height="16" rx="2"/>
+  <rect class="truth" x="474" y="281" width="16" height="16" rx="2"/>
+  <rect class="both" x="493" y="281" width="16" height="16" rx="2"/>
+  <rect class="both" x="512" y="281" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="281" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="281" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="281" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="281" width="16" height="16" rx="2"/>
+  <rect class="both" x="607" y="281" width="16" height="16" rx="2"/>
+  <rect class="model" x="626" y="281" width="16" height="16" rx="2"/>
+  <rect class="truth" x="417" y="300" width="16" height="16" rx="2"/>
+  <rect class="truth" x="436" y="300" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="300" width="16" height="16" rx="2"/>
+  <rect class="truth" x="474" y="300" width="16" height="16" rx="2"/>
+  <rect class="both" x="493" y="300" width="16" height="16" rx="2"/>
+  <rect class="both" x="512" y="300" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="300" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="300" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="300" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="300" width="16" height="16" rx="2"/>
+  <rect class="both" x="607" y="300" width="16" height="16" rx="2"/>
+  <rect class="model" x="626" y="300" width="16" height="16" rx="2"/>
+  <rect class="truth" x="398" y="319" width="16" height="16" rx="2"/>
+  <rect class="truth" x="417" y="319" width="16" height="16" rx="2"/>
+  <rect class="truth" x="436" y="319" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="319" width="16" height="16" rx="2"/>
+  <rect class="both" x="474" y="319" width="16" height="16" rx="2"/>
+  <rect class="both" x="493" y="319" width="16" height="16" rx="2"/>
+  <rect class="both" x="512" y="319" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="319" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="319" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="319" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="319" width="16" height="16" rx="2"/>
+  <rect class="both" x="607" y="319" width="16" height="16" rx="2"/>
+  <rect class="model" x="626" y="319" width="16" height="16" rx="2"/>
+  <rect class="truth" x="398" y="338" width="16" height="16" rx="2"/>
+  <rect class="truth" x="417" y="338" width="16" height="16" rx="2"/>
+  <rect class="truth" x="436" y="338" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="338" width="16" height="16" rx="2"/>
+  <rect class="both" x="474" y="338" width="16" height="16" rx="2"/>
+  <rect class="both" x="493" y="338" width="16" height="16" rx="2"/>
+  <rect class="both" x="512" y="338" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="338" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="338" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="338" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="338" width="16" height="16" rx="2"/>
+  <rect class="both" x="607" y="338" width="16" height="16" rx="2"/>
+  <rect class="model" x="626" y="338" width="16" height="16" rx="2"/>
+  <rect class="model" x="645" y="338" width="16" height="16" rx="2"/>
+  <rect class="truth" x="398" y="357" width="16" height="16" rx="2"/>
+  <rect class="truth" x="417" y="357" width="16" height="16" rx="2"/>
+  <rect class="truth" x="436" y="357" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="357" width="16" height="16" rx="2"/>
+  <rect class="truth" x="474" y="357" width="16" height="16" rx="2"/>
+  <rect class="both" x="493" y="357" width="16" height="16" rx="2"/>
+  <rect class="both" x="512" y="357" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="357" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="357" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="357" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="357" width="16" height="16" rx="2"/>
+  <rect class="both" x="607" y="357" width="16" height="16" rx="2"/>
+  <rect class="model" x="626" y="357" width="16" height="16" rx="2"/>
+  <rect class="model" x="645" y="357" width="16" height="16" rx="2"/>
+  <rect class="truth" x="398" y="376" width="16" height="16" rx="2"/>
+  <rect class="truth" x="417" y="376" width="16" height="16" rx="2"/>
+  <rect class="truth" x="436" y="376" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="376" width="16" height="16" rx="2"/>
+  <rect class="truth" x="474" y="376" width="16" height="16" rx="2"/>
+  <rect class="both" x="493" y="376" width="16" height="16" rx="2"/>
+  <rect class="both" x="512" y="376" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="376" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="376" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="376" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="376" width="16" height="16" rx="2"/>
+  <rect class="both" x="607" y="376" width="16" height="16" rx="2"/>
+  <rect class="model" x="626" y="376" width="16" height="16" rx="2"/>
+  <rect class="truth" x="417" y="395" width="16" height="16" rx="2"/>
+  <rect class="truth" x="436" y="395" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="395" width="16" height="16" rx="2"/>
+  <rect class="truth" x="474" y="395" width="16" height="16" rx="2"/>
+  <rect class="both" x="493" y="395" width="16" height="16" rx="2"/>
+  <rect class="both" x="512" y="395" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="395" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="395" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="395" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="395" width="16" height="16" rx="2"/>
+  <rect class="both" x="607" y="395" width="16" height="16" rx="2"/>
+  <rect class="model" x="626" y="395" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="414" width="16" height="16" rx="2"/>
+  <rect class="truth" x="474" y="414" width="16" height="16" rx="2"/>
+  <rect class="truth" x="493" y="414" width="16" height="16" rx="2"/>
+  <rect class="both" x="512" y="414" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="414" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="414" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="414" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="414" width="16" height="16" rx="2"/>
+  <rect class="model" x="607" y="414" width="16" height="16" rx="2"/>
+  <rect class="truth" x="455" y="433" width="16" height="16" rx="2"/>
+  <rect class="truth" x="474" y="433" width="16" height="16" rx="2"/>
+  <rect class="truth" x="493" y="433" width="16" height="16" rx="2"/>
+  <rect class="truth" x="512" y="433" width="16" height="16" rx="2"/>
+  <rect class="both" x="531" y="433" width="16" height="16" rx="2"/>
+  <rect class="both" x="550" y="433" width="16" height="16" rx="2"/>
+  <rect class="both" x="569" y="433" width="16" height="16" rx="2"/>
+  <rect class="both" x="588" y="433" width="16" height="16" rx="2"/>
+  <rect class="truth" x="474" y="452" width="16" height="16" rx="2"/>
+  <rect class="truth" x="493" y="452" width="16" height="16" rx="2"/>
+  <rect class="truth" x="512" y="452" width="16" height="16" rx="2"/>
+  <rect class="truth" x="531" y="452" width="16" height="16" rx="2"/>
+  <rect class="truth" x="550" y="452" width="16" height="16" rx="2"/>
+  <path d="M415.5 298.5 453.5 298.5 453.5 279.5 624.5 279.5 624.5 412.5 605.5 412.5 605.5 450.5 567.5 450.5 567.5 469.5 472.5 469.5 472.5 450.5 453.5 450.5 453.5 412.5 415.5 412.5 415.5 393.5 396.5 393.5 396.5 317.5 415.5 317.5Z" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M605.5 260.5 624.5 260.5 624.5 279.5 643.5 279.5 643.5 336.5 662.5 336.5 662.5 374.5 643.5 374.5 643.5 412.5 624.5 412.5 624.5 431.5 605.5 431.5 605.5 450.5 529.5 450.5 529.5 431.5 510.5 431.5 510.5 412.5 491.5 412.5 491.5 355.5 472.5 355.5 472.5 317.5 491.5 317.5 491.5 279.5 510.5 279.5 510.5 260.5 529.5 260.5 529.5 241.5 605.5 241.5Z" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+  <rect x="522" y="338" width="68" height="42" rx="21" fill="var(--plum)" stroke="#fff" stroke-width="3"/>
+  <text class="inside" x="556" y="370" text-anchor="middle">60</text>
+
+  <rect x="384" y="505" width="26" height="17" rx="2" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="key en" x="422" y="521">Truth: 100 voxels</text>
+  <text class="key zh" x="422" y="521">正確病灶：100 個體素</text>
+  <rect x="384" y="535" width="26" height="17" rx="2" fill="var(--sky)" stroke="var(--blue)" stroke-width="3" stroke-dasharray="7 4"/>
+  <text class="key en" x="422" y="551">Model: 80 voxels</text>
+  <text class="key zh" x="422" y="551">模型標出：80 個體素</text>
+  <rect x="384" y="565" width="26" height="17" rx="2" fill="var(--plum)"/>
+  <text class="key en" x="422" y="581">Overlap: 60 voxels</text>
+  <text class="key zh" x="422" y="581">兩者重疊：60 個體素</text>
+
+  <!-- Dice and IoU of the same result -->
+  <g transform="translate(736 196)">
+    <rect width="404" height="182" rx="14" fill="var(--lilac)" fill-opacity=".8"/>
+    <text class="label" x="28" y="44" fill="var(--plum)">Dice</text>
+    <text class="formula" x="108" y="44">2 × 60 ÷ (80 + 100)</text>
+    <text class="big" x="22" y="148" fill="var(--plum)">≈ 0.667</text>
+  </g>
+  <g transform="translate(736 396)">
+    <rect width="404" height="182" rx="14" fill="var(--mist)"/>
+    <text class="label" x="28" y="44" fill="var(--blue)">IoU</text>
+    <text class="formula" x="108" y="44">60 ÷ (80 + 100 − 60)</text>
+    <text class="big" x="22" y="148" fill="var(--blue)">= 0.5</text>
+  </g>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

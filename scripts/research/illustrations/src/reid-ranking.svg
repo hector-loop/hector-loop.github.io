@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .rank{font-family:"Instrument Serif",serif;font-size:32px;fill:var(--muted)}
+    .frac{font-family:"Instrument Serif",serif;font-size:38px;fill:#fff}
+    .hit-en{font-family:"Instrument Serif",serif;font-size:66px;fill:#15775a}
+    .hit-zh{font-size:48px;font-weight:600;fill:#15775a}
+    .ap{font-family:"Instrument Serif",serif;font-size:70px;letter-spacing:-.02em;fill:#fff}
+    .on-blue{fill:#fff}
+    .soft{fill:var(--mist)}
+    .good{fill:#15775a}
+    .bad{fill:#b83a28}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <symbol id="person" viewBox="0 0 40 72" width="40" height="72">
+      <circle cx="20" cy="11" r="9.5" fill="var(--ink)"/>
+      <path d="M6.5 28C6.5 23.2 9.6 21 14 21H26C30.4 21 33.5 23.2 33.5 28V47H6.5Z" fill="currentColor" stroke="var(--ink)" stroke-opacity=".25" stroke-width="1"/>
+      <rect x="10" y="45" width="8.5" height="26" rx="3.5" fill="#4a4f46"/>
+      <rect x="21.5" y="45" width="8.5" height="26" rx="3.5" fill="#4a4f46"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 36 26" width="36" height="26"><rect x="1" y="5" width="26" height="18" rx="4" fill="var(--ink)"/><path d="M27 10 35 6V22L27 18Z" fill="var(--ink)"/><circle cx="14" cy="14" r="5" fill="#fff"/><circle cx="14" cy="14" r="2.2" fill="var(--ink)"/></symbol>
+    <symbol id="check" viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="22" fill="var(--green)"/><path d="M13 24.5 21 32.5 35.5 16.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Rank-1 and mAP in person re-identification</text>
+  <text class="title zh" x="58" y="134">行人重識別的 Rank-1 與 mAP</text>
+
+  <!-- The query -->
+  <rect x="60" y="180" width="124" height="150" rx="16" fill="var(--peach)" fill-opacity=".6" stroke="var(--coral)" stroke-width="3"/>
+  <use href="#camera" x="74" y="192"/>
+  <use href="#person" x="94" y="222" width="56" height="100" color="var(--coral)"/>
+  <text class="label bad en" x="206" y="220">Query</text>
+  <text class="label bad zh" x="206" y="220">查詢影像</text>
+  <text class="note en" x="206" y="256">Find the same person</text>
+  <text class="note en" x="206" y="284">in other cameras</text>
+  <text class="note zh" x="206" y="256">在其他攝影機拍到的</text>
+  <text class="note zh" x="206" y="284">影像中找同一個人</text>
+
+  <!-- Rank-1 -->
+  <rect x="470" y="180" width="290" height="150" rx="16" fill="var(--mint)"/>
+  <text class="label good" x="494" y="220">Rank-1</text>
+  <use href="#check" x="494" y="238"/>
+  <text class="hit-en en" x="556" y="284">hit</text>
+  <text class="hit-zh zh" x="556" y="279">命中</text>
+  <text class="note en" x="494" y="316">checks only 1st place</text>
+  <text class="note zh" x="494" y="316">只看第 1 名對不對</text>
+
+  <!-- AP of this query -->
+  <rect x="780" y="180" width="360" height="150" rx="16" fill="var(--blue)"/>
+  <text class="label on-blue en" x="806" y="220">AP of this query</text>
+  <text class="label on-blue zh" x="806" y="220">這個查詢的 AP</text>
+  <text class="ap" x="804" y="287">≈ 0.567</text>
+  <text class="note soft" x="806" y="316">(1/1 + 2/5 + 3/10) ÷ 3</text>
+
+  <!-- The gallery, ranked by similarity -->
+  <text class="label en" x="60" y="358">Gallery, ranked by similarity</text>
+  <text class="label zh" x="60" y="358">影像庫，依相似度排序</text>
+  <rect x="884" y="339" width="22" height="22" rx="5" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="note en" x="918" y="358">same person</text>
+  <text class="note zh" x="918" y="358">同一個人</text>
+
+  <rect x="60" y="372" width="96" height="126" rx="12" fill="var(--mint)" stroke="var(--green)" stroke-width="3.5"/>
+  <text class="rank" x="108" y="402" text-anchor="middle">1</text>
+  <use href="#person" x="86" y="410" width="44" height="80" color="var(--coral)"/>
+  <rect x="168" y="372" width="96" height="126" rx="12" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="216" y="402" text-anchor="middle">2</text>
+  <use href="#person" x="194" y="410" width="44" height="80" color="var(--peach)"/>
+  <rect x="276" y="372" width="96" height="126" rx="12" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="324" y="402" text-anchor="middle">3</text>
+  <use href="#person" x="302" y="410" width="44" height="80" color="var(--sky)"/>
+  <rect x="384" y="372" width="96" height="126" rx="12" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="432" y="402" text-anchor="middle">4</text>
+  <use href="#person" x="410" y="410" width="44" height="80" color="var(--amber)"/>
+  <rect x="492" y="372" width="96" height="126" rx="12" fill="var(--mint)" stroke="var(--green)" stroke-width="3.5"/>
+  <text class="rank" x="540" y="402" text-anchor="middle">5</text>
+  <use href="#person" x="518" y="410" width="44" height="80" color="var(--coral)"/>
+  <rect x="600" y="372" width="96" height="126" rx="12" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="648" y="402" text-anchor="middle">6</text>
+  <use href="#person" x="626" y="410" width="44" height="80" color="var(--plum)"/>
+  <rect x="708" y="372" width="96" height="126" rx="12" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="756" y="402" text-anchor="middle">7</text>
+  <use href="#person" x="734" y="410" width="44" height="80" color="var(--lilac)"/>
+  <rect x="816" y="372" width="96" height="126" rx="12" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="864" y="402" text-anchor="middle">8</text>
+  <use href="#person" x="842" y="410" width="44" height="80" color="var(--blue)"/>
+  <rect x="924" y="372" width="96" height="126" rx="12" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="972" y="402" text-anchor="middle">9</text>
+  <use href="#person" x="950" y="410" width="44" height="80" color="var(--butter)"/>
+  <rect x="1032" y="372" width="96" height="126" rx="12" fill="var(--mint)" stroke="var(--green)" stroke-width="3.5"/>
+  <text class="rank" x="1080" y="402" text-anchor="middle">10</text>
+  <use href="#person" x="1058" y="410" width="44" height="80" color="var(--coral)"/>
+
+  <!-- Precision at each correct image -->
+  <path d="M98 516 108 504 118 516Z" fill="var(--blue)"/>
+  <rect x="60" y="514" width="96" height="48" rx="12" fill="var(--blue)"/>
+  <text class="frac" x="108" y="550" text-anchor="middle">1/1</text>
+  <path d="M530 516 540 504 550 516Z" fill="var(--blue)"/>
+  <rect x="492" y="514" width="96" height="48" rx="12" fill="var(--blue)"/>
+  <text class="frac" x="540" y="550" text-anchor="middle">2/5</text>
+  <path d="M1070 516 1080 504 1090 516Z" fill="var(--blue)"/>
+  <rect x="1032" y="514" width="96" height="48" rx="12" fill="var(--blue)"/>
+  <text class="frac" x="1080" y="550" text-anchor="middle">3/10</text>
+  <text class="note en" x="182" y="545">precision at each match</text>
+  <text class="note zh" x="182" y="545">各張正確影像處的 precision</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

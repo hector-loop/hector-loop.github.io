@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <symbol id="spam" viewBox="0 0 34 24" width="34" height="24"><rect x="1" y="1" width="32" height="22" rx="3" fill="var(--coral)" stroke="#b83a28" stroke-width="1.5"/><path d="M2.5 3 17 13.5 31.5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="ok" viewBox="0 0 34 24" width="34" height="24"><rect x="1" y="1" width="32" height="22" rx="3" fill="#fff" stroke="#8f978a" stroke-width="1.5"/><path d="M2.5 3 17 13.5 31.5 3" fill="none" stroke="#8f978a" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Precision vs. recall</text>
+  <text class="title zh" x="58" y="134">Precision 與 Recall</text>
+
+  <!-- The two numbers -->
+  <g transform="translate(60 196)">
+    <rect width="500" height="168" rx="14" fill="var(--mist)"/>
+    <text class="label en" x="28" y="46" fill="var(--blue)">PRECISION</text>
+    <text class="label zh" x="28" y="46" fill="var(--blue)">Precision 精確率</text>
+    <text class="big" x="26" y="136" fill="var(--blue)">75%</text>
+    <text class="note en" x="214" y="94">30 of the 40 flagged</text>
+    <text class="note en" x="214" y="124">are really spam</text>
+    <text class="note zh" x="214" y="94">標出的 40 封裡，</text>
+    <text class="note zh" x="214" y="124">30 封真的是垃圾信</text>
+  </g>
+  <g transform="translate(60 382)">
+    <rect width="500" height="168" rx="14" fill="var(--peach)" fill-opacity=".55"/>
+    <text class="label en" x="28" y="46" fill="#b83a28">RECALL</text>
+    <text class="label zh" x="28" y="46" fill="#b83a28">Recall 召回率</text>
+    <text class="big" x="26" y="136" fill="#b83a28">60%</text>
+    <text class="note en" x="214" y="94">30 of all 50 spam</text>
+    <text class="note en" x="214" y="124">were caught</text>
+    <text class="note zh" x="214" y="94">全部 50 封垃圾信，</text>
+    <text class="note zh" x="214" y="124">找回了 30 封</text>
+  </g>
+
+  <!-- The filter's catch and the spam that got away -->
+  <rect x="622" y="240" width="360" height="226" rx="18" fill="var(--mist)" fill-opacity=".6" stroke="var(--blue)" stroke-width="3" stroke-dasharray="10 8"/>
+  <text class="label en" x="624" y="222" fill="var(--blue)">Flagged by the filter: 40</text>
+  <text class="label zh" x="624" y="222" fill="var(--blue)">過濾器標出 40 封</text>
+    <use href="#spam" x="640" y="262"/>
+  <use href="#spam" x="682" y="262"/>
+  <use href="#ok" x="724" y="262"/>
+  <use href="#spam" x="766" y="262"/>
+  <use href="#spam" x="808" y="262"/>
+  <use href="#spam" x="850" y="262"/>
+  <use href="#spam" x="892" y="262"/>
+  <use href="#ok" x="934" y="262"/>
+  <use href="#spam" x="640" y="302"/>
+  <use href="#spam" x="682" y="302"/>
+  <use href="#spam" x="724" y="302"/>
+  <use href="#ok" x="766" y="302"/>
+  <use href="#spam" x="808" y="302"/>
+  <use href="#spam" x="850" y="302"/>
+  <use href="#spam" x="892" y="302"/>
+  <use href="#spam" x="934" y="302"/>
+  <use href="#ok" x="640" y="342"/>
+  <use href="#spam" x="682" y="342"/>
+  <use href="#spam" x="724" y="342"/>
+  <use href="#spam" x="766" y="342"/>
+  <use href="#ok" x="808" y="342"/>
+  <use href="#spam" x="850" y="342"/>
+  <use href="#spam" x="892" y="342"/>
+  <use href="#spam" x="934" y="342"/>
+  <use href="#spam" x="640" y="382"/>
+  <use href="#ok" x="682" y="382"/>
+  <use href="#spam" x="724" y="382"/>
+  <use href="#spam" x="766" y="382"/>
+  <use href="#spam" x="808" y="382"/>
+  <use href="#ok" x="850" y="382"/>
+  <use href="#spam" x="892" y="382"/>
+  <use href="#spam" x="934" y="382"/>
+  <use href="#spam" x="640" y="422"/>
+  <use href="#spam" x="682" y="422"/>
+  <use href="#ok" x="724" y="422"/>
+  <use href="#spam" x="766" y="422"/>
+  <use href="#spam" x="808" y="422"/>
+  <use href="#ok" x="850" y="422"/>
+  <use href="#spam" x="892" y="422"/>
+  <use href="#ok" x="934" y="422"/>
+  <text class="label en" x="1006" y="222" fill="#b83a28">Missed: 20</text>
+  <text class="label zh" x="1006" y="222" fill="#b83a28">漏掉 20 封</text>
+    <use href="#spam" x="1012" y="262"/>
+  <use href="#spam" x="1048" y="262"/>
+  <use href="#spam" x="1084" y="262"/>
+  <use href="#spam" x="1120" y="262"/>
+  <use href="#spam" x="1018" y="302"/>
+  <use href="#spam" x="1054" y="302"/>
+  <use href="#spam" x="1090" y="302"/>
+  <use href="#spam" x="1126" y="302"/>
+  <use href="#spam" x="1012" y="342"/>
+  <use href="#spam" x="1048" y="342"/>
+  <use href="#spam" x="1084" y="342"/>
+  <use href="#spam" x="1120" y="342"/>
+  <use href="#spam" x="1018" y="382"/>
+  <use href="#spam" x="1054" y="382"/>
+  <use href="#spam" x="1090" y="382"/>
+  <use href="#spam" x="1126" y="382"/>
+  <use href="#spam" x="1012" y="422"/>
+  <use href="#spam" x="1048" y="422"/>
+  <use href="#spam" x="1084" y="422"/>
+  <use href="#spam" x="1120" y="422"/>
+
+  <!-- Legend -->
+  <use href="#spam" x="624" y="500"/>
+  <text class="note en" x="668" y="520">spam</text>
+  <text class="note zh" x="668" y="520">垃圾信</text>
+  <use href="#ok" x="770" y="500"/>
+  <text class="note en" x="814" y="520">normal email</text>
+  <text class="note zh" x="814" y="520">正常信</text>
+  <text class="note en" x="624" y="562">1,000 emails, 50 of them spam;</text>
+  <text class="note en" x="624" y="592">940 normal ones pass untouched</text>
+  <text class="note zh" x="624" y="562">共 1,000 封信，其中 50 封垃圾信；</text>
+  <text class="note zh" x="624" y="592">另有 940 封正常信沒被標出</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

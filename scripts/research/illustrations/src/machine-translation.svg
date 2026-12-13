@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .word{font-size:28px;font-weight:600;fill:var(--ink)}
+    .link{fill:none;stroke:var(--green);stroke-width:3.5;stroke-linecap:round}
+    .strike{stroke:var(--coral);stroke-width:4;stroke-linecap:round}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Machine translation and the BLEU score</text>
+  <text class="title zh" x="58" y="134">機器翻譯與 BLEU 分數</text>
+
+  <!-- The reference, written by a person: two "the" -->
+  <circle cx="106" cy="242" r="16" fill="var(--green)"/>
+  <path d="M78 286q0-28 28-28t28 28z" fill="var(--green)"/>
+  <text class="label en" x="106" y="318" text-anchor="middle" fill="var(--green)">Reference</text>
+  <text class="label zh" x="106" y="318" text-anchor="middle" fill="var(--green)">參考譯文</text>
+  <rect x="176" y="232" width="80" height="56" rx="10" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="word" x="216.0" y="270" text-anchor="middle">The</text>
+  <rect x="266" y="232" width="72" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3"/>
+  <text class="word" x="302.0" y="270" text-anchor="middle">cat</text>
+  <rect x="348" y="232" width="52" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3"/>
+  <text class="word" x="374.0" y="270" text-anchor="middle">is</text>
+  <rect x="410" y="232" width="60" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3"/>
+  <text class="word" x="440.0" y="270" text-anchor="middle">on</text>
+  <rect x="480" y="232" width="74" height="56" rx="10" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="word" x="517.0" y="270" text-anchor="middle">the</text>
+  <rect x="564" y="232" width="84" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3"/>
+  <text class="word" x="606.0" y="270" text-anchor="middle">mat.</text>
+
+  <!-- The machine output: seven "the" -->
+  <rect x="78" y="412" width="56" height="46" rx="10" fill="var(--blue)"/>
+  <path d="M106 412v-12" stroke="var(--blue)" stroke-width="4"/>
+  <circle cx="106" cy="397" r="5" fill="var(--blue)"/>
+  <circle cx="94" cy="432" r="6" fill="#fff"/><circle cx="118" cy="432" r="6" fill="#fff"/>
+  <path d="M96 447h20" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <text class="label en" x="106" y="490" text-anchor="middle" fill="var(--blue)">Machine</text>
+  <text class="label en" x="106" y="518" text-anchor="middle" fill="var(--blue)">output</text>
+  <text class="label zh" x="106" y="490" text-anchor="middle" fill="var(--blue)">機器譯文</text>
+  <rect x="176" y="402" width="74" height="56" rx="10" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="word" x="213" y="440" text-anchor="middle">the</text>
+  <rect x="260" y="402" width="74" height="56" rx="10" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="word" x="297" y="440" text-anchor="middle">the</text>
+  <rect x="344" y="402" width="74" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3" stroke-dasharray="6 5"/>
+  <text class="word" x="381" y="440" text-anchor="middle" fill="var(--muted)" opacity=".55">the</text>
+  <path d="M356 446L406 414" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="428" y="402" width="74" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3" stroke-dasharray="6 5"/>
+  <text class="word" x="465" y="440" text-anchor="middle" fill="var(--muted)" opacity=".55">the</text>
+  <path d="M440 446L490 414" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="512" y="402" width="74" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3" stroke-dasharray="6 5"/>
+  <text class="word" x="549" y="440" text-anchor="middle" fill="var(--muted)" opacity=".55">the</text>
+  <path d="M524 446L574 414" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="596" y="402" width="74" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3" stroke-dasharray="6 5"/>
+  <text class="word" x="633" y="440" text-anchor="middle" fill="var(--muted)" opacity=".55">the</text>
+  <path d="M608 446L658 414" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="680" y="402" width="74" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3" stroke-dasharray="6 5"/>
+  <text class="word" x="717" y="440" text-anchor="middle" fill="var(--muted)" opacity=".55">the</text>
+  <path d="M692 446L742 414" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M213 402C213 352 216.0 338 216.0 288" class="link"/>
+  <path d="M297 402C297 346 517.0 344 517.0 288" class="link"/>
+  <path d="M348 472v10H750v-10" fill="none" stroke="var(--coral)" stroke-width="3"/>
+  <text class="note en" x="549.0" y="508" text-anchor="middle" fill="#b83a28">clipped: don’t count</text>
+  <text class="note zh" x="549.0" y="508" text-anchor="middle" fill="#b83a28">截斷：不計分</text>
+  <text class="note en" x="60" y="560">Each word counts only as often as it appears in the reference</text>
+  <text class="note zh" x="60" y="560">每個詞最多只算它在參考譯文中出現的次數</text>
+
+  <!-- Clipped unigram precision -->
+  <g transform="translate(800 196)">
+    <rect width="340" height="316" rx="14" fill="var(--mist)"/>
+    <text class="label en" x="28" y="46" fill="var(--blue)">Unigram precision</text>
+    <text class="label zh" x="28" y="46" fill="var(--blue)">單詞精確率</text>
+    <text class="big" x="26" y="160" fill="var(--blue)">2 ÷ 7</text>
+    <text class="note en" x="28" y="226">not</text>
+    <text class="note zh" x="28" y="226">而不是</text>
+    <text class="formula en" x="74" y="226">7 ÷ 7</text>
+    <text class="formula zh" x="102" y="226">7 ÷ 7</text>
+    <path class="strike en" d="M70 232L144 204"/>
+    <path class="strike zh" d="M98 232L172 204"/>
+    <text class="note en" x="28" y="264">BLEU counts shared n-grams</text>
+    <text class="note en" x="28" y="292">of 1 to 4 words</text>
+    <text class="note zh" x="28" y="264">BLEU 比較兩者共有的 n-gram</text>
+    <text class="note zh" x="28" y="292">（連續 1 到 4 個詞）</text>
+  </g>
+
+  <text class="site" x="1140" y="600" text-anchor="end">hector-loop.github.io</text>
+</svg>

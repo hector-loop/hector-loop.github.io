@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .tag{font-size:21px;font-weight:600;fill:#fff}
+    .area{font-size:34px;font-weight:600;fill:var(--ink)}
+    .num-a{fill:var(--blue);font-weight:600}
+    .num-b{fill:var(--green);font-weight:600}
+    .num-i{fill:#a86f00;font-weight:600}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <!-- A PET bottle, 60 × 140 -->
+    <symbol id="bottle" viewBox="0 0 60 140" width="60" height="140">
+      <rect x="21" y="1" width="18" height="11" rx="2.5" fill="var(--blue)"/>
+      <path d="M23 12h14v10c0 6 15 12 15 26v80q0 10-10 10H18q-10 0-10-10V48c0-14 15-20 15-26z" fill="var(--mist)" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="8" y="70" width="44" height="28" fill="var(--sky)"/>
+      <path d="M8 70h44M8 98h44" stroke="var(--blue)" stroke-width="2"/>
+      <path d="M17 52v8M17 108v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cross" viewBox="0 0 30 30" width="30" height="30">
+      <circle cx="15" cy="15" r="14" fill="var(--coral)"/>
+      <path d="M10 10l10 10M20 10l-10 10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">IoU and non-maximum suppression (NMS)</text>
+  <text class="title zh" x="58" y="134">IoU 與非極大值抑制（NMS）</text>
+
+  <!-- IoU: two boxes of area 100 overlapping by 50 (18 px per unit: 180 × 180 boxes, overlap 108 × 150) -->
+  <text class="label en" x="60" y="214">IoU = intersection ÷ union</text>
+  <text class="label zh" x="60" y="214">IoU = 交集 ÷ 聯集</text>
+
+  <rect x="80" y="282" width="180" height="180" fill="var(--mist)" stroke="var(--blue)" stroke-width="4"/>
+  <rect x="152" y="312" width="180" height="180" fill="var(--mint)" fill-opacity=".75" stroke="var(--green)" stroke-width="4"/>
+  <rect x="152" y="312" width="108" height="150" fill="var(--amber)"/>
+  <rect x="80" y="282" width="180" height="180" fill="none" stroke="var(--blue)" stroke-width="4"/>
+  <rect x="152" y="312" width="180" height="180" fill="none" stroke="var(--green)" stroke-width="4" stroke-dasharray="12 7"/>
+  <text class="area" x="206" y="399" text-anchor="middle">50</text>
+
+  <rect class="en" x="78" y="246" width="174" height="36" rx="4" fill="var(--blue)"/>
+  <rect class="zh" x="78" y="246" width="146" height="36" rx="4" fill="var(--blue)"/>
+  <text class="tag en" x="90" y="271">Prediction 100</text>
+  <text class="tag zh" x="90" y="271">預測框 100</text>
+  <rect class="en" x="150" y="492" width="132" height="36" rx="4" fill="var(--green)"/>
+  <rect class="zh" x="150" y="492" width="146" height="36" rx="4" fill="var(--green)"/>
+  <text class="tag en" x="162" y="517">Truth 100</text>
+  <text class="tag zh" x="162" y="517">真實框 100</text>
+
+  <text class="formula" x="378" y="330"><tspan class="num-i">50</tspan> ÷ (<tspan class="num-a">100</tspan> + <tspan class="num-b">100</tspan> − <tspan class="num-i">50</tspan>)</text>
+  <text class="formula" x="378" y="370">= <tspan class="num-i">50</tspan> ÷ 150</text>
+  <text class="big" x="372" y="466" fill="#b83a28">≈ 0.33</text>
+  <text class="note en" x="378" y="512">Below the 0.5 threshold:</text>
+  <text class="note en" x="378" y="542">counted as wrong</text>
+  <text class="note zh" x="378" y="512">門檻是 0.5 時，</text>
+  <text class="note zh" x="378" y="542">這個預測算錯</text>
+
+  <path d="M700 196V572" stroke="var(--rule)" stroke-width="2" stroke-dasharray="6 8"/>
+
+  <!-- NMS: many boxes on one bottle; keep the top score, drop the overlapping ones -->
+  <text class="label en" x="740" y="214">NMS</text>
+  <text class="label zh" x="740" y="214">NMS 非極大值抑制</text>
+
+  <use href="#bottle" x="838" y="284" width="78" height="182"/>
+  <rect x="808" y="302" width="110" height="196" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-dasharray="10 7"/>
+  <rect x="848" y="262" width="104" height="194" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-dasharray="10 7"/>
+  <rect x="824" y="276" width="106" height="200" fill="none" stroke="var(--blue)" stroke-width="5"/>
+  <rect x="822" y="240" width="58" height="36" rx="4" fill="var(--blue)"/>
+  <path d="M836 258l8 8 15-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#cross" x="937" y="247"/>
+  <use href="#cross" x="793" y="483"/>
+
+  <rect x="996" y="282" width="38" height="30" fill="none" stroke="var(--blue)" stroke-width="5"/>
+  <text class="label en" x="1048" y="306">keep</text>
+  <text class="label zh" x="1048" y="306">保留</text>
+  <text class="note en" x="996" y="340">top score</text>
+  <text class="note zh" x="996" y="340">信心分數最高</text>
+  <rect x="996" y="384" width="38" height="30" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-dasharray="10 7"/>
+  <text class="label en" x="1048" y="408">drop</text>
+  <text class="label zh" x="1048" y="408">刪掉</text>
+  <text class="note en" x="996" y="442">IoU with it</text>
+  <text class="note en" x="996" y="470">over threshold</text>
+  <text class="note zh" x="996" y="442">與它的 IoU</text>
+  <text class="note zh" x="996" y="470">超過門檻</text>
+
+  <text class="note en" x="740" y="560">NMS threshold: often about 0.5</text>
+  <text class="note zh" x="740" y="560">NMS 的 IoU 門檻常設在 0.5 左右</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

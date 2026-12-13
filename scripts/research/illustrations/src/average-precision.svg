@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .rank{font-family:"Instrument Serif",serif;font-size:44px;fill:var(--muted)}
+    .frac{font-family:"Instrument Serif",serif;font-size:50px;fill:#fff}
+    .on-blue{fill:#fff}
+    .soft{fill:var(--mist)}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <symbol id="hit" viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="28" r="26" fill="var(--green)"/><path d="M15 29 24.5 38.5 41.5 19" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="miss" viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="28" r="24.5" fill="#fff" stroke="var(--coral)" stroke-width="3"/><path d="M19 19 37 37M37 19 19 37" stroke="var(--coral)" stroke-width="5" stroke-linecap="round"/></symbol>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">AP and mAP</text>
+  <text class="title zh" x="58" y="134">AP 與 mAP</text>
+
+  <!-- The ranked list: right, wrong, right, wrong, right -->
+  <text class="label en" x="60" y="214">Top 5 results, ranked by confidence</text>
+  <text class="label zh" x="60" y="214">前 5 名結果，依信心分數排序</text>
+
+  <rect x="60" y="236" width="116" height="140" rx="16" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="rank" x="78" y="280">1</text>
+  <use href="#hit" x="104" y="298"/>
+
+  <rect x="196" y="236" width="116" height="140" rx="16" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="214" y="280">2</text>
+  <use href="#miss" x="240" y="298"/>
+
+  <rect x="332" y="236" width="116" height="140" rx="16" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="rank" x="350" y="280">3</text>
+  <use href="#hit" x="376" y="298"/>
+
+  <rect x="468" y="236" width="116" height="140" rx="16" fill="#fff" stroke="var(--rule)" stroke-width="2"/>
+  <text class="rank" x="486" y="280">4</text>
+  <use href="#miss" x="512" y="298"/>
+
+  <rect x="604" y="236" width="116" height="140" rx="16" fill="var(--mint)" stroke="var(--green)" stroke-width="3"/>
+  <text class="rank" x="622" y="280">5</text>
+  <use href="#hit" x="648" y="298"/>
+
+  <!-- Precision at each hit -->
+  <path d="M106 404 118 390 130 404Z" fill="var(--blue)"/>
+  <rect x="60" y="402" width="116" height="70" rx="16" fill="var(--blue)"/>
+  <text class="frac" x="118" y="454" text-anchor="middle">1/1</text>
+  <path d="M378 404 390 390 402 404Z" fill="var(--blue)"/>
+  <rect x="332" y="402" width="116" height="70" rx="16" fill="var(--blue)"/>
+  <text class="frac" x="390" y="454" text-anchor="middle">2/3</text>
+  <path d="M650 404 662 390 674 404Z" fill="var(--blue)"/>
+  <rect x="604" y="402" width="116" height="70" rx="16" fill="var(--blue)"/>
+  <text class="frac" x="662" y="454" text-anchor="middle">3/5</text>
+  <text class="note en" x="60" y="512">precision each time a right answer appears</text>
+  <text class="note zh" x="60" y="512">每找到一個正例，記下當下的 precision</text>
+
+  <!-- AP -->
+  <rect x="790" y="196" width="350" height="250" rx="18" fill="var(--blue)"/>
+  <text class="label on-blue en" x="818" y="240">AP (average precision)</text>
+  <text class="label on-blue zh" x="818" y="240">AP 平均精確率</text>
+  <text class="big on-blue" x="814" y="342">≈ 0.756</text>
+  <text class="formula soft" x="818" y="388">(1 + 0.667 + 0.6) ÷ 3</text>
+  <text class="note soft en" x="818" y="422">3 = all positives in this class</text>
+  <text class="note soft zh" x="818" y="422">3 = 這個類別的正例總數</text>
+
+  <!-- mAP -->
+  <rect x="790" y="466" width="350" height="100" rx="18" fill="var(--butter)"/>
+  <text class="label en" x="818" y="506">mAP = mean of many APs</text>
+  <text class="label zh" x="818" y="506">mAP = 多個 AP 的平均</text>
+  <text class="note en" x="818" y="542">over classes or over queries</text>
+  <text class="note zh" x="818" y="542">對各類別或各查詢取平均</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

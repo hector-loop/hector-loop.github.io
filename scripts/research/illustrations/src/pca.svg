@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .pc-blue{fill:var(--blue)}
+    .pc-coral{fill:#c43d29}
+    .pc-axis{font-size:21px;fill:var(--muted)}
+    .pc-bar{font-size:24px;font-weight:600;fill:#fff}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+    <marker id="h1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+    <marker id="h2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--coral)"/></marker>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Principal component analysis (PCA)</text>
+  <text class="title zh" x="58" y="134">主成分分析（PCA）</text>
+
+  <!-- Two features; the covariance matrix has eigenvalues 4 and 1 -->
+  <path d="M84 556H592" stroke="var(--muted)" stroke-width="2" marker-end="url(#ax)"/>
+  <path d="M84 556V196" stroke="var(--muted)" stroke-width="2" marker-end="url(#ax)"/>
+  <text class="pc-axis en" x="592" y="584" text-anchor="end">feature 1</text>
+  <text class="pc-axis zh" x="592" y="584" text-anchor="end">特徵 1</text>
+  <text class="pc-axis en" x="98" y="206">feature 2</text>
+  <text class="pc-axis zh" x="98" y="206">特徵 2</text>
+  <path d="M100.5 508.2L551.5 247.8" stroke="var(--sky)" stroke-width="3" stroke-dasharray="8 7"/>
+  <path d="M446.0 320.4L440.9 311.6 M246.6 390.3L261.1 415.5 M439.3 295.9L446.5 308.4 M339.8 435.3L311.5 386.4 M389.8 247.8L430.2 317.8 M301.5 419.2L289.8 398.9 M255.1 482.0L227.8 434.7 M338.4 347.0L348.8 364.9 M362.0 275.7L397.3 336.9 M337.3 375.0L335.8 372.3 M364.1 344.3L369.2 353.1 M341.9 407.6L325.1 378.5 M262.8 426.9L257.5 417.6 M500.1 306.9L487.4 284.8 M442.7 286.9L453.0 304.7 M452.6 291.8L458.3 301.6 M406.5 335.1L404.9 332.4 M231.3 347.4L268.2 411.4 M383.9 378.8L369.1 353.1 M359.2 375.6L352.0 363.0 M298.4 325.0L328.2 376.7 M269.6 356.1L293.2 396.9 M179.7 433.6L192.2 455.2 M287.4 397.7L288.5 399.6 M246.9 384.3L263.9 413.8 M259.2 407.5L263.2 414.3 M263.9 453.1L246.9 423.7 M303.0 336.8L326.6 377.7 M296.6 422.0L284.9 401.7 M201.6 427.9L211.1 444.4 M314.2 413.3L301.9 391.9 M325.1 386.9L321.4 380.6 M305.9 346.7L324.5 378.9 M404.2 296.9L419.8 323.9 M344.9 458.9L305.1 390.1 M300.1 457.8L272.0 409.2 M303.5 432.5L285.5 401.4 M351.4 406.6L332.7 374.1 M193.2 436.5L201.0 450.2 M458.1 415.6L408.8 330.2 M353.4 418.3L329.1 376.2 M235.1 357.1L266.9 412.1 M351.3 405.5L333.1 373.9 M300.6 331.5L327.1 377.4 M360.8 374.8L353.5 362.1 M278.0 449.6L259.0 416.7 M380.3 426.0L345.9 366.5 M424.4 361.3L407.0 331.2 M245.0 405.7L253.2 420.0 M446.6 236.6L477.7 290.4 M339.2 398.6L327.0 377.4 M187.9 395.9L214.6 442.3 M361.2 392.4L346.2 366.3 M232.4 373.1L257.9 417.3" stroke="var(--sky)" stroke-width="1.3" stroke-opacity=".8"/>
+  <g fill="var(--ink)" fill-opacity=".72" stroke="#fff" stroke-width="1.5"><circle cx="446.0" cy="320.4" r="5.5"/><circle cx="246.6" cy="390.3" r="5.5"/><circle cx="439.3" cy="295.9" r="5.5"/><circle cx="339.8" cy="435.3" r="5.5"/><circle cx="389.8" cy="247.8" r="5.5"/><circle cx="301.5" cy="419.2" r="5.5"/><circle cx="255.1" cy="482.0" r="5.5"/><circle cx="338.4" cy="347.0" r="5.5"/><circle cx="362.0" cy="275.7" r="5.5"/><circle cx="337.3" cy="375.0" r="5.5"/><circle cx="364.1" cy="344.3" r="5.5"/><circle cx="341.9" cy="407.6" r="5.5"/><circle cx="262.8" cy="426.9" r="5.5"/><circle cx="500.1" cy="306.9" r="5.5"/><circle cx="442.7" cy="286.9" r="5.5"/><circle cx="452.6" cy="291.8" r="5.5"/><circle cx="406.5" cy="335.1" r="5.5"/><circle cx="231.3" cy="347.4" r="5.5"/><circle cx="383.9" cy="378.8" r="5.5"/><circle cx="359.2" cy="375.6" r="5.5"/><circle cx="298.4" cy="325.0" r="5.5"/><circle cx="269.6" cy="356.1" r="5.5"/><circle cx="179.7" cy="433.6" r="5.5"/><circle cx="287.4" cy="397.7" r="5.5"/><circle cx="246.9" cy="384.3" r="5.5"/><circle cx="259.2" cy="407.5" r="5.5"/><circle cx="263.9" cy="453.1" r="5.5"/><circle cx="303.0" cy="336.8" r="5.5"/><circle cx="296.6" cy="422.0" r="5.5"/><circle cx="201.6" cy="427.9" r="5.5"/><circle cx="314.2" cy="413.3" r="5.5"/><circle cx="325.1" cy="386.9" r="5.5"/><circle cx="305.9" cy="346.7" r="5.5"/><circle cx="404.2" cy="296.9" r="5.5"/><circle cx="344.9" cy="458.9" r="5.5"/><circle cx="300.1" cy="457.8" r="5.5"/><circle cx="303.5" cy="432.5" r="5.5"/><circle cx="351.4" cy="406.6" r="5.5"/><circle cx="193.2" cy="436.5" r="5.5"/><circle cx="458.1" cy="415.6" r="5.5"/><circle cx="353.4" cy="418.3" r="5.5"/><circle cx="235.1" cy="357.1" r="5.5"/><circle cx="351.3" cy="405.5" r="5.5"/><circle cx="300.6" cy="331.5" r="5.5"/><circle cx="360.8" cy="374.8" r="5.5"/><circle cx="278.0" cy="449.6" r="5.5"/><circle cx="380.3" cy="426.0" r="5.5"/><circle cx="424.4" cy="361.3" r="5.5"/><circle cx="245.0" cy="405.7" r="5.5"/><circle cx="446.6" cy="236.6" r="5.5"/><circle cx="339.2" cy="398.6" r="5.5"/><circle cx="187.9" cy="395.9" r="5.5"/><circle cx="361.2" cy="392.4" r="5.5"/><circle cx="232.4" cy="373.1" r="5.5"/></g>
+  <path d="M326 378L471.5 294.0" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" marker-end="url(#h1)"/>
+  <path d="M326 378L284.0 305.3" stroke="var(--coral)" stroke-width="7" stroke-linecap="round" marker-end="url(#h2)"/>
+  <circle cx="326" cy="378" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+
+  <path d="M352 486H384" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/>
+  <text class="label pc-blue en" x="396" y="494">PC1 · eigenvalue 4</text>
+  <text class="label pc-blue zh" x="396" y="494">第一主成分・特徵值 4</text>
+  <path d="M352 520H384" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/>
+  <text class="label pc-coral en" x="396" y="528">PC2 · eigenvalue 1</text>
+  <text class="label pc-coral zh" x="396" y="528">第二主成分・特徵值 1</text>
+
+  <!-- 80% of the variance on PC1 -->
+  <text class="big pc-blue" x="652" y="282">80%</text>
+  <text class="label en" x="822" y="244">of the variance,</text>
+  <text class="label en" x="822" y="278">kept by PC1 alone</text>
+  <text class="label zh" x="822" y="244">的變異，</text>
+  <text class="label zh" x="822" y="278">只靠第一主成分保留</text>
+  <text class="formula" x="656" y="332">4 ÷ (4 + 1) = 80%</text>
+  <rect x="656" y="356" width="484" height="48" rx="10" fill="var(--coral)"/>
+  <rect x="656" y="356" width="387.2" height="48" rx="10" fill="var(--blue)"/>
+  <rect x="1030" y="356" width="13.2" height="48" fill="var(--blue)"/>
+  <text class="pc-bar" x="676" y="388">4</text>
+  <text class="pc-bar" x="1062" y="388">1</text>
+
+  <!-- 2-D to 1-D: keep only the PC1 coordinate -->
+  <text class="label en" x="656" y="482">2-D → 1-D along PC1</text>
+  <text class="label zh" x="656" y="482">沿第一主成分，從 2 維降成 1 維</text>
+  <path d="M664 528H1132" stroke="var(--sky)" stroke-width="4" stroke-linecap="round"/>
+  <g fill="var(--blue)" fill-opacity=".45"><circle cx="1043.1" cy="528" r="7"/><circle cx="786.0" cy="528" r="7"/><circle cx="1051.1" cy="528" r="7"/><circle cx="858.1" cy="528" r="7"/><circle cx="1027.8" cy="528" r="7"/><circle cx="827.0" cy="528" r="7"/><circle cx="738.4" cy="528" r="7"/><circle cx="911.4" cy="528" r="7"/><circle cx="980.7" cy="528" r="7"/><circle cx="892.8" cy="528" r="7"/><circle cx="940.5" cy="528" r="7"/><circle cx="877.6" cy="528" r="7"/><circle cx="780.8" cy="528" r="7"/><circle cx="1109.5" cy="528" r="7"/><circle cx="1060.4" cy="528" r="7"/><circle cx="1067.9" cy="528" r="7"/><circle cx="991.6" cy="528" r="7"/><circle cx="796.2" cy="528" r="7"/><circle cx="940.4" cy="528" r="7"/><circle cx="915.9" cy="528" r="7"/><circle cx="882.0" cy="528" r="7"/><circle cx="831.9" cy="528" r="7"/><circle cx="687.6" cy="528" r="7"/><circle cx="825.2" cy="528" r="7"/><circle cx="790.0" cy="528" r="7"/><circle cx="789.0" cy="528" r="7"/><circle cx="765.7" cy="528" r="7"/><circle cx="879.7" cy="528" r="7"/><circle cx="820.0" cy="528" r="7"/><circle cx="714.5" cy="528" r="7"/><circle cx="844.3" cy="528" r="7"/><circle cx="872.3" cy="528" r="7"/><circle cx="876.6" cy="528" r="7"/><circle cx="1012.9" cy="528" r="7"/><circle cx="848.9" cy="528" r="7"/><circle cx="801.6" cy="528" r="7"/><circle cx="821.0" cy="528" r="7"/><circle cx="888.3" cy="528" r="7"/><circle cx="700.1" cy="528" r="7"/><circle cx="997.2" cy="528" r="7"/><circle cx="883.2" cy="528" r="7"/><circle cx="794.3" cy="528" r="7"/><circle cx="888.9" cy="528" r="7"/><circle cx="880.4" cy="528" r="7"/><circle cx="918.1" cy="528" r="7"/><circle cx="783.0" cy="528" r="7"/><circle cx="907.3" cy="528" r="7"/><circle cx="994.6" cy="528" r="7"/><circle cx="774.8" cy="528" r="7"/><circle cx="1095.7" cy="528" r="7"/><circle cx="880.2" cy="528" r="7"/><circle cx="719.6" cy="528" r="7"/><circle cx="907.7" cy="528" r="7"/><circle cx="781.5" cy="528" r="7"/></g>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

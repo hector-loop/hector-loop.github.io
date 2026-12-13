@@ -323,6 +323,48 @@
     return wrap;
   }
 
+  // A record with a share page (record.share, such as "ai/2026-12-13/en/") gets
+  // a link to it. A click opens the device's share sheet, or else copies the
+  // address; the link itself works too, for a right click or without script.
+  const shareIcon = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4m-7.6 6.8 7.6 4.4"/></svg>';
+  function shareLink(record, labels) {
+    const url = safeURL(record.share);
+    if (!url) return null;
+    const link = element("a", "share-link");
+    link.href = url;
+    link.innerHTML = shareIcon;
+    const label = element("span", "", labels.share);
+    label.setAttribute("aria-live", "polite");
+    link.append(label);
+    let reset;
+    async function copy() {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        location.href = url;
+        return;
+      }
+      label.textContent = labels.copied;
+      clearTimeout(reset);
+      reset = setTimeout(() => { label.textContent = labels.share; }, 2500);
+    }
+    link.addEventListener("click", async event => {
+      const data = { title: record.title, url };
+      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        event.preventDefault();
+        try {
+          await navigator.share(data);
+        } catch (error) {
+          if (error.name !== "AbortError" && navigator.clipboard) copy();
+        }
+      } else if (navigator.clipboard) {
+        event.preventDefault();
+        copy();
+      }
+    });
+    return link;
+  }
+
   // Tabs: a list of short labels beside one open record. The label is
   // record.tab, or else its institution, organization or title.
   function tabPanel(record, group, labels, id) {
@@ -351,6 +393,8 @@
     } else {
       recordExtras(panel, record, labels);
     }
+    const share = shareLink(record, labels);
+    if (share) panel.append(share);
     return panel;
   }
 

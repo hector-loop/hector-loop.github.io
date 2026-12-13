@@ -1,7 +1,8 @@
-"""Add the exact emailed text and image after a direct, explicit owner reply."""
+"""Add the exact emailed text and image after a direct, explicit owner reply, with a share page for each article."""
 import json
 import os
 from datetime import datetime, timedelta
+from html import escape
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -41,6 +42,60 @@ def records_from(script):
     return records
 
 
+SITE = "https://hector-loop.github.io/"
+# Share pages describe one article to link previews (title, text, picture) and then open it on the site.
+SHARE_DIR = "ai"
+PREVIEW_LENGTH = 160
+
+
+def share_path(identifier, locale):
+    """Where an article's share page is served, such as ai/2026-12-13/zh-Hant/."""
+    return f"{SHARE_DIR}/{identifier.removeprefix('ai-')}/{locale}/"
+
+
+def share_page(record, locale):
+    """A page whose Open Graph tags preview the article; a script then opens the article itself.
+
+    Link previews read the tags without running the script, so they show this article, not the site.
+    """
+    article = f"?lang={locale}#chapter/education-research/{record['id']}"
+    home = "../" * record["share"].count("/")
+    text = " ".join(block["text"] for block in record["blocks"] if block.get("type") == "text")
+    description = text if len(text) <= PREVIEW_LENGTH else text[:PREVIEW_LENGTH - 1].rstrip() + "…"
+    image = next((block for block in record["blocks"] if block.get("type") == "image"), None)
+    tags = {"og:type": "article", "og:site_name": "Hector’s Loop", "og:locale": "zh_TW" if locale == "zh-Hant" else "en_US",
+            "og:title": record["title"], "og:description": description, "og:url": SITE + record["share"]}
+    if image:
+        tags.update({"og:image": SITE + image["src"], "og:image:alt": image["alt"]})
+    meta = "".join(f'\n  <meta property="{name}" content="{escape(value)}">' for name, value in tags.items())
+    return f"""<!doctype html>
+<html lang="{locale}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(record["title"])} — Hector’s Loop</title>
+  <meta name="description" content="{escape(description)}">
+  <link rel="canonical" href="{escape(SITE + record["share"])}">
+  <link rel="icon" href="{home}media/signature.svg" type="image/svg+xml">{meta}
+  <meta name="twitter:card" content="{"summary_large_image" if image else "summary"}">
+  <script>location.replace({json.dumps(home + article)});</script>
+</head>
+<body>
+  <p><a href="{escape(home + article)}">{escape(record["title"])}</a></p>
+</body>
+</html>
+"""
+
+
+def write_share_pages(dist, records):
+    for locale, items in records.items():
+        for record in items:
+            record["share"] = share_path(record["id"], locale)
+            page = dist / record["share"] / "index.html"
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(share_page(record, locale))
+
+
 def bilingual_ids(records):
     return {r["id"] for r in records["zh-Hant"]} & {r["id"] for r in records["en"]}
 
@@ -74,6 +129,7 @@ def store_approved(dist, approved):
         added.add(identifier)
     if added:
         records = {locale: [items[key] for key in sorted(items, reverse=True)] for locale, items in by_id.items()}
+        write_share_pages(dist, records)
         archive.write_text(PREFIX + json.dumps(records, ensure_ascii=False, indent=2) + SUFFIX)
         index = dist / "index.html"
         html = index.read_text()

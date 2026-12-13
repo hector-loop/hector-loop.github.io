@@ -65,11 +65,11 @@ jobs:
             ollama/ollama@sha256:a5409cb903d30f9cd67e9f430dd336ddc9274e16fd78f75b675c42065991b4fd
           curl --silent --show-error --fail --max-time 5 --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:11434/api/version
           docker exec research-writer ollama pull qwen3:4b-instruct-2507-q4_K_M
-      - name: Prepare article and illustration
+      - name: Write the article beside the concept's illustration
         if: steps.selection.outputs.ready == 'true'
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install -y python3-pil fonts-noto-cjk opencc
+          sudo apt-get -qq install -y opencc
           /usr/bin/python3 scripts/research/draft.py write
       - name: Verify delivery or send for review
         if: steps.selection.outputs.ready == 'true'
@@ -104,7 +104,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dist/ai-explorations.js dist/index.html dist/media/ai-explorations
+          git add -- dist/ai-explorations.js dist/index.html dist/media/ai-explorations dist/ai
           git commit -m 'Publish approved AI explorations'
           git push origin HEAD:main
       - name: Deploy approved articles

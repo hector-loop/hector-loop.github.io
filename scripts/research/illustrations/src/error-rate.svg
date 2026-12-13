@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .plate{font-size:62px;font-weight:600;fill:var(--ink)}
+    .pill{font-size:22px;font-weight:600;fill:#fff}
+    .key{font-size:22px;font-weight:600;fill:var(--ink)}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Edit distance and character error rate (CER)</text>
+  <text class="title zh" x="58" y="134">編輯距離與字元錯誤率（CER）</text>
+
+  <!-- The correct plate, 8 characters -->
+  <text class="label en" x="62" y="214">Correct plate: 8 characters</text>
+  <text class="label zh" x="62" y="214">正確車牌：8 個字元</text>
+  <rect x="64" y="230" width="524" height="104" rx="14" fill="#fff" stroke="var(--ink)" stroke-width="5"/>
+  <circle cx="80" cy="246" r="4" fill="var(--rule)"/><circle cx="572" cy="246" r="4" fill="var(--rule)"/>
+  <rect x="89" y="242" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="116.0" y="306" text-anchor="middle">A</text>
+  <rect x="149" y="242" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="176.0" y="306" text-anchor="middle">B</text>
+  <rect x="209" y="242" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="236.0" y="306" text-anchor="middle">C</text>
+  <rect x="269" y="242" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="296.0" y="306" text-anchor="middle">-</text>
+  <rect x="329" y="242" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="356.0" y="306" text-anchor="middle">1</text>
+  <rect x="389" y="242" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="416.0" y="306" text-anchor="middle">2</text>
+  <rect x="449" y="242" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="476.0" y="306" text-anchor="middle">3</text>
+  <rect x="509" y="242" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="536.0" y="306" text-anchor="middle">4</text>
+
+  <!-- What the OCR read: B became 8 (S), the last 4 is missing (D) -->
+  <path d="M76 346v40m-9-11l9 11 9-11" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="label en" x="98" y="384" fill="var(--blue)">OCR reads</text>
+  <text class="label zh" x="98" y="384" fill="var(--blue)">辨識成</text>
+  <rect x="64" y="400" width="524" height="104" rx="14" fill="#fff" stroke="var(--ink)" stroke-width="5"/>
+  <circle cx="80" cy="416" r="4" fill="var(--rule)"/><circle cx="572" cy="416" r="4" fill="var(--rule)"/>
+  <rect x="89" y="412" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="116.0" y="476" text-anchor="middle">A</text>
+  <rect x="149" y="412" width="54" height="80" rx="6" fill="var(--butter)" stroke="var(--amber)" stroke-width="3"/>
+  <text class="plate" x="176.0" y="476" text-anchor="middle">8</text>
+  <rect x="209" y="412" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="236.0" y="476" text-anchor="middle">C</text>
+  <rect x="269" y="412" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="296.0" y="476" text-anchor="middle">-</text>
+  <rect x="329" y="412" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="356.0" y="476" text-anchor="middle">1</text>
+  <rect x="389" y="412" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="416.0" y="476" text-anchor="middle">2</text>
+  <rect x="449" y="412" width="54" height="80" rx="6" fill="var(--paper)"/>
+  <text class="plate" x="476.0" y="476" text-anchor="middle">3</text>
+  <rect x="509" y="412" width="54" height="80" rx="6" fill="#fff" stroke="var(--coral)" stroke-width="3" stroke-dasharray="7 5"/>
+  <rect x="154" y="516" width="44" height="34" rx="17" fill="#a86f00"/>
+  <text class="pill" x="176.0" y="541" text-anchor="middle">S</text>
+  <rect x="514" y="516" width="44" height="34" rx="17" fill="var(--coral)"/>
+  <text class="pill" x="536.0" y="541" text-anchor="middle">D</text>
+  <text class="note en" x="212" y="541">B read as 8</text>
+  <text class="note zh" x="212" y="541">B 被認成 8</text>
+  <text class="note en" x="500" y="541" text-anchor="end">4 missing</text>
+  <text class="note zh" x="500" y="541" text-anchor="end">少了 4</text>
+
+  <!-- CER for this read -->
+  <g transform="translate(640 196)">
+    <rect width="500" height="190" rx="14" fill="var(--peach)" fill-opacity=".55"/>
+    <text class="label en" x="28" y="44" fill="#b83a28">CER</text>
+    <text class="label zh" x="28" y="44" fill="#b83a28">CER 字元錯誤率</text>
+    <text class="big" x="24" y="152" fill="#b83a28">25%</text>
+    <text class="formula" x="214" y="104">(S + D + I) ÷ N</text>
+    <text class="formula" x="214" y="142">= (1 + 1 + 0) ÷ 8</text>
+  </g>
+  <text class="note en" x="642" y="426">S substitution · D deletion · I insertion</text>
+  <text class="note zh" x="642" y="426">S 替換・D 刪除・I 插入</text>
+
+  <g transform="translate(640 452)">
+    <rect width="500" height="118" rx="14" fill="var(--butter)"/>
+    <circle cx="52" cy="59" r="30" fill="none" stroke="var(--coral)" stroke-width="6"/>
+    <path d="M31 80L73 38" stroke="var(--coral)" stroke-width="6"/>
+    <text class="key en" x="104" y="52">Even 1 wrong character (CER 12.5%)</text>
+    <text class="key en" x="104" y="84">makes the plate read unusable</text>
+    <text class="key zh" x="104" y="52">只錯一個字元時 CER 是 12.5%，</text>
+    <text class="key zh" x="104" y="84">這筆辨識卻完全不能用</text>
+  </g>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

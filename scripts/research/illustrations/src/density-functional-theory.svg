@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .sub{font-family:"DM Sans",sans-serif;font-style:normal;font-size:18px}
+    .coord{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;fill:var(--ink)}
+    .rho{font-family:"Instrument Serif",serif;font-style:italic;font-size:40px;fill:var(--blue)}
+    .head{font-size:26px;font-weight:600}
+    .step{font-size:22px;font-weight:600;fill:#fff}
+    .credit{font-size:21px;fill:var(--muted)}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Density functional theory (DFT)</text>
+  <text class="title zh" x="58" y="134">密度泛函理論（DFT）</text>
+
+  <!-- The many-electron wavefunction: 3 coordinates for every electron -->
+  <g transform="translate(60 186)">
+    <rect width="410" height="252" rx="16" fill="var(--peach)" fill-opacity=".55"/>
+    <text class="head en" x="26" y="46" fill="#b83a28">Wavefunction Ψ</text>
+    <text class="head zh" x="26" y="46" fill="#b83a28">多電子波函數 Ψ</text>
+    <circle cx="40" cy="90" r="11" fill="var(--coral)"/>
+    <text class="coord" x="62" y="100">(x<tspan class="sub" dy="6">1</tspan><tspan dy="-6">, y</tspan><tspan class="sub" dy="6">1</tspan><tspan dy="-6">, z</tspan><tspan class="sub" dy="6">1</tspan><tspan dy="-6">)</tspan></text>
+    <circle cx="40" cy="136" r="11" fill="var(--coral)"/>
+    <text class="coord" x="62" y="146">(x<tspan class="sub" dy="6">2</tspan><tspan dy="-6">, y</tspan><tspan class="sub" dy="6">2</tspan><tspan dy="-6">, z</tspan><tspan class="sub" dy="6">2</tspan><tspan dy="-6">)</tspan></text>
+    <circle cx="40" cy="168" r="3" fill="var(--coral)"/>
+    <circle cx="40" cy="180" r="3" fill="var(--coral)"/>
+    <circle cx="40" cy="192" r="3" fill="var(--coral)"/>
+    <circle cx="40" cy="222" r="11" fill="var(--coral)"/>
+    <text class="coord" x="62" y="232">(x<tspan class="sub" dy="6">N</tspan><tspan dy="-6">, y</tspan><tspan class="sub" dy="6">N</tspan><tspan dy="-6">, z</tspan><tspan class="sub" dy="6">N</tspan><tspan dy="-6">)</tspan></text>
+    <text class="big" x="250" y="166" fill="#b83a28">3N</text>
+    <text class="note en" x="252" y="200">variables:</text>
+    <text class="note en" x="252" y="228">3 per electron</text>
+    <text class="note zh" x="252" y="200">個變數：</text>
+    <text class="note zh" x="252" y="228">每個電子 3 個</text>
+  </g>
+
+  <!-- Hohenberg–Kohn: the density decides everything -->
+  <path d="M482 312H520V292L556 324L520 356V336H482Z" fill="var(--blue)"/>
+
+  <!-- The electron density: one function of 3-D space -->
+  <g transform="translate(568 186)">
+    <rect width="572" height="252" rx="16" fill="var(--mist)"/>
+    <text class="head en" x="26" y="46" fill="var(--blue)">Electron density</text>
+    <text class="head zh" x="26" y="46" fill="var(--blue)">電子密度</text>
+    <text class="rho" x="26" y="104">ρ(x, y, z)</text>
+    <text class="big" x="22" y="210" fill="var(--blue)">3</text>
+    <text class="note en" x="84" y="172">variables, however</text>
+    <text class="note en" x="84" y="200">many electrons</text>
+    <text class="note zh" x="84" y="172">個變數，</text>
+    <text class="note zh" x="84" y="200">不論有多少電子</text>
+    <text class="credit en" x="26" y="236">Hohenberg–Kohn, 1964</text>
+    <text class="credit zh" x="26" y="236">Hohenberg–Kohn（1964）</text>
+    <!-- a molecule wrapped in its density cloud -->
+    <g transform="translate(432 118) scale(.86)">
+      <g filter="url(#soft)" fill="var(--sky)">
+        <circle r="78"/>
+        <circle cx="-86" cy="52" r="56"/>
+        <circle cx="86" cy="52" r="56"/>
+      </g>
+      <g filter="url(#softer)" fill="var(--blue)" opacity=".55">
+        <circle r="44"/>
+        <circle cx="-86" cy="52" r="28"/>
+        <circle cx="86" cy="52" r="28"/>
+      </g>
+      <g fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 6" opacity=".7">
+        <ellipse rx="96" ry="88"/>
+        <ellipse cx="-90" cy="56" rx="62" ry="58"/>
+        <ellipse cx="90" cy="56" rx="62" ry="58"/>
+      </g>
+      <path d="M0 0L-86 52M0 0L86 52" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <circle r="20" fill="var(--blue)" stroke="#fff" stroke-width="4"/>
+      <circle cx="-86" cy="52" r="13" fill="var(--blue)" stroke="#fff" stroke-width="4"/>
+      <circle cx="86" cy="52" r="13" fill="var(--blue)" stroke="#fff" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- Kohn–Sham and the ladder of exchange-correlation functionals -->
+  <text class="note en" x="60" y="482">Kohn–Sham (1965): exchange-correlation functional</text>
+  <text class="note zh" x="60" y="482">Kohn–Sham 方法（1965）：交換相關泛函</text>
+  <rect x="60" y="540" width="112" height="40" rx="8" fill="var(--plum)" fill-opacity=".55"/>
+  <rect x="180" y="522" width="160" height="58" rx="8" fill="var(--plum)" fill-opacity=".78"/>
+  <rect x="348" y="504" width="232" height="76" rx="8" fill="var(--plum)"/>
+  <text class="step" x="116" y="568" text-anchor="middle">LDA</text>
+  <text class="step" x="260" y="550" text-anchor="middle">GGA (PBE)</text>
+  <text class="step en" x="464" y="532" text-anchor="middle">hybrid (B3LYP)</text>
+  <text class="step zh" x="464" y="533" text-anchor="middle">混成泛函（B3LYP）</text>
+
+  <!-- Nobel Prize -->
+  <g transform="translate(676 524)">
+    <path d="M-16 -46L-6 -14H6L16 -46Z" fill="var(--coral)"/>
+    <path d="M-4 -46L0 -18L4 -46Z" fill="#fff" opacity=".6"/>
+    <circle r="28" fill="var(--amber)" stroke="#b07a10" stroke-width="3"/>
+    <circle r="18" fill="none" stroke="#b07a10" stroke-width="2"/>
+    <path d="M0 -10L3 -3L10 -3L4.5 1.5L6.5 9L0 4.5L-6.5 9L-4.5 1.5L-10 -3L-3 -3Z" fill="#b07a10"/>
+  </g>
+  <text class="label en" x="724" y="518">1998 Nobel Prize in Chemistry</text>
+  <text class="label zh" x="724" y="518">1998 年諾貝爾化學獎</text>
+  <text class="note en" x="724" y="552">Kohn, for developing DFT</text>
+  <text class="note zh" x="724" y="552">Kohn，因發展密度泛函理論</text>
+
+  <text class="site" x="1140" y="600" text-anchor="end">hector-loop.github.io</text>
+</svg>

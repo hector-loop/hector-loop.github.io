@@ -252,6 +252,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .read-more-toggle::after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-.12rem) rotate(45deg)}
 .read-more-toggle[aria-expanded="true"]::after{transform:translateY(.12rem) rotate(-135deg)}
 .read-more-toggle[hidden]{display:none}
+/* Share link (record.share): opens the share sheet, or copies the article's address */
+.share-link{display:flex;width:fit-content;align-items:center;gap:.45rem;margin-top:1.15rem;padding:.42rem .9rem;border:1px solid #c9d3ea;border-radius:999px;background:#f3f6fd;color:var(--blue);font-size:.9rem;font-weight:600;text-decoration:none;transition:background .15s}
+.share-link:hover{background:#e4eaf8}
+.share-link .icon{width:1rem;height:1rem}
 @media (min-width:1550px){.hero{padding-block:5.25rem}}
 @media (max-width:950px){
   .hero{gap:2.25rem}

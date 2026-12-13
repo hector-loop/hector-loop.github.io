@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .cl-chip{fill:var(--blue);font-weight:600;font-size:20px;letter-spacing:-.01em}
+    .cl-green{fill:#147a55}
+    .cl-coral{fill:#c43d29}
+    .cl-plum{fill:var(--plum)}
+    .cl-unit{font-family:"PingFang TC","Noto Sans CJK TC",sans-serif;font-size:40px;font-weight:600;letter-spacing:0}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <!-- Photo tiles, 68 x 68 -->
+    <symbol id="dog" viewBox="0 0 68 68" width="68" height="68">
+      <rect x="1" y="1" width="66" height="66" rx="10" fill="var(--butter)" stroke="#fff" stroke-width="2"/>
+      <ellipse cx="17" cy="30" rx="8" ry="15" fill="#8a5a32" transform="rotate(18 17 30)"/>
+      <ellipse cx="51" cy="30" rx="8" ry="15" fill="#8a5a32" transform="rotate(-18 51 30)"/>
+      <circle cx="34" cy="36" r="17" fill="#c98b55"/>
+      <ellipse cx="34" cy="45" rx="9" ry="7" fill="#f3d9b8"/>
+      <circle cx="27" cy="33" r="2.6" fill="var(--ink)"/><circle cx="41" cy="33" r="2.6" fill="var(--ink)"/>
+      <ellipse cx="34" cy="42" rx="4" ry="3" fill="var(--ink)"/>
+    </symbol>
+    <symbol id="cat" viewBox="0 0 68 68" width="68" height="68">
+      <rect x="1" y="1" width="66" height="66" rx="10" fill="var(--lilac)" stroke="#fff" stroke-width="2"/>
+      <path d="M17 34L19 12L31 23ZM51 34L49 12L37 23Z" fill="#e58a3a"/>
+      <circle cx="34" cy="38" r="17" fill="#e58a3a"/>
+      <path d="M28 24l2 8M34 22v9M40 24l-2 8" stroke="#c46a1f" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="27" cy="38" r="2.6" fill="var(--ink)"/><circle cx="41" cy="38" r="2.6" fill="var(--ink)"/>
+      <path d="M31 44h6l-3 3z" fill="#b83a28"/>
+      <path d="M12 42h11M12 47l11-2M56 42H45M56 47l-11-2" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="car" viewBox="0 0 68 68" width="68" height="68">
+      <rect x="1" y="1" width="66" height="66" rx="10" fill="var(--mist)" stroke="#fff" stroke-width="2"/>
+      <rect x="4" y="50" width="60" height="4" fill="#c8cfbf"/>
+      <path d="M20 32L26 21H43L50 32Z" fill="var(--coral)"/>
+      <path d="M26 30L29 24H34V30ZM37 30V24H42L46 30Z" fill="#dfe8fb"/>
+      <rect x="9" y="31" width="50" height="15" rx="5" fill="var(--coral)"/>
+      <circle cx="21" cy="47" r="6" fill="var(--ink)"/><circle cx="47" cy="47" r="6" fill="var(--ink)"/>
+      <circle cx="21" cy="47" r="2.2" fill="#ddd"/><circle cx="47" cy="47" r="2.2" fill="#ddd"/>
+      <rect x="53" y="35" width="5" height="4" rx="1" fill="var(--butter)"/>
+    </symbol>
+    <symbol id="tree" viewBox="0 0 68 68" width="68" height="68">
+      <rect x="1" y="1" width="66" height="66" rx="10" fill="#dfe8fb" stroke="#fff" stroke-width="2"/>
+      <rect x="1" y="52" width="66" height="14" fill="var(--mint)"/>
+      <rect x="30" y="38" width="8" height="18" rx="2" fill="#8a5a32"/>
+      <circle cx="34" cy="27" r="15" fill="var(--green)"/>
+      <circle cx="24" cy="34" r="9" fill="var(--green)"/><circle cx="44" cy="34" r="9" fill="var(--green)"/>
+      <circle cx="29" cy="22" r="4" fill="#5cc196"/>
+    </symbol>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Contrastive learning and CLIP</text>
+  <text class="title zh" x="58" y="134">對比學習與 CLIP</text>
+
+  <!-- One batch of N = 4 image-text pairs: every image scored against every caption -->
+  <text class="label" x="118" y="227" text-anchor="middle">N = 4</text>
+  <rect x="169.0" y="202" width="74" height="34" rx="17" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+  <text class="note cl-chip en" x="206.0" y="226" text-anchor="middle">a dog</text>
+  <text class="note cl-chip zh" x="206.0" y="226" text-anchor="middle">小狗</text>
+  <rect x="249.0" y="202" width="74" height="34" rx="17" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+  <text class="note cl-chip en" x="286.0" y="226" text-anchor="middle">a cat</text>
+  <text class="note cl-chip zh" x="286.0" y="226" text-anchor="middle">小貓</text>
+  <rect x="329.0" y="202" width="74" height="34" rx="17" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+  <text class="note cl-chip en" x="366.0" y="226" text-anchor="middle">a car</text>
+  <text class="note cl-chip zh" x="366.0" y="226" text-anchor="middle">汽車</text>
+  <rect x="409.0" y="202" width="74" height="34" rx="17" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+  <text class="note cl-chip en" x="446.0" y="226" text-anchor="middle">a tree</text>
+  <text class="note cl-chip zh" x="446.0" y="226" text-anchor="middle">大樹</text>
+  <use href="#dog" x="84" y="252.0"/>
+  <use href="#cat" x="84" y="332.0"/>
+  <use href="#car" x="84" y="412.0"/>
+  <use href="#tree" x="84" y="492.0"/>
+  <rect x="169.0" y="249.0" width="74" height="74" rx="10" fill="var(--green)"/>
+  <path d="M192.0 287.0l9 9 19-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="249.0" y="249.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M279.0 279.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="329.0" y="249.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M359.0 279.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="409.0" y="249.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M439.0 279.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="169.0" y="329.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M199.0 359.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="249.0" y="329.0" width="74" height="74" rx="10" fill="var(--green)"/>
+  <path d="M272.0 367.0l9 9 19-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="329.0" y="329.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M359.0 359.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="409.0" y="329.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M439.0 359.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="169.0" y="409.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M199.0 439.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="249.0" y="409.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M279.0 439.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="329.0" y="409.0" width="74" height="74" rx="10" fill="var(--green)"/>
+  <path d="M352.0 447.0l9 9 19-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="409.0" y="409.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M439.0 439.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="169.0" y="489.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M199.0 519.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="249.0" y="489.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M279.0 519.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="329.0" y="489.0" width="74" height="74" rx="10" fill="var(--peach)" fill-opacity=".6"/>
+  <path d="M359.0 519.0l14 14m0-14l-14 14" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="409.0" y="489.0" width="74" height="74" rx="10" fill="var(--green)"/>
+  <path d="M432.0 527.0l9 9 19-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- N matches, N^2 - N mismatches -->
+  <rect x="540" y="202" width="600" height="112" rx="14" fill="var(--mint)" fill-opacity=".7"/>
+  <text class="big cl-green" x="566" y="296">4</text>
+  <text class="label cl-green en" x="680" y="248">matching pairs: N</text>
+  <text class="label cl-green zh" x="680" y="248">正確配對：N 個</text>
+  <text class="note en" x="680" y="284">raise similarity</text>
+  <text class="note zh" x="680" y="284">相似度拉高</text>
+
+  <rect x="540" y="328" width="600" height="112" rx="14" fill="var(--peach)" fill-opacity=".55"/>
+  <text class="big cl-coral" x="560" y="422">12</text>
+  <text class="label cl-coral en" x="680" y="374">mismatches: N² − N</text>
+  <text class="label cl-coral zh" x="680" y="374">錯誤配對：N² − N 個</text>
+  <text class="note en" x="680" y="410">lower similarity</text>
+  <text class="note zh" x="680" y="410">相似度壓低</text>
+
+  <rect x="540" y="454" width="600" height="112" rx="14" fill="var(--lilac)" fill-opacity=".7"/>
+  <text class="big cl-plum en" x="560" y="548">~400M</text>
+  <text class="big cl-plum zh" x="560" y="548"><tspan class="cl-unit">約</tspan><tspan dx="8">4</tspan><tspan class="cl-unit" dx="8">億</tspan></text>
+  <text class="label cl-plum en" x="836" y="500">web image–text pairs</text>
+  <text class="label cl-plum zh" x="756" y="500">組網路圖文</text>
+  <text class="note en" x="836" y="536">trained CLIP</text>
+  <text class="note zh" x="756" y="536">訓練出 CLIP</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

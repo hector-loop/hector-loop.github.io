@@ -12,6 +12,8 @@ window.fieldnotesChapterLabels = {
     resource: "View resource",
     readMore: "Read more",
     readLess: "Show less",
+    share: "Share this article",
+    copied: "Link copied",
   },
 };
 

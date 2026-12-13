@@ -1,0 +1,34 @@
+/* Shared look of the concept illustrations: 1200 × 630 cards in the site's fonts and colors.
+   Each SVG holds both languages; text in class "zh" or "en" shows only in its language. */
+@font-face{font-family:"DM Sans";src:url("../../../../dist/fonts/dm-sans.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DM Sans";src:url("../../../../dist/fonts/dm-sans-semibold.ttf") format("truetype");font-weight:500 800}
+@font-face{font-family:"Instrument Serif";src:url("../../../../dist/fonts/instrument-serif.ttf") format("truetype");font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url("../../../../dist/fonts/instrument-serif-italic.ttf") format("truetype");font-style:italic}
+
+:root{
+  --paper:#fbfaf3; --grid:#e7e9dd; --ink:#222620; --muted:#5d6358; --rule:#cfd2c2;
+  --blue:#234bb3; --sky:#9db8f7; --mist:#e4eaf8;
+  --coral:#e5533d; --peach:#f8c3b7; --green:#1d9a6c; --mint:#bfe6d3;
+  --amber:#f2b134; --butter:#fbe3a6; --plum:#7b4fb6; --lilac:#ddd0f0;
+  font-family:"DM Sans","PingFang TC","Noto Sans CJK TC",sans-serif;
+  fill:var(--ink);
+}
+/* Language: the renderer sets data-locale on the root; viewed directly, the English shows. */
+:root[data-locale="zh-Hant"] .en, :root:not([data-locale="zh-Hant"]) .zh{display:none}
+
+/* Frame: paper, eyebrow, concept name, site address */
+.paper{fill:var(--paper)}
+.eyebrow{font-size:19px;font-weight:600;letter-spacing:.16em;fill:var(--blue)}
+.eyebrow.zh{letter-spacing:.12em;font-size:20px}
+.title{font-family:"Instrument Serif","PingFang TC",serif;font-size:64px;letter-spacing:-.02em;fill:var(--ink)}
+.title.zh{font-family:"PingFang TC","Noto Sans CJK TC",sans-serif;font-weight:600;font-size:50px;letter-spacing:.02em}
+.site{font-size:18px;fill:var(--muted);letter-spacing:.02em}
+
+/* Content */
+.label{font-size:24px;font-weight:600;fill:var(--ink)}
+.label.zh{font-size:24px}
+.note{font-size:21px;fill:var(--muted)}
+.note.zh{font-size:21px}
+.big{font-family:"Instrument Serif",serif;font-size:96px;letter-spacing:-.02em}
+.formula{font-size:24px;fill:var(--muted)}
+.white{fill:#fff}

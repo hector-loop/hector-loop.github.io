@@ -4,6 +4,7 @@ import unittest
 from email import policy
 from email.message import EmailMessage
 from email.parser import BytesParser
+from html import escape
 from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlsplit
@@ -12,7 +13,7 @@ import draft
 import mailbox_review
 from article import PNG_SIGNATURE, make_message, reviewed_content
 from mailbox_review import explicit_approval, label_state, originals, reply_shape, review_state, test_history
-from publish import FILENAME, PREFIX, bilingual_ids, records_from, store_approved
+from publish import FILENAME, PREFIX, SITE, bilingual_ids, records_from, store_approved
 
 
 class ReviewTests(unittest.TestCase):
@@ -94,6 +95,14 @@ class ReviewTests(unittest.TestCase):
                 self.assertEqual((figure["alt"], figure["caption"]), (copy["alt"], copy["caption"]))
                 self.assertEqual((root / figure["src"]).read_bytes(), pngs[locale])
                 self.assertEqual(record["links"], copy["sources"])
+                # Each edition has a share page that previews it and then opens it on the site.
+                self.assertEqual(record["share"], f"ai/2020-01-02/{locale}/")
+                page = (root / record["share"] / "index.html").read_text()
+                self.assertIn(f'<html lang="{locale}">', page)
+                self.assertIn(f'<meta property="og:title" content="{escape(copy["title"])}">', page)
+                self.assertIn(f'<meta property="og:image" content="{SITE}{figure["src"]}">', page)
+                self.assertIn(f'<meta property="og:url" content="{SITE}ai/2020-01-02/{locale}/">', page)
+                self.assertIn(f'location.replace("../../../?lang={locale}#chapter/education-research/ai-2020-01-02")', page)
 
             # Upgrade the same article from the previously published single-array format.
             archive.write_text(PREFIX + json.dumps(records["zh-Hant"]) + "\n;\n")
@@ -190,15 +199,53 @@ class ReviewTests(unittest.TestCase):
              mock.patch.object(draft, "request", answer), mock.patch.object(draft.time, "sleep", lambda seconds: None):
             return draft.select_source(set(used), written or {}), searches
 
+    def order(self, written, day, past=None):
+        with mock.patch.object(draft, "TODAY", day), mock.patch.object(draft, "PAST_TOPICS", past or {}):
+            return [c["key"] for c in draft.concept_order(written)]
+
     def test_concepts_are_written_in_order_then_least_recently(self):
         keys = [c["key"] for c in draft.CONCEPTS]
         self.assertEqual(keys[:2], ["precision-recall", "average-precision"])
-        self.assertEqual([c["key"] for c in draft.concept_order({})], keys)
+        self.assertEqual(self.order({}, draft.date(2027, 1, 10)), keys)
         # Concepts never written come before written ones, which follow from the longest ago.
         written = {keys[0]: "2026-12-12", keys[1]: "2026-12-01", keys[2]: "2026-12-05"}
-        order = [c["key"] for c in draft.concept_order(written)]
+        order = self.order(written, draft.date(2027, 1, 10))
         self.assertEqual(order[:len(keys) - 3], keys[3:])
         self.assertEqual(order[-3:], [keys[1], keys[2], keys[0]])
+
+    def test_related_concepts_wait_a_week(self):
+        keys = [c["key"] for c in draft.CONCEPTS]
+        pr_metrics = ["precision-recall", "average-precision", "roc-pr", "calibration"]
+        self.assertEqual([k for k in keys if "pr-metrics" in draft.CONCEPTS[keys.index(k)]["topics"]], pr_metrics)
+        # Six days after precision and recall, it and every concept sharing a topic with it wait.
+        order = self.order({"precision-recall": "2026-12-12"}, draft.date(2026, 12, 18))
+        self.assertEqual(order[-4:], pr_metrics)
+        self.assertEqual(order[0], "iou-nms")
+        # Seven days after, only its own turn keeps it last.
+        order = self.order({"precision-recall": "2026-12-12"}, draft.date(2026, 12, 19))
+        self.assertEqual(order[:3], ["average-precision", "iou-nms", "roc-pr"])
+        self.assertEqual(order[-1], "precision-recall")
+        # When related concepts wait, the one whose related article is oldest comes first.
+        order = self.order({"precision-recall": "2026-12-12", "iou-nms": "2026-12-14"}, draft.date(2026, 12, 15))
+        self.assertEqual(order[-6:], ["precision-recall", "roc-pr", "calibration",
+                                      "average-precision", "iou-nms", "dice-segmentation"])
+        # A review from before concepts were recorded holds back its topic too.
+        order = self.order({}, draft.date(2026, 12, 13), {"2026-12-12": ["video"]})
+        self.assertEqual(order[-1], "frame-interpolation")
+
+    def test_a_month_of_articles_never_repeats_a_topic_within_a_week(self):
+        written, picks = {}, []
+        for offset in range(30):
+            day = draft.date(2027, 1, 1) + draft.timedelta(days=offset)
+            key = self.order(written, day)[0]
+            concept = next(c for c in draft.CONCEPTS if c["key"] == key)
+            for earlier_day, earlier in picks[-(draft.WEEK - 1):]:
+                with self.subTest(day=day, key=key, earlier=earlier):
+                    self.assertFalse(draft.topics(concept) & draft.topics(next(c for c in draft.CONCEPTS if c["key"] == earlier)))
+            written[key] = day.isoformat()
+            picks.append((day, key))
+        # Every concept, from every theme of the site, comes up within the month.
+        self.assertEqual({key for _, key in picks}, {c["key"] for c in draft.CONCEPTS})
 
     def test_a_recent_preprint_supplements_the_concept(self):
         first, second = (c["key"] for c in draft.CONCEPTS[:2])
@@ -243,9 +290,74 @@ class ReviewTests(unittest.TestCase):
                 self.assertEqual(urlsplit(reference["href"]).scheme, "https")
                 self.assertTrue(reference["zh-Hant"].strip() and reference["en"].strip())
                 self.assertTrue(concept["experience"] is None or concept["experience"] in draft.EXPERIENCE)
+                self.assertTrue(concept["topics"] and all(isinstance(t, str) and t for t in concept["topics"]))
+                self.assertTrue((draft.ILLUSTRATIONS / "src" / f"{concept['key']}.svg").exists())
+                for locale in ("zh-Hant", "en"):
+                    self.assertTrue(draft.illustration(concept["key"], locale).startswith(PNG_SIGNATURE))
+                    picture = concept["illustration"][locale]
+                    self.assertTrue(picture["alt"].strip() and picture["caption"].strip())
+        self.assertTrue(set(draft.PAST_TOPICS.get("2026-12-12", [])) <= {t for c in draft.CONCEPTS for t in c["topics"]})
         guide = draft.writing_guide()
-        for direction in ("以基礎、核心概念為主，最新研究或討論為輔", "precision 與 recall", "AP 與 mAP", "experience 是空字串時"):
+        for direction in ("最多三行", "以基礎、核心概念為主，最新研究或討論為輔", "生動", "precision 與 recall",
+                          "AP 與 mAP", "experience 是空字串時"):
             self.assertIn(direction, guide)
+
+    def writer(self, *replies):
+        """Run the writer with the model answering `replies` in turn; return the requests it made."""
+        requests = []
+
+        def answer(url, payload=None, timeout=30):
+            requests.append(json.loads(json.dumps(payload)))
+            return json.dumps({"message": {"content": json.dumps(replies[len(requests) - 1], ensure_ascii=False)}}).encode()
+
+        same = lambda command, input, **kwargs: mock.Mock(stdout=input)
+        return requests, mock.patch.multiple(draft, request=answer), mock.patch.object(draft.subprocess, "run", same)
+
+    def test_the_writer_keeps_articles_to_three_lines_and_the_facts(self):
+        concept = draft.CONCEPTS[0]
+        long = {"title": "垃圾信過濾器", "text": "垃圾信" * 50}
+        invented = {"title": "垃圾信過濾器", "text": "過濾器抓到 99% 的垃圾信，看起來很厲害，但 precision 與 recall 要分開看才知道它準不準、全不全。"}
+        zh = {"title": "垃圾信過濾器：抓得準，還是抓得全？",
+              "text": "過濾器標出 40 封信，其中 30 封真的是垃圾信：precision 看標出的準不準，是 75%；recall 看全部 50 封垃圾信找回多少，是 60%。"}
+        chinese = {"title": "垃圾信", "text": "A spam filter flags 40 emails."}
+        en = {"title": "Spam filters: precise or thorough?",
+              "text": "A spam filter flags 40 emails and 30 really are spam, so precision is 75%. Recall asks how many of all 50 spam it caught: 60%."}
+        self.assertLessEqual(draft.width(zh["text"]), draft.TEXT_LIMITS["zh-Hant"])
+        requests, model, opencc = self.writer(long, invented, zh, chinese, en)
+        paper = {"concept": concept["key"], "title": "A preprint", "date": "2026-12-10",
+                 "url": "https://arxiv.org/abs/2612.00001", "comments": []}
+        with model, opencc:
+            article, figures = draft.write_article(paper)
+        # The writer saw each problem and fixed it; the translator likewise.
+        self.assertEqual(len(requests), 5)
+        feedback = [r["messages"][-1]["content"] for r in requests[1:]]
+        self.assertIn("請改寫成 60 到 100 字", feedback[0])
+        self.assertIn("數字 99 不在 facts 裡", feedback[1])
+        self.assertEqual(feedback[3], "Write both fields in English only.")
+        self.assertNotIn("facts", requests[3]["messages"][1]["content"])
+        for locale, draft_copy in (("zh-Hant", zh), ("en", en)):
+            copy = article["editions"][locale]
+            self.assertEqual((copy["title"], copy["paragraphs"]), (draft_copy["title"], [draft_copy["text"]]))
+            self.assertEqual((copy["alt"], copy["caption"]), (concept["illustration"][locale]["alt"], concept["illustration"][locale]["caption"]))
+            self.assertEqual(figures[locale], draft.illustration(concept["key"], locale))
+            self.assertEqual([s["href"] for s in copy["sources"]], [concept["reference"]["href"], paper["url"]])
+        make_message(article, figures)
+
+    def test_the_writer_checks(self):
+        allowed = draft.numbers(" ".join(draft.CONCEPTS[0]["facts"]))
+        self.assertTrue({"1000", "50", "40", "30", "75", "60", "66.7"} <= allowed)
+        ok = {"title": "抓得準，還是抓得全？", "text": "過濾器標出 40 封信，其中 30 封真的是垃圾信，precision 是 75%；全部 50 封垃圾信找回 30 封，recall 是 60%。"}
+        self.assertIsNone(draft.problem_zh(ok, allowed, ""))
+        self.assertIn("Hector", draft.problem_zh(dict(ok, text="Hector 在工研院" + ok["text"][:60]), allowed, ""))
+        self.assertIsNone(draft.problem_zh(dict(ok, text="Hector 在工研院" + ok["text"][:60]), allowed, "工研院"))
+        self.assertIn("繁體中文", draft.problem_zh(dict(ok, title="Precision"), allowed, ""))
+        self.assertIn("title 太長", draft.problem_zh(dict(ok, title="抓" * 23), allowed, ""))
+        self.assertIn("數字 1234", draft.problem_zh(dict(ok, text=ok["text"].replace("40", "1,234")), allowed, ""))
+        en = {"title": "Precise or thorough?", "text": "Of 40 flagged emails, 30 are spam: 75% precision."}
+        self.assertIsNone(draft.problem_en(en, allowed))
+        self.assertIn("shorten it", draft.problem_en(dict(en, text="x" * 251), allowed))
+        self.assertIn("13", draft.problem_en(dict(en, text="Of 13 flagged emails"), allowed))
+        self.assertEqual(draft.width("AI 的探索"), 4.5)
 
     def test_gmail_label_responses(self):
         for response, expected in [

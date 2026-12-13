@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .fx{font-family:"Instrument Serif",serif;font-size:36px;fill:var(--ink)}
+    .fx .s{font-size:23px}
+    .var{font-family:"Instrument Serif",serif;font-style:italic;font-size:38px}
+    .tick{font-size:20px;fill:var(--muted)}
+    .axis{font-size:21px;font-weight:600;fill:var(--ink)}
+    .val{font-family:"Instrument Serif",serif;font-size:60px;letter-spacing:-.01em}
+    .loss{font-family:"Instrument Serif",serif;font-size:66px;fill:#fff}
+    .on-coral{fill:#fff}
+    .on-coral-soft{fill:#fff3ef}
+    .hot{fill:#b83a28}
+    .warm{fill:#a86d00}
+    .cool{fill:#15775a}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <marker id="head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--plum)"/></marker>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Cross-entropy loss and softmax</text>
+  <text class="title zh" x="58" y="134">交叉熵損失與 softmax</text>
+
+  <!-- softmax: logits become probabilities that sum to 1 -->
+  <rect x="74" y="280" width="28" height="60" rx="4" fill="var(--sky)"/>
+  <rect x="114" y="228" width="28" height="112" rx="4" fill="var(--sky)"/>
+  <rect x="154" y="300" width="28" height="40" rx="4" fill="var(--sky)"/>
+  <path d="M64 340H192" stroke="var(--ink)" stroke-width="2"/>
+  <text class="note" x="128" y="372" text-anchor="middle">logits z</text>
+
+  <rect x="202" y="246" width="112" height="38" rx="19" fill="var(--plum)"/>
+  <text class="note" x="258" y="272" text-anchor="middle" fill="#fff" style="fill:#fff;font-weight:600">softmax</text>
+  <path d="M210 306H302" stroke="var(--plum)" stroke-width="4" marker-end="url(#head)"/>
+
+  <rect x="334" y="322" width="28" height="18" rx="4" fill="var(--mint)"/>
+  <rect x="374" y="240" width="28" height="100" rx="4" fill="var(--green)"/>
+  <rect x="414" y="328" width="28" height="12" rx="4" fill="var(--mint)"/>
+  <path d="M324 340H452" stroke="var(--ink)" stroke-width="2"/>
+  <text class="var cool" x="388" y="228" text-anchor="middle">p</text>
+  <text class="note en" x="388" y="372" text-anchor="middle">probabilities, sum = 1</text>
+  <text class="note zh" x="388" y="372" text-anchor="middle">機率，總和 = 1</text>
+
+  <text class="fx" x="64" y="424">p<tspan class="s" dy="7">i</tspan><tspan dy="-7"> = e</tspan><tspan class="s" dy="-14">z</tspan><tspan class="s" dy="5">i</tspan><tspan dy="9">  ÷  Σ e</tspan><tspan class="s" dy="-14">z</tspan><tspan class="s" dy="5">j</tspan></text>
+
+  <!-- The loss -->
+  <rect x="60" y="446" width="440" height="120" rx="16" fill="var(--coral)"/>
+  <text class="label on-coral en" x="84" y="484">Cross-entropy loss</text>
+  <text class="label on-coral zh" x="84" y="484">交叉熵損失</text>
+  <text class="loss" x="82" y="548">−ln(p)</text>
+  <text class="note on-coral-soft en" x="262" y="520">p = probability of</text>
+  <text class="note on-coral-soft en" x="262" y="548">the correct class</text>
+  <text class="note on-coral-soft zh" x="262" y="520">p 是正確類別</text>
+  <text class="note on-coral-soft zh" x="262" y="548">得到的機率</text>
+
+  <!-- loss = −ln(p) -->
+  <text class="axis en" x="590" y="196">loss</text>
+  <text class="axis zh" x="590" y="196">損失</text>
+  <path d="M590 206V500H1120" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M850 500V508M1058 500V508M1110 500V508" stroke="var(--ink)" stroke-width="2"/>
+  <text class="tick" x="590" y="530" text-anchor="middle">0</text>
+  <text class="tick" x="850" y="530" text-anchor="middle">0.5</text>
+  <text class="tick" x="1058" y="530" text-anchor="middle">0.9</text>
+  <text class="tick" x="1110" y="530" text-anchor="middle">1</text>
+  <text class="var" x="1128" y="510">p</text>
+
+  <path d="M850 461V500" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M593.5 220L594.2 229.8 595 239.6 595.9 249.4 597.1 259.2 598.4 268.9 600 278.7 601.9 288.5 604.2 298.3 606.9 308.1 610.1 317.9 614 327.7 618.5 337.5 624 347.3 630.5 357 638.2 366.8 647.4 376.6 658.4 386.4 671.5 396.2 687 406 704.4 415.2 725.2 424.6 746 432.6 766.8 439.6 787.6 445.8 808.4 451.4 829.2 456.5 850 461.2 870.8 465.5 891.6 469.5 912.4 473.2 933.2 476.7 954 480 974.8 483.1 995.6 486.1 1016.4 488.9 1037.2 491.6 1058 494.1 1078.8 496.5 1099.6 498.9 1110 500" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="595.2" cy="242.1" r="9" fill="var(--coral)" stroke="#fff" stroke-width="3"/>
+  <circle cx="850" cy="461.2" r="9" fill="var(--amber)" stroke="#fff" stroke-width="3"/>
+  <circle cx="1058" cy="494.1" r="9" fill="var(--green)" stroke="#fff" stroke-width="3"/>
+
+  <text class="val hot" x="620" y="262">4.61</text>
+  <text class="note" x="624" y="292">p = 0.01</text>
+  <text class="label hot en" x="762" y="236">Confident but wrong:</text>
+  <text class="label hot en" x="762" y="266">the penalty soars</text>
+  <text class="label hot zh" x="762" y="236">很有把握卻答錯，</text>
+  <text class="label hot zh" x="762" y="266">懲罰急遽變大</text>
+
+  <text class="note" x="850" y="380" text-anchor="middle">p = 0.5</text>
+  <text class="val warm" x="850" y="432" text-anchor="middle">0.693</text>
+  <text class="note" x="1058" y="410" text-anchor="middle">p = 0.9</text>
+  <text class="val cool" x="1058" y="462" text-anchor="middle">0.105</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

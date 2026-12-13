@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .tick{font-size:20px;fill:var(--muted)}
+    .axis{font-size:21px;font-weight:600;fill:var(--ink)}
+    .diag{font-size:21px;font-weight:600;fill:var(--blue)}
+    .gap{font-family:"Instrument Serif",serif;font-size:72px;fill:#b83a28}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <g id="dots"><circle cx="0" r="9.5"/><circle cx="24" r="9.5"/><circle cx="48" r="9.5"/><circle cx="72" r="9.5"/><circle cx="96" r="9.5"/><circle cx="120" r="9.5"/><circle cx="144" r="9.5"/><circle cx="168" r="9.5"/><circle cx="192" r="9.5"/><circle cx="216" r="9.5"/></g>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Calibration: when confidence is not probability</text>
+  <text class="title zh" x="58" y="134">模型校準：信心分數不等於機率</text>
+
+  <!-- Reliability diagram: one group at confidence 0.9 with accuracy 0.7 -->
+  <text class="axis en" x="110" y="196">accuracy</text>
+  <text class="axis zh" x="110" y="196">實際正確率</text>
+  <path d="M110 240H390M110 300H372" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>
+  <path d="M110 510 410 210" stroke="var(--blue)" stroke-width="3" stroke-dasharray="10 8"/>
+  <text class="diag en" transform="translate(146 446) rotate(-45)">perfect calibration</text>
+  <text class="diag zh" transform="translate(146 446) rotate(-45)">完美校準</text>
+  <rect x="372" y="240" width="36" height="60" fill="var(--mist)" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <rect x="372" y="300" width="36" height="210" fill="var(--green)"/>
+  <path d="M110 206V510H414" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <text class="tick" x="100" y="217" text-anchor="end">1</text>
+  <text class="tick" x="100" y="247" text-anchor="end">0.9</text>
+  <text class="tick" x="100" y="307" text-anchor="end">0.7</text>
+  <text class="tick" x="100" y="517" text-anchor="end">0</text>
+  <text class="tick" x="390" y="536" text-anchor="middle">0.9</text>
+  <text class="axis en" x="250" y="540" text-anchor="middle">confidence</text>
+  <text class="axis zh" x="250" y="540" text-anchor="middle">信心分數</text>
+
+  <path d="M418 240H430V300H418" fill="none" stroke="var(--coral)" stroke-width="3"/>
+  <text class="gap" x="442" y="292">0.2</text>
+  <text class="note en" x="446" y="324">gap</text>
+  <text class="note zh" x="446" y="324">差距</text>
+
+  <!-- The group: 100 predictions, 70 right and 30 wrong -->
+  <text class="label en" x="558" y="212">One group: 100 predictions</text>
+  <text class="label zh" x="558" y="212">其中一組：100 筆預測</text>
+  <g fill="var(--green)">
+    <use href="#dots" x="570" y="246"/><use href="#dots" x="570" y="270"/><use href="#dots" x="570" y="294"/><use href="#dots" x="570" y="318"/><use href="#dots" x="570" y="342"/><use href="#dots" x="570" y="366"/><use href="#dots" x="570" y="390"/>
+  </g>
+  <g fill="var(--coral)">
+    <use href="#dots" x="570" y="414"/><use href="#dots" x="570" y="438"/><use href="#dots" x="570" y="462"/>
+  </g>
+
+  <text class="big" x="840" y="318" fill="var(--blue)">0.9</text>
+  <text class="note en" x="846" y="352">average confidence</text>
+  <text class="note zh" x="846" y="352">平均信心</text>
+  <text class="big" x="840" y="446" fill="var(--green)">0.7</text>
+  <text class="note en" x="846" y="480">actually right: 70 of 100</text>
+  <text class="note zh" x="846" y="480">實際答對：100 筆中 70 筆</text>
+
+  <!-- The fix -->
+  <rect x="546" y="512" width="594" height="56" rx="14" fill="var(--butter)"/>
+  <text class="label en" x="570" y="549">Fix: temperature scaling, logits ÷ T</text>
+  <text class="label zh" x="570" y="549">修正：temperature scaling，logits ÷ T</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

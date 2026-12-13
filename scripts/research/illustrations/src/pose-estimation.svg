@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .limbs path{stroke:var(--plum);stroke-width:17;stroke-linecap:round;fill:none}
+    .hit{fill:var(--green);stroke:#fff;stroke-width:2.5}
+    .miss{fill:var(--coral);stroke:#fff;stroke-width:2.5}
+    .ring{fill:#fff;fill-opacity:.55;stroke:var(--coral);stroke-width:2.5;stroke-dasharray:4 3}
+    .link{stroke:var(--coral);stroke-width:2.5}
+    .key{font-size:22px;font-weight:600;fill:var(--ink)}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Human pose estimation and keypoints</text>
+  <text class="title zh" x="58" y="134">人體姿態估計與關鍵點</text>
+
+  <!-- PCK for this image: 14 of 17 keypoints within 10 px -->
+  <text class="label en" x="60" y="218">PCK: Percentage of Correct Keypoints</text>
+  <text class="label zh" x="60" y="218">PCK：正確關鍵點的比例</text>
+  <text class="note en" x="60" y="254">Correct if within 10 px of the true spot</text>
+  <text class="note zh" x="60" y="254">與正確位置相距不到 10 像素就算對</text>
+  <text class="big" x="54" y="362" fill="var(--green)">≈ 82.4%</text>
+  <text class="formula en" x="60" y="404">PCK = 14 ÷ 17 keypoints</text>
+  <text class="formula zh" x="60" y="404">PCK = 14 ÷ 17 個關鍵點</text>
+
+  <circle class="hit" cx="74" cy="458" r="9"/>
+  <text class="key en" x="100" y="466">Within 10 px: 14</text>
+  <text class="key zh" x="100" y="466">10 像素內：14 個</text>
+  <circle class="ring" cx="68" cy="504" r="13"/>
+  <path class="link" d="M68 504L88 494"/>
+  <circle class="miss" cx="88" cy="494" r="7.5"/>
+  <text class="key en" x="110" y="510">Too far: 3</text>
+  <text class="key zh" x="110" y="510">超出門檻：3 個</text>
+  <text class="note en" x="60" y="556">COCO marks 17 keypoints per person</text>
+  <text class="note zh" x="60" y="556">COCO 的人體標註使用 17 個關鍵點</text>
+
+  <!-- A dancer on stage: 17 keypoints, 3 predictions land too far -->
+  <g transform="translate(-40 0)">
+  <path d="M846 180H964L1104 568H706Z" fill="var(--butter)" opacity=".75"/>
+  <ellipse cx="905" cy="570" rx="196" ry="18" fill="var(--amber)" opacity=".5"/>
+  <g fill="var(--coral)">
+    <ellipse cx="1070" cy="290" rx="10" ry="7.5" transform="rotate(-20 1070 290)"/>
+    <ellipse cx="1106" cy="280" rx="10" ry="7.5" transform="rotate(-20 1106 280)"/>
+    <path d="M1078 288V246l36-10v42" fill="none" stroke="var(--coral)" stroke-width="3.5"/>
+    <path d="M1078 246l36-10v10l-36 10z"/>
+    <ellipse cx="1028" cy="214" rx="9" ry="7" transform="rotate(-20 1028 214)" fill="var(--blue)"/>
+    <path d="M1035 212V178q12 4 10 18" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(0 6)">
+    <path d="M866 296L944 296L930 396L880 396Z" fill="var(--lilac)" stroke="var(--plum)" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M905 268V292" stroke="var(--plum)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="905" cy="238" r="34" fill="var(--lilac)" stroke="var(--plum)" stroke-width="5"/>
+    <g class="limbs">
+    <path d="M866 296L834 248"/>
+    <path d="M834 248L806 194"/>
+    <path d="M944 296L988 338"/>
+    <path d="M988 338L954 376"/>
+    <path d="M880 396L850 472"/>
+    <path d="M850 472L838 552"/>
+    <path d="M930 396L980 466"/>
+    <path d="M980 466L1004 548"/>
+    </g>
+    <path d="M838 552H812M1004 548l26 4" stroke="var(--plum)" stroke-width="12" stroke-linecap="round"/>
+    <circle class="ring" cx="937" cy="240" r="13"/>
+    <path class="link" d="M937 240L962 226"/>
+    <circle class="miss" cx="962" cy="226" r="7.5"/>
+    <circle class="ring" cx="806" cy="194" r="13"/>
+    <path class="link" d="M806 194L776 176"/>
+    <circle class="miss" cx="776" cy="176" r="7.5"/>
+    <circle class="ring" cx="1004" cy="548" r="13"/>
+    <path class="link" d="M1004 548L1034 560"/>
+    <circle class="miss" cx="1034" cy="560" r="7.5"/>
+    <circle class="hit" cx="906" cy="246" r="5.5"/>
+    <circle class="hit" cx="918" cy="231" r="5.5"/>
+    <circle class="hit" cx="894" cy="231" r="5.5"/>
+    <circle class="hit" cx="873" cy="240" r="5.5"/>
+    <circle class="hit" cx="944" cy="296" r="7.5"/>
+    <circle class="hit" cx="866" cy="296" r="7.5"/>
+    <circle class="hit" cx="988" cy="338" r="7.5"/>
+    <circle class="hit" cx="834" cy="248" r="7.5"/>
+    <circle class="hit" cx="954" cy="376" r="7.5"/>
+    <circle class="hit" cx="930" cy="396" r="7.5"/>
+    <circle class="hit" cx="880" cy="396" r="7.5"/>
+    <circle class="hit" cx="980" cy="466" r="7.5"/>
+    <circle class="hit" cx="850" cy="472" r="7.5"/>
+    <circle class="hit" cx="838" cy="552" r="7.5"/>
+  </g>
+  </g>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

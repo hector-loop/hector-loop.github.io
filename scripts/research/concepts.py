@@ -1,9 +1,14 @@
 """Core concepts for the daily articles, in the order they are first written.
 
-Each article explains one concept from its checked facts; a recent preprint found by its search
-terms supplements it. A concept names an experience only when it is strongly tied to Hector's
-published work, and then the writer may connect the two; otherwise the article stays a basic one.
-Facts are the writer's only source for numbers and formulas: check every example before adding one.
+Each article explains one concept from its checked facts, in at most three lines, beside the
+concept's illustration (illustrations/<key>.<locale>.png, drawn from illustrations/src/<key>.svg);
+a recent preprint found by its search terms is listed as further reading. A concept names an
+experience only when it is strongly tied to Hector's published work, and then the writer may
+connect the two; otherwise the article stays a basic one. Facts are the writer's only source for
+numbers and formulas: check every example before adding one.
+
+Concepts can come from any theme of the site. Two concepts that share a topic are related: a
+concept is not written while a related one was written in the past week.
 """
 
 # Hector's public experience, quoted from the site's work and education chapters.
@@ -45,6 +50,13 @@ CONCEPTS = [
                       "en": "scikit-learn documentation: Precision-Recall example and definitions"},
         "terms": ["precision-recall", "precision and recall"],
         "experience": None,
+        "topics": ["pr-metrics"],
+        "illustration": {
+            "zh-Hant": {"alt": "垃圾信過濾器的示意圖：過濾器標出 40 封信，其中 30 封是垃圾信、10 封是正常信，另有 20 封垃圾信沒被標出；precision 是 75%，recall 是 60%。",
+                        "caption": "標出的信有多少真的是垃圾信（precision），全部的垃圾信又找回了多少（recall）。"},
+            "en": {"alt": "A spam filter flags 40 emails: 30 are spam and 10 are normal, while 20 spam emails slip past. Precision is 75% and recall is 60%.",
+                   "caption": "How many flagged emails really are spam (precision), and how much of all the spam was caught (recall)."},
+        },
     },
     {
         "key": "average-precision",
@@ -69,6 +81,13 @@ CONCEPTS = [
                       "en": "COCO dataset: Detection evaluation metrics"},
         "terms": ["mean average precision", "average precision"],
         "experience": None,
+        "topics": ["pr-metrics", "detection", "ranking"],
+        "illustration": {
+            "zh-Hant": {"alt": "前 5 名結果依序是對、錯、對、錯、對，每找到一個正例時的 precision 分別是 1/1、2/3、3/5；三者平均 (1 + 0.667 + 0.6) ÷ 3，得到 AP ≈ 0.756。mAP 則是對多個類別或查詢的 AP 再取平均。",
+                        "caption": "AP 把排序中每找到一個正例時的 precision 取平均。"},
+            "en": {"alt": "A ranked list of the top 5 results reads right, wrong, right, wrong, right; at each right answer the precision is 1/1, 2/3 and 3/5. Averaging them, (1 + 0.667 + 0.6) ÷ 3, gives AP ≈ 0.756, and mAP is the mean of the APs over classes or queries.",
+                   "caption": "AP averages the precision at each right answer in a ranked list."},
+        },
     },
     {
         "key": "iou-nms",
@@ -90,6 +109,13 @@ CONCEPTS = [
                       "en": "PyTorch torchvision documentation: the nms operator"},
         "terms": ["non-maximum suppression", "intersection over union"],
         "experience": "itri-detection",
+        "topics": ["detection", "overlap"],
+        "illustration": {
+            "zh-Hant": {"alt": "藍色預測框與綠色真實框面積都是 100，重疊的橘色區域是 50；IoU = 50 ÷ (100 + 100 − 50) = 50 ÷ 150 ≈ 0.33，門檻是 0.5 時這個預測算錯。右邊是 NMS：在一個寶特瓶上保留信心分數最高的框，刪掉另外兩個與它 IoU 超過門檻（常設在 0.5 左右）的框。",
+                        "caption": "兩個重疊框的 IoU，以及 NMS 為每個物件只留下一個框。"},
+            "en": {"alt": "A blue prediction box and a green ground-truth box, each of area 100, overlap in an amber area of 50; IoU = 50 ÷ (100 + 100 − 50) = 50 ÷ 150 ≈ 0.33, below the 0.5 threshold, so the prediction counts as wrong. Beside it, NMS keeps the top-scoring box around a plastic bottle and drops two overlapping boxes whose IoU with it is over the threshold, often about 0.5.",
+                   "caption": "IoU of two overlapping boxes, and NMS keeping one box per object."},
+        },
     },
     {
         "key": "roc-pr",
@@ -110,6 +136,13 @@ CONCEPTS = [
                       "en": "Saito and Rehmsmeier (2015, PLOS ONE): The precision-recall plot is more informative than the ROC plot on imbalanced data"},
         "terms": ["AUROC", "AUPRC", "ROC curve", "precision-recall curve"],
         "experience": None,
+        "topics": ["pr-metrics"],
+        "illustration": {
+            "zh-Hant": {"alt": "10 萬筆交易中有 100 筆詐欺，模型抓到 80 筆，同時誤報 1,000 筆。ROC 曲線看的 FPR = 1,000 ÷ 99,900 ≈ 1.0%，看起來很低；PR 曲線看的 precision 卻只有 80 ÷ 1,080 ≈ 7.4%，平均每 13 到 14 筆警示才 1 筆是真的詐欺。",
+                        "caption": "同一個詐欺偵測模型，FPR 看起來很低，precision 卻只有 7.4%。"},
+            "en": {"alt": "Among 100,000 transactions with 100 frauds, a model catches 80 and raises 1,000 false alarms. On the ROC side the false positive rate, 1,000 ÷ 99,900, is about 1.0% and looks low; on the PR side precision is only 80 ÷ 1,080 ≈ 7.4%, so just 1 in 13–14 alerts is real fraud.",
+                   "caption": "The same fraud model has an FPR that looks low but a precision of only 7.4%."},
+        },
     },
     {
         "key": "frame-interpolation",
@@ -130,6 +163,13 @@ CONCEPTS = [
                       "en": "Jiang et al.: Super SloMo (CVPR 2018)"},
         "terms": ["video frame interpolation", "optical flow"],
         "experience": "simplylive",
+        "topics": ["video", "generation"],
+        "illustration": {
+            "zh-Hant": {"alt": "一段足球射門的底片：兩端是原始畫面，中間沿著虛線光流箭頭補出 3 張新畫面，球一格格飛向球門。下方寫著每秒 30 格、每兩格補 3 格，約成為每秒 120 格，以每秒 30 格播放就是 4 倍慢動作。",
+                        "caption": "沿著光流在每兩格之間補出 3 格，每秒 30 格變成約 120 格，就是 4 倍慢動作。"},
+            "en": {"alt": "A film strip of a soccer shot flying into the goal: two original frames at the ends and three new frames in between, with the ball placed along a dashed optical-flow arrow. Below, 30 fps plus 3 frames in each gap gives about 120 fps, which played back at 30 fps is 4× slow motion.",
+                   "caption": "Three frames synthesized along the optical flow turn 30 fps into about 120 fps, or 4× slow motion."},
+        },
     },
     {
         "key": "overfitting",
@@ -150,6 +190,13 @@ CONCEPTS = [
                       "en": "scikit-learn documentation: Common pitfalls and data leakage"},
         "terms": ["overfitting", "data leakage"],
         "experience": None,
+        "topics": ["training"],
+        "illustration": {
+            "zh-Hant": {"alt": "誤差對訓練時間的圖：訓練誤差持續下降，驗證誤差先降後升，兩條曲線分岔處標示「開始過擬合」。旁邊三張卡片：訓練集用來學參數，驗證集用來挑模型、調超參數、決定何時停止，測試集只在最後用一次。",
+                        "caption": "訓練誤差持續下降、驗證誤差卻回升的地方就是過擬合的開始，三份資料各有分工。"},
+            "en": {"alt": "A chart of error against training time: training error keeps falling while validation error falls and then rises, and the point where the two curves part is marked 'overfitting begins'. Beside it, three cards say the training set learns the parameters, the validation set picks the model and when to stop, and the test set is used once, at the very end.",
+                   "caption": "Training error keeps falling while validation error turns back up where overfitting begins, and each data split has its own job."},
+        },
     },
     {
         "key": "contrastive-learning",
@@ -168,6 +215,13 @@ CONCEPTS = [
                       "en": "Radford et al.: Learning Transferable Visual Models From Natural Language Supervision (CLIP, 2021)"},
         "terms": ["contrastive language-image", "contrastive learning"],
         "experience": "eslite-vlm",
+        "topics": ["embeddings"],
+        "illustration": {
+            "zh-Hant": {"alt": "4 × 4 的格子把四張圖片（狗、貓、汽車、樹）和四段文字兩兩比對：對角線上 4 個正確配對打綠勾，其餘 12 個錯誤配對打紅叉。右側寫著正確配對 N 個、相似度拉高；錯誤配對 N² − N 個、相似度壓低；CLIP 用約 4 億組網路圖文訓練。",
+                        "caption": "一個批次有 N = 4 組圖文時，對比學習拉高 4 個正確配對的相似度，壓低 12 個錯誤配對的相似度。"},
+            "en": {"alt": "A 4 × 4 grid scores four images (dog, cat, car, tree) against four captions; the 4 matching pairs on the diagonal are green checks and the 12 mismatches are red crosses. Cards read: N matching pairs, raise similarity; N² − N mismatches, lower similarity; CLIP was trained on about 400 million web image–text pairs.",
+                   "caption": "In a batch of N = 4 image–text pairs, contrastive learning raises similarity for 4 matches and lowers it for 12 mismatches."},
+        },
     },
     {
         "key": "cross-entropy",
@@ -186,6 +240,13 @@ CONCEPTS = [
                       "en": "PyTorch documentation: CrossEntropyLoss"},
         "terms": ["cross-entropy loss", "cross-entropy"],
         "experience": None,
+        "topics": ["probability", "training"],
+        "illustration": {
+            "zh-Hant": {"alt": "softmax 把 logits 轉成總和為 1 的機率，交叉熵損失是正確類別機率 p 的 −ln(p)。曲線標出 p = 0.9 時損失 0.105、p = 0.5 時 0.693、p = 0.01 時 4.61：很有把握卻答錯，懲罰急遽變大。",
+                        "caption": "正確類別的機率越低，交叉熵損失 −ln(p) 越急遽變大。"},
+            "en": {"alt": "Softmax turns logits into probabilities that sum to 1, and cross-entropy loss is −ln(p), where p is the correct class's probability. The curve marks p = 0.9 → 0.105, p = 0.5 → 0.693 and p = 0.01 → 4.61: confident but wrong answers are penalized sharply.",
+                   "caption": "Cross-entropy loss −ln(p) soars as the correct class's probability falls."},
+        },
     },
     {
         "key": "error-rate",
@@ -204,6 +265,13 @@ CONCEPTS = [
                       "en": "Wikipedia: Word error rate"},
         "terms": ["character error rate", "word error rate", "edit distance"],
         "experience": "itri-ocr",
+        "topics": ["text-metrics"],
+        "illustration": {
+            "zh-Hant": {"alt": "8 個字元的車牌 ABC-1234 被辨識成 A8C-123：B 被替換成 8（S），最後的 4 被刪除（D）。CER = (1 + 1 + 0) ÷ 8 = 25%；旁邊提醒，只錯一個字元時 CER 是 12.5%，這筆辨識卻完全不能用。",
+                        "caption": "OCR 讀錯一張車牌，用字元錯誤率計分。"},
+            "en": {"alt": "The license plate ABC-1234, 8 characters, is read by OCR as A8C-123: B is substituted by 8 (S) and the last 4 is deleted (D). CER = (1 + 1 + 0) ÷ 8 = 25%; a note adds that even one wrong character, a CER of 12.5%, makes the plate read unusable.",
+                   "caption": "A license plate misread by OCR, scored with the character error rate."},
+        },
     },
     {
         "key": "gradient-descent",
@@ -222,6 +290,13 @@ CONCEPTS = [
                       "en": "Google Machine Learning Crash Course: Gradient descent"},
         "terms": ["gradient descent", "learning rate"],
         "experience": None,
+        "topics": ["training"],
+        "illustration": {
+            "zh-Hant": {"alt": "兩個 f(x) = x² 的山谷。學習率 0.1 時，小球沿坡往下走，x 從 10 → 8 → 6.4 → 5.12（每步 ×0.8），靠近最低點 0；學習率 1.1 時，小球在谷間來回跳，x 從 10 → −12 → 14.4（每步 ×(−1.2)），越跳越遠而發散。下方註記學習率 0.001 時每步只縮小 0.2%，要很多步才收斂。",
+                        "caption": "在 f(x) = x² 上，學習率 0.1 穩穩走向最低點，1.1 卻越跳越遠。"},
+            "en": {"alt": "Two valleys of f(x) = x². With learning rate 0.1 a ball steps down the slope as x goes 10 → 8 → 6.4 → 5.12 (×0.8 per step) toward the minimum at 0; with learning rate 1.1 it jumps across the valley as x goes 10 → −12 → 14.4 (×(−1.2) per step) and diverges. A note adds that learning rate 0.001 shrinks x by only 0.2% a step.",
+                   "caption": "On f(x) = x², learning rate 0.1 walks down to the minimum while 1.1 jumps out of the valley."},
+        },
     },
     {
         "key": "density-functional-theory",
@@ -240,6 +315,13 @@ CONCEPTS = [
                       "en": "Wikipedia: Density functional theory"},
         "terms": ["density functional theory", "exchange-correlation functional"],
         "experience": "qchem",
+        "topics": ["physics"],
+        "illustration": {
+            "zh-Hant": {"alt": "左邊的多電子波函數 Ψ 需要每個電子的 (x, y, z) 三個座標，共 3N 個變數；箭頭指向右邊的電子密度 ρ(x, y, z)，以包住分子的電子雲表示，不論有多少電子都只有 3 個變數（Hohenberg–Kohn，1964）。下方是 Kohn–Sham 方法（1965）的交換相關泛函，由 LDA、GGA（PBE）到混成泛函（B3LYP）逐級往上，旁邊的獎牌代表 Kohn 的 1998 年諾貝爾化學獎。",
+                        "caption": "DFT 用只有三個變數的電子密度，取代 3N 個變數的波函數。"},
+            "en": {"alt": "On the left, the many-electron wavefunction Ψ needs three coordinates (x, y, z) for every electron, 3N variables in all. An arrow leads to the electron density ρ(x, y, z), drawn as a cloud around a molecule, with just 3 variables however many electrons there are (Hohenberg–Kohn, 1964). Below, Kohn–Sham (1965) exchange-correlation functionals climb from LDA to GGA (PBE) to hybrid (B3LYP), beside a medal for Kohn's 1998 Nobel Prize in Chemistry.",
+                   "caption": "DFT trades the 3N-variable wavefunction for an electron density of just three variables."},
+        },
     },
     {
         "key": "reid-ranking",
@@ -259,6 +341,13 @@ CONCEPTS = [
                       "en": "Zheng et al.: Scalable Person Re-identification: A Benchmark (ICCV 2015, Market-1501)"},
         "terms": ["person re-identification"],
         "experience": "eslite-reid",
+        "topics": ["ranking", "people"],
+        "illustration": {
+            "zh-Hant": {"alt": "查詢影像中的人與依相似度排序的影像庫比對，同一個人的 3 張影像排在第 1、5、10 名。Rank-1 算命中，但這個查詢的 AP = (1/1 + 2/5 + 3/10) ÷ 3 ≈ 0.567。",
+                        "caption": "同一個查詢，Rank-1 命中，AP 卻只有約 0.567。"},
+            "en": {"alt": "A query person is matched against a gallery of 10 images ranked by similarity, where the same person appears at ranks 1, 5 and 10. Rank-1 counts as a hit, but the query's AP is (1/1 + 2/5 + 3/10) ÷ 3 ≈ 0.567.",
+                   "caption": "A query can score a Rank-1 hit while its AP is only about 0.567."},
+        },
     },
     {
         "key": "self-attention",
@@ -278,6 +367,13 @@ CONCEPTS = [
                       "en": "Vaswani et al.: Attention Is All You Need (2017)"},
         "terms": ["self-attention"],
         "experience": None,
+        "topics": ["transformers", "language"],
+        "illustration": {
+            "zh-Hant": {"alt": "句子「小貓坐在墊子上，因為牠累了」，從「牠」拉出弧線連到每個詞，最粗的一條連到「小貓」。下方是公式：權重 = softmax(Q·K ÷ √d)，再用權重對 V 加權平均；旁邊兩個方格顯示長度變 2 倍，注意力矩陣變 4 倍。",
+                        "caption": "「牠」參考句中每個詞，最關注「小貓」；長度變 2 倍，注意力矩陣就變 4 倍。"},
+            "en": {"alt": "The sentence “The cat sat on the mat because it was tired” with arcs from “it” to every other word; the thickest arc goes to “cat”. Below, the formula weights = softmax(Q·K ÷ √d), then a weighted average of V, and two grids showing that doubling the length makes the attention matrix 4× larger.",
+                   "caption": "“It” attends to every word, most of all to “cat”; doubling the length makes the attention matrix 4× larger."},
+        },
     },
     {
         "key": "time-integration",
@@ -297,6 +393,13 @@ CONCEPTS = [
                       "en": "Baraff and Witkin: Large Steps in Cloth Simulation (SIGGRAPH 1998)"},
         "terms": ["cloth simulation", "implicit time integration", "physics-based simulation"],
         "experience": "physics-sim",
+        "topics": ["physics"],
+        "illustration": {
+            "zh-Hant": {"alt": "左邊是由質量 m 與很硬的彈簧 k 組成的布料，旁邊寫著顯式方法能穩定使用的 Δt 約與 √(m/k) 成正比，彈簧越硬 Δt 越小。右邊用同樣的 Δt 模擬同一個彈簧：顯式歐拉法（用目前的受力）振幅越來越大而爆開，半隱式歐拉法（先更新 v，再更新 x）穩定擺動，隱式歐拉法（用下一步的受力）穩定但因數值阻尼逐漸停下。",
+                        "caption": "同樣的 Δt 下，顯式歐拉法爆開，半隱式歐拉法穩定擺動，隱式歐拉法穩定但有數值阻尼。"},
+            "en": {"alt": "A piece of cloth drawn as masses m joined by stiff springs k, with the rule that explicit integration's stable Δt is proportional to √(m/k), so a stiffer spring needs a smaller step. Beside it, the same spring is stepped with the same Δt by three methods: explicit Euler (current force) swings wider until it blows up, symplectic Euler (new v, then x) keeps a steady swing, and implicit Euler (next step's force) stays stable but damps out.",
+                   "caption": "With the same Δt, explicit Euler blows up, symplectic Euler stays steady, and implicit Euler stays stable but damped."},
+        },
     },
     {
         "key": "calibration",
@@ -315,5 +418,150 @@ CONCEPTS = [
                       "en": "Guo et al.: On Calibration of Modern Neural Networks (ICML 2017)"},
         "terms": ["calibration error", "confidence calibration", "model calibration"],
         "experience": None,
+        "topics": ["pr-metrics", "probability"],
+        "illustration": {
+            "zh-Hant": {"alt": "可靠度圖以虛線對角線代表完美校準；其中一組 100 筆預測的平均信心是 0.9，實際只答對 70 筆（正確率 0.7），差距 0.2。下方註明修正方法：temperature scaling，把 logits 除以 T。",
+                        "caption": "平均信心 0.9、實際正確率只有 0.7 的一組預測，校準差距是 0.2。"},
+            "en": {"alt": "A reliability diagram, with a dashed diagonal for perfect calibration, shows one group of 100 predictions: average confidence 0.9, but only 70 of them right (accuracy 0.7), a gap of 0.2. A note names temperature scaling, dividing logits by T, as the fix.",
+                   "caption": "A group of predictions with 0.9 average confidence but 0.7 accuracy is off by 0.2."},
+        },
+    },
+    # Personal life: the pop dance clubs at IGS and Nogle.
+    {
+        "key": "pose-estimation",
+        "name": {"zh-Hant": "人體姿態估計與關鍵點", "en": "Human pose estimation and keypoints"},
+        "questions": ["電腦怎麼從影片看出一個人擺出什麼姿勢？", "姿態估計的準確度怎麼評估？"],
+        "facts": [
+            "人體姿態估計（human pose estimation）在影像中找出人體的關鍵點，例如鼻子、肩膀、手肘、手腕、膝蓋與腳踝，連起來就是一副骨架。COCO 資料集的人體標註使用 17 個關鍵點。",
+            "由上而下（top-down）的方法先框出每個人，再在框內找關鍵點；由下而上（bottom-up）的方法先找出畫面中所有關鍵點，再把它們分給不同的人。",
+            "OpenPose（Cao 等人，CVPR 2017）是由下而上方法的代表：用 Part Affinity Fields 描述肢體的位置與方向，把關鍵點連成每個人的骨架，不論畫面裡有多少人，都能即時運算。",
+            "PCK（Percentage of Correct Keypoints）：預測點與正確位置的距離小於門檻，這個關鍵點就算正確。MPII 資料集常用 PCKh@0.5，門檻是頭部長度的一半。",
+            "例子：門檻是 10 像素時，17 個關鍵點裡有 14 個與正確位置相距不到 10 像素，這張圖的 PCK = 14 ÷ 17 ≈ 82.4%。",
+            "COCO 用 OKS（Object Keypoint Similarity）評估：依每個關鍵點的距離、人的大小，以及該部位本來就多難標準，給出 0 到 1 的分數，作用類似物件偵測的 IoU，再據此計算 AP。",
+            "困難的情況：快速動作造成的模糊、肢體互相遮擋、寬鬆的衣物，以及少見的姿勢，例如舞蹈中的旋轉與地板動作。",
+            "應用：舞蹈與運動的動作分析、健身姿勢回饋、動畫的動作擷取，以及跌倒偵測。",
+        ],
+        "reference": {"href": "https://cocodataset.org/#keypoints-eval",
+                      "zh-Hant": "COCO 資料集｜關鍵點偵測的評估方式（OKS）",
+                      "en": "COCO dataset: Keypoint evaluation (OKS)"},
+        "terms": ["human pose estimation", "keypoint detection"],
+        "experience": None,
+        "topics": ["people"],
+        "illustration": {
+            "zh-Hant": {"alt": "聚光燈下一位舉手指向天空的舞者，身上標了 17 個關鍵點：14 個綠點與正確位置相距不到 10 像素，3 個紅點（舉起的手腕、一隻耳朵與一個腳踝）超出門檻。PCK = 14 ÷ 17 ≈ 82.4%。",
+                        "caption": "舞者的 17 個關鍵點，其中 14 個落在 10 像素門檻內。"},
+            "en": {"alt": "A dancer in a spotlight, one arm pointing up, is marked with 17 keypoints: 14 green predictions land within 10 pixels of the true spot and 3 red ones (the raised wrist, an ear and an ankle) fall outside. PCK = 14 ÷ 17 ≈ 82.4%.",
+                   "caption": "A dancer's 17 keypoints, 14 of them within the 10-pixel threshold."},
+        },
+    },
+    # Personal life: the multiple sclerosis diagnosis.
+    {
+        "key": "dice-segmentation",
+        "name": {"zh-Hant": "影像分割與 Dice 係數", "en": "Image segmentation and the Dice coefficient"},
+        "questions": ["影像分割和物件偵測有什麼不同？", "Dice 係數怎麼衡量分割結果？它和 IoU 有什麼關係？"],
+        "facts": [
+            "影像分割（segmentation）替每個像素（3D 醫學影像則是每個體素）判斷它屬於哪個類別，比物件偵測的方框更精細，能描出形狀與大小。",
+            "Dice 係數 = 2 × |A ∩ B| ÷ (|A| + |B|)，A 是模型標出的區域，B 是正確答案；完全重合是 1，沒有重疊是 0。",
+            "例子：模型標出 80 個體素，正確的病灶有 100 個體素，兩者重疊 60 個。Dice = 2 × 60 ÷ (80 + 100) ≈ 0.667；同一個例子的 IoU = 60 ÷ (80 + 100 − 60) = 0.5。",
+            "Dice 和 IoU 可以互相換算：Dice = 2 × IoU ÷ (1 + IoU)，所以同一個結果的 Dice 一定不低於 IoU。",
+            "多發性硬化症（MS）的診斷與追蹤會用 MRI 觀察腦與脊髓的病灶；在 T2 與 FLAIR 影像上，病灶常呈現亮點。自動分割可以協助計算病灶的數量與體積變化。",
+            "小目標的難處：病灶只有幾十個體素時，差幾個體素就會讓 Dice 大幅下降，所以除了 Dice，也常一併看找到了幾個病灶，以及誤報了幾個。",
+            "訓練時也常直接用 Dice loss（1 − Dice）。前景遠小於背景時，它比逐像素的交叉熵更不容易被大片背景主導。",
+        ],
+        "reference": {"href": "https://en.wikipedia.org/wiki/Dice-S%C3%B8rensen_coefficient",
+                      "zh-Hant": "Wikipedia｜Dice-Sørensen coefficient（Dice 係數）",
+                      "en": "Wikipedia: Dice-Sørensen coefficient"},
+        "terms": ["lesion segmentation", "medical image segmentation", "Dice coefficient"],
+        "experience": None,
+        "topics": ["overlap", "medical"],
+        "illustration": {
+            "zh-Hant": {"alt": "示意的 MRI 切面上有幾個亮點，其中一個病灶放大成體素格：正確病灶 100 個體素、模型標出 80 個、兩者重疊 60 個。Dice = 2 × 60 ÷ (80 + 100) ≈ 0.667，IoU = 60 ÷ (80 + 100 − 60) = 0.5。",
+                        "caption": "逐個體素比對一個病灶，分別算出 Dice 與 IoU。"},
+            "en": {"alt": "A schematic MRI slice with a few bright spots; one lesion is zoomed into a voxel grid where the true lesion has 100 voxels, the model marks 80, and 60 overlap. Dice = 2 × 60 ÷ (80 + 100) ≈ 0.667, while IoU = 60 ÷ (80 + 100 − 60) = 0.5.",
+                   "caption": "One lesion compared voxel by voxel, scored with Dice and IoU."},
+        },
+    },
+    # Volunteering: TFRD's English video and picture book; Personal life: studying English in the US.
+    {
+        "key": "machine-translation",
+        "name": {"zh-Hant": "機器翻譯與 BLEU 分數", "en": "Machine translation and the BLEU score"},
+        "questions": ["機器翻譯的品質怎麼自動評分？", "BLEU 分數高，就代表翻譯得好嗎？"],
+        "facts": [
+            "BLEU（Papineni 等人，ACL 2002）比較機器譯文和人工參考譯文共有多少 n-gram（連續 1 到 4 個詞）；重疊越多，分數越高。分數介於 0 到 1，常乘以 100 表示。",
+            "為了防止一直重複同一個詞來騙分，BLEU 用「截斷」的 n-gram 精確率：每個詞最多只算它在參考譯文中出現的次數。",
+            "例子（原論文的例子）：譯文是 7 個 the，參考譯文「The cat is on the mat.」只有 2 個 the，所以單詞精確率是 2 ÷ 7，而不是 7 ÷ 7。",
+            "BLEU 還有簡短懲罰（brevity penalty）：譯文比參考譯文短時會被扣分，避免只輸出少數有把握的詞。",
+            "限制：同義詞與不同的句子結構不會被算對，單一句子的 BLEU 也不穩定，它比較適合在大量句子上比較不同系統。COMET（Rei 等人，2020）等以神經網路為基礎的指標，與人工評分的相關性通常更高。",
+            "給兒童的繪本或介紹機構的影片，專有名詞、語氣與文化背景都要正確又自然，自動分數之外仍需要人工檢查。",
+        ],
+        "reference": {"href": "https://aclanthology.org/P02-1040/",
+                      "zh-Hant": "Papineni 等人｜BLEU: a Method for Automatic Evaluation of Machine Translation（ACL 2002）",
+                      "en": "Papineni et al.: BLEU: a Method for Automatic Evaluation of Machine Translation (ACL 2002)"},
+        "terms": ["machine translation evaluation", "translation quality", "BLEU"],
+        "experience": None,
+        "topics": ["text-metrics", "language"],
+        "illustration": {
+            "zh-Hant": {"alt": "上方是參考譯文「The cat is on the mat.」，下方是由 7 個 the 組成的機器譯文；只有 2 個 the 連到參考譯文裡的 2 個 the，其餘 5 個被劃掉、截斷不計分。單詞精確率是 2 ÷ 7，而不是 7 ÷ 7。",
+                        "caption": "BLEU 的截斷：7 個 the 只算 2 個對。"},
+            "en": {"alt": "The reference \"The cat is on the mat.\" sits above a machine output of seven \"the\" words; only two link to the two \"the\" in the reference, and the other five are crossed out as clipped. The clipped unigram precision is 2 ÷ 7, not 7 ÷ 7.",
+                   "caption": "BLEU's clipping: seven \"the\" earn only two matches."},
+        },
+    },
+    # Volunteering: the TFRD creative arts exhibition and picture books.
+    {
+        "key": "diffusion-models",
+        "name": {"zh-Hant": "擴散模型：從雜訊畫出圖像", "en": "Diffusion models: images from noise"},
+        "questions": ["擴散模型怎麼從一片雜訊生成圖片？", "為什麼 Stable Diffusion 要在壓縮過的潛在空間裡做擴散？"],
+        "facts": [
+            "擴散模型的訓練有兩個方向：前向過程把圖片一步步加上高斯雜訊，直到變成純雜訊；模型學的是反向過程，每一步預測並去掉一點雜訊。",
+            "DDPM（Ho 等人，2020）的前向過程有 T = 1000 步，神經網路學習預測每一步加入的雜訊。",
+            "生成時從一片純雜訊出發，重複去雜訊許多步，最後得到一張新圖；步數越多通常越慢，後續研究致力於用更少的步數取樣。",
+            "潛在擴散（Rombach 等人，CVPR 2022）先用自編碼器把圖片壓縮到較小的潛在空間，再在那裡做擴散。",
+            "例子：512 × 512 的彩色圖片有 512 × 512 × 3 = 786,432 個數值；Stable Diffusion v1 的自編碼器把長寬各縮小 8 倍、保留 4 個通道，潛在表示只有 64 × 64 × 4 = 16,384 個數值，少了 48 倍。",
+            "文字生成圖片時，模型以文字編碼器的輸出作為條件；classifier-free guidance（Ho 與 Salimans）調整模型「多聽文字」的強度，越強越貼近提示，但多樣性會下降。",
+            "限制與爭議：生成的內容可能帶有訓練資料的偏見，也牽涉著作權與創作者授權；手指、文字等細節仍可能出錯。",
+        ],
+        "reference": {"href": "https://arxiv.org/abs/2006.11239",
+                      "zh-Hant": "Ho 等人｜Denoising Diffusion Probabilistic Models（NeurIPS 2020）",
+                      "en": "Ho et al.: Denoising Diffusion Probabilistic Models (NeurIPS 2020)"},
+        "terms": ["diffusion model", "denoising diffusion"],
+        "experience": None,
+        "topics": ["generation"],
+        "illustration": {
+            "zh-Hant": {"alt": "五格像素畫從一片彩色純雜訊開始，一步步去掉雜訊，最後變成有房子和山的風景；DDPM 共 T = 1000 步。下方：512 × 512 × 3 的圖片有 786,432 個數值，經自編碼器壓成 Stable Diffusion v1 的 64 × 64 × 4 潛在表示，只有 16,384 個數值，少了 48 倍。",
+                        "caption": "圖片從雜訊中一步步浮現；潛在擴散要處理的數值少了 48 倍。"},
+            "en": {"alt": "Five pixel panels go from pure colored noise to a small landscape with a house and mountains, with a little less noise at each step; DDPM uses T = 1000 steps. Below, a 512 × 512 × 3 image (786,432 values) is encoded into a Stable Diffusion v1 latent of 64 × 64 × 4 (16,384 values), 48× fewer.",
+                   "caption": "A picture emerges from noise step by step, and latent diffusion works on 48× fewer values."},
+        },
+    },
+    # Personal life: the math study group at Nogle.
+    {
+        "key": "pca",
+        "name": {"zh-Hant": "主成分分析（PCA）", "en": "Principal component analysis (PCA)"},
+        "questions": ["PCA 怎麼把很多個特徵濃縮成少數幾個？", "怎麼決定要保留幾個主成分？什麼情況不適合用 PCA？"],
+        "facts": [
+            "PCA 找出資料變化最大的幾個方向（主成分），把資料投影到這些方向上，用更少的維度保留大部分的資訊。",
+            "主成分是資料共變異數矩陣的特徵向量；對應的特徵值，就是資料在這個方向上的變異數。",
+            "例子：兩個特徵的共變異數矩陣，特徵值是 4 與 1。第一主成分解釋 4 ÷ (4 + 1) = 80% 的變異；只保留它，就從 2 維降成 1 維，仍保有 80% 的變異。",
+            "要保留幾個主成分，常看累積解釋變異的比例（例如累積到 95%），或在陡坡圖（scree plot）上找曲線轉平的地方。",
+            "做 PCA 前通常要先把各個特徵標準化，否則數值範圍大的特徵會主導結果。",
+            "限制：PCA 只抓得到線性關係；主成分是原始特徵的混合，不一定有直觀的意義；變異最大的方向，也不一定是最能區分類別的方向。",
+            "用途：資料視覺化（降到 2 維畫成散布圖）、壓縮、去雜訊，以及訓練模型前減少特徵數。早期人臉辨識的 eigenfaces（Turk 與 Pentland，1991）就是對人臉影像做 PCA。",
+        ],
+        "reference": {"href": "https://scikit-learn.org/stable/modules/decomposition.html",
+                      "zh-Hant": "scikit-learn 說明文件｜矩陣分解與主成分分析（PCA）",
+                      "en": "scikit-learn documentation: Decomposing signals in components (PCA)"},
+        "terms": ["principal component analysis"],
+        "experience": None,
+        "topics": ["embeddings"],
+        "illustration": {
+            "zh-Hant": {"alt": "兩個特徵的散布圖：藍色長箭頭是第一主成分（特徵值 4），沿著資料延伸；紅色短箭頭是第二主成分（特徵值 1），每個點都投影到第一主成分上。右側寫著 4 ÷ (4 + 1) = 80%，只靠第一主成分就保留 80% 的變異，下方是 4 比 1 的長條，以及沿第一主成分從 2 維降成 1 維的點。",
+                        "caption": "特徵值是 4 與 1 時，只留第一主成分就保有 80% 的變異。"},
+            "en": {"alt": "A scatter plot of two features with a long blue arrow (PC1, eigenvalue 4) along the point cloud and a short coral arrow (PC2, eigenvalue 1) across it, with each point projected onto PC1. At right, 4 ÷ (4 + 1) = 80% of the variance is kept by PC1 alone, shown as a 4-to-1 bar, and the points are reduced from 2-D to 1-D along PC1.",
+                   "caption": "With eigenvalues 4 and 1, the first principal component alone keeps 80% of the variance."},
+        },
     },
 ]
+
+# Topics of articles reviewed before each review recorded its concept, by review day.
+PAST_TOPICS = {"2026-12-12": ["video"]}

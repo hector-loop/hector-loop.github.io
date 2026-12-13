@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .axis{stroke:var(--ink);stroke-width:2.5;fill:none}
+    .curve{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+    .tag{font-size:22px;font-weight:600;fill:#fff}
+    .card-name{font-size:26px;font-weight:600}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Overfitting and data splits</text>
+  <text class="title zh" x="58" y="134">過擬合與資料切分</text>
+
+  <!-- Training and validation error over training time (schematic) -->
+  <path d="M328.2 395.5 L334.8 395.4 L341.3 395.1 L347.8 394.6 L354.4 393.9 L360.9 393.0 L367.5 392.0 L374.0 390.8 L380.6 389.4 L387.1 387.9 L393.7 386.2 L400.2 384.4 L406.7 382.4 L413.3 380.3 L419.8 378.0 L426.4 375.6 L432.9 373.1 L439.5 370.4 L446.0 367.7 L452.6 364.7 L459.1 361.7 L465.6 358.6 L472.2 355.3 L478.7 352.0 L485.3 348.5 L491.8 344.9 L498.4 341.2 L504.9 337.4 L511.5 333.5 L518.0 329.5 L524.6 325.4 L531.1 321.2 L537.6 316.9 L544.2 312.5 L550.7 308.0 L557.3 303.4 L563.8 298.7 L570.4 293.9 L576.9 289.0 L583.5 284.1 L590.0 279.0 L590.0 487.0 L583.5 486.8 L576.9 486.5 L570.4 486.2 L563.8 485.9 L557.3 485.6 L550.7 485.2 L544.2 484.8 L537.6 484.5 L531.1 484.1 L524.6 483.6 L518.0 483.2 L511.5 482.7 L504.9 482.2 L498.4 481.6 L491.8 481.1 L485.3 480.5 L478.7 479.8 L472.2 479.1 L465.6 478.4 L459.1 477.7 L452.6 476.9 L446.0 476.0 L439.5 475.1 L432.9 474.2 L426.4 473.2 L419.8 472.1 L413.3 471.0 L406.7 469.9 L400.2 468.6 L393.7 467.3 L387.1 465.9 L380.6 464.4 L374.0 462.9 L367.5 461.2 L360.9 459.5 L354.4 457.6 L347.8 455.7 L341.3 453.6 L334.8 451.5 L328.2 449.2Z" fill="var(--peach)" fill-opacity=".55"/>
+  <path class="axis" d="M110 530V206" marker-end="url(#arrow)"/>
+  <path class="axis" d="M110 530H612" marker-end="url(#arrow)"/>
+  <text class="note en" x="0" y="0" text-anchor="middle" transform="translate(90 368) rotate(-90)">error</text>
+  <text class="note zh" x="0" y="0" text-anchor="middle" transform="translate(90 368) rotate(-90)">誤差</text>
+  <text class="note en" x="612" y="562" text-anchor="end">training time</text>
+  <text class="note zh" x="612" y="562" text-anchor="end">訓練時間</text>
+
+  <path d="M328 238V530" stroke="var(--coral)" stroke-width="3" stroke-dasharray="9 7"/>
+  <path class="curve" stroke="var(--blue)" d="M120.0 242.0 L127.8 258.1 L135.7 273.2 L143.5 287.2 L151.3 300.4 L159.2 312.8 L167.0 324.3 L174.8 335.1 L182.7 345.2 L190.5 354.6 L198.3 363.5 L206.2 371.7 L214.0 379.4 L221.8 386.7 L229.7 393.4 L237.5 399.8 L245.3 405.7 L253.2 411.2 L261.0 416.4 L268.8 421.3 L276.7 425.8 L284.5 430.0 L292.3 434.0 L300.2 437.7 L308.0 441.2 L315.8 444.5 L323.7 447.5 L331.5 450.3 L339.3 453.0 L347.2 455.5 L355.0 457.8 L362.8 460.0 L370.7 462.0 L378.5 463.9 L386.3 465.7 L394.2 467.4 L402.0 469.0 L409.8 470.4 L417.7 471.8 L425.5 473.1 L433.3 474.3 L441.2 475.4 L449.0 476.4 L456.8 477.4 L464.7 478.3 L472.5 479.2 L480.3 480.0 L488.2 480.7 L496.0 481.4 L503.8 482.1 L511.7 482.7 L519.5 483.3 L527.3 483.8 L535.2 484.3 L543.0 484.8 L550.8 485.2 L558.7 485.6 L566.5 486.0 L574.3 486.4 L582.2 486.7 L590.0 487.0"/>
+  <path class="curve" stroke="var(--coral)" d="M120.0 226.0 L127.8 242.0 L135.7 256.9 L143.5 270.8 L151.3 283.6 L159.2 295.4 L167.0 306.4 L174.8 316.5 L182.7 325.8 L190.5 334.3 L198.3 342.1 L206.2 349.3 L214.0 355.8 L221.8 361.7 L229.7 367.0 L237.5 371.8 L245.3 376.0 L253.2 379.8 L261.0 383.1 L268.8 386.0 L276.7 388.5 L284.5 390.5 L292.3 392.2 L300.2 393.5 L308.0 394.5 L315.8 395.1 L323.7 395.4 L331.5 395.5 L339.3 395.2 L347.2 394.6 L355.0 393.8 L362.8 392.7 L370.7 391.4 L378.5 389.9 L386.3 388.1 L394.2 386.1 L402.0 383.8 L409.8 381.4 L417.7 378.8 L425.5 375.9 L433.3 372.9 L441.2 369.7 L449.0 366.3 L456.8 362.8 L464.7 359.1 L472.5 355.2 L480.3 351.1 L488.2 346.9 L496.0 342.5 L503.8 338.0 L511.7 333.4 L519.5 328.6 L527.3 323.6 L535.2 318.5 L543.0 313.3 L550.8 307.9 L558.7 302.4 L566.5 296.7 L574.3 291.0 L582.2 285.1 L590.0 279.0"/>
+  <circle cx="328" cy="395.5" r="9" fill="var(--paper)" stroke="var(--coral)" stroke-width="4"/>
+  <text class="label en" x="600" y="262" text-anchor="end" style="fill:var(--coral)">validation</text>
+  <text class="label zh" x="600" y="262" text-anchor="end" style="fill:var(--coral)">驗證</text>
+  <text class="label en" x="600" y="516" text-anchor="end" style="fill:var(--blue)">training</text>
+  <text class="label zh" x="600" y="516" text-anchor="end" style="fill:var(--blue)">訓練</text>
+
+  <!-- Where the curves part -->
+  <g class="en">
+    <rect x="222" y="200" width="212" height="38" rx="19" fill="var(--coral)"/>
+    <text class="tag" x="328" y="226" text-anchor="middle">overfitting begins</text>
+  </g>
+  <g class="zh">
+    <rect x="258" y="200" width="140" height="38" rx="19" fill="var(--coral)"/>
+    <text class="tag" x="328" y="227" text-anchor="middle">開始過擬合</text>
+  </g>
+
+  <!-- The three data splits -->
+  <g transform="translate(664 198)">
+    <rect width="476" height="108" rx="14" fill="var(--mist)"/>
+    <circle cx="54" cy="54" r="32" fill="var(--blue)"/>
+    <g transform="translate(54 54)" fill="#fff">
+      <rect x="-4.5" y="-19" width="9" height="38" rx="2"/>
+      <rect x="-4.5" y="-19" width="9" height="38" rx="2" transform="rotate(45)"/>
+      <rect x="-4.5" y="-19" width="9" height="38" rx="2" transform="rotate(90)"/>
+      <rect x="-4.5" y="-19" width="9" height="38" rx="2" transform="rotate(135)"/>
+      <circle r="13"/>
+      <circle r="5.5" fill="var(--blue)"/>
+    </g>
+    <text class="card-name en" x="106" y="46" fill="var(--blue)">Training set</text>
+    <text class="card-name zh" x="106" y="46" fill="var(--blue)">訓練集</text>
+    <text class="note en" x="106" y="82">learns the parameters</text>
+    <text class="note zh" x="106" y="82">用來學參數</text>
+  </g>
+  <g transform="translate(664 326)">
+    <rect width="476" height="108" rx="14" fill="var(--peach)" fill-opacity=".55"/>
+    <circle cx="54" cy="54" r="32" fill="var(--coral)"/>
+    <g transform="translate(54 54)" stroke="#fff" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-16 -11H16M-16 0H16M-16 11H16"/>
+      <circle cx="-7" cy="-11" r="5" fill="#fff"/>
+      <circle cx="8" cy="0" r="5" fill="#fff"/>
+      <circle cx="-2" cy="11" r="5" fill="#fff"/>
+    </g>
+    <text class="card-name en" x="106" y="46" fill="#b83a28">Validation set</text>
+    <text class="card-name zh" x="106" y="46" fill="#b83a28">驗證集</text>
+    <text class="note en" x="106" y="82">picks the model and when to stop</text>
+    <text class="note zh" x="106" y="82">挑模型、調超參數、決定何時停止</text>
+  </g>
+  <g transform="translate(664 454)">
+    <rect width="476" height="108" rx="14" fill="var(--mint)" fill-opacity=".75"/>
+    <circle cx="54" cy="54" r="32" fill="var(--green)"/>
+    <g transform="translate(54 54)">
+      <path d="M-9 -3V-10A9 9 0 0 1 9 -10V-3" fill="none" stroke="#fff" stroke-width="4.5"/>
+      <rect x="-14" y="-4" width="28" height="22" rx="4" fill="#fff"/>
+      <circle cy="6" r="3.5" fill="var(--green)"/>
+    </g>
+    <text class="card-name en" x="106" y="46" fill="#157a55">Test set</text>
+    <text class="card-name zh" x="106" y="46" fill="#157a55">測試集</text>
+    <text class="note en" x="106" y="82">used once, at the very end</text>
+    <text class="note zh" x="106" y="82">只在最後用一次</text>
+  </g>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

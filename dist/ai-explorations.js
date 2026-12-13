@@ -44,7 +44,8 @@ window.fieldnotesAIArticles = {
           "label": "MotionBench｜CVPR 2025 對細微動作理解的早期評測",
           "href": "https://openaccess.thecvf.com/content/CVPR2025/papers/Hong_MotionBench_Benchmarking_and_Improving_Fine-grained_Video_Motion_Understanding_for_Vision_CVPR_2025_paper.pdf"
         }
-      ]
+      ],
+      "share": "ai/2026-12-12/zh-Hant/"
     }
   ],
   "en": [
@@ -90,7 +91,8 @@ window.fieldnotesAIArticles = {
           "label": "MotionBench · An earlier benchmark for fine-grained motion understanding (CVPR 2025)",
           "href": "https://openaccess.thecvf.com/content/CVPR2025/papers/Hong_MotionBench_Benchmarking_and_Improving_Fine-grained_Video_Motion_Understanding_for_Vision_CVPR_2025_paper.pdf"
         }
-      ]
+      ],
+      "share": "ai/2026-12-12/en/"
     }
   ]
 }

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .seq{font-family:"Instrument Serif",serif;font-size:52px;letter-spacing:-.01em}
+    .rate{font-size:22px;font-weight:600}
+    .valley{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .hop{fill:none;stroke-width:3;stroke-linecap:round}
+    .pill{font-size:22px;font-weight:600;fill:#fff}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <clipPath id="panel"><rect width="524" height="330" rx="16"/></clipPath>
+    <marker id="head-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--blue)"/></marker>
+    <marker id="head-coral" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--coral)"/></marker>
+    <!-- f(x) = x², drawn at 16 px per unit of x and 0.85 px per unit of f, the same in both panels -->
+    <path id="ground" d="M0 156.4 L54.0 156.4 L62.0 167.2 L70.0 177.6 L78.0 187.6 L86.0 197.2 L94.0 206.3 L102.0 215.0 L110.0 223.3 L118.0 231.2 L126.0 238.6 L134.0 245.6 L142.0 252.2 L150.0 258.4 L158.0 264.1 L166.0 269.4 L174.0 274.3 L182.0 278.8 L190.0 282.8 L198.0 286.4 L206.0 289.6 L214.0 292.4 L222.0 294.7 L230.0 296.6 L238.0 298.1 L246.0 299.1 L254.0 299.8 L262.0 300.0 L270.0 299.8 L278.0 299.1 L286.0 298.1 L294.0 296.6 L302.0 294.7 L310.0 292.4 L318.0 289.6 L326.0 286.4 L334.0 282.8 L342.0 278.8 L350.0 274.3 L358.0 269.4 L366.0 264.1 L374.0 258.4 L382.0 252.2 L390.0 245.6 L398.0 238.6 L406.0 231.2 L414.0 223.3 L422.0 215.0 L430.0 206.3 L438.0 197.2 L446.0 187.6 L454.0 177.6 L462.0 167.2 L470.0 156.4 L524 156.4 L524 330 L0 330Z"/>
+    <path id="curve" d="M54.0 156.4 L62.0 167.2 L70.0 177.6 L78.0 187.6 L86.0 197.2 L94.0 206.3 L102.0 215.0 L110.0 223.3 L118.0 231.2 L126.0 238.6 L134.0 245.6 L142.0 252.2 L150.0 258.4 L158.0 264.1 L166.0 269.4 L174.0 274.3 L182.0 278.8 L190.0 282.8 L198.0 286.4 L206.0 289.6 L214.0 292.4 L222.0 294.7 L230.0 296.6 L238.0 298.1 L246.0 299.1 L254.0 299.8 L262.0 300.0 L270.0 299.8 L278.0 299.1 L286.0 298.1 L294.0 296.6 L302.0 294.7 L310.0 292.4 L318.0 289.6 L326.0 286.4 L334.0 282.8 L342.0 278.8 L350.0 274.3 L358.0 269.4 L366.0 264.1 L374.0 258.4 L382.0 252.2 L390.0 245.6 L398.0 238.6 L406.0 231.2 L414.0 223.3 L422.0 215.0 L430.0 206.3 L438.0 197.2 L446.0 187.6 L454.0 177.6 L462.0 167.2 L470.0 156.4"/>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
+  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Gradient descent and the learning rate</text>
+  <text class="title zh" x="58" y="134">梯度下降與學習率</text>
+
+  <!-- The update rule on the worked example -->
+  <text class="formula en" x="60" y="194" style="white-space:pre">f(x) = x²   ·   gradient 2x   ·   new x = x − learning rate × gradient</text>
+  <text class="formula zh" x="60" y="194" style="white-space:pre">f(x) = x²   ·   梯度 2x   ·   新 x = x − 學習率 × 梯度</text>
+
+  <!-- Learning rate 0.1: ×0.8 each step -->
+  <g transform="translate(60 216)">
+    <rect width="524" height="330" rx="16" fill="var(--mist)"/>
+    <use href="#ground" clip-path="url(#panel)" fill="var(--sky)" fill-opacity=".55"/>
+    <use href="#curve" class="valley"/>
+    <path class="valley" d="M0 156.4H54M470 156.4H524" stroke-width="3" clip-path="url(#panel)"/>
+    <text class="label en" x="28" y="44" style="fill:var(--blue)">Learning rate 0.1</text>
+    <text class="label zh" x="28" y="44" style="fill:var(--blue)">學習率 0.1</text>
+    <text class="rate en" x="496" y="44" text-anchor="end" fill="var(--muted)">×0.8 per step</text>
+    <text class="rate zh" x="496" y="44" text-anchor="end" fill="var(--muted)">每步 ×0.8</text>
+    <text class="seq" x="26" y="104" fill="var(--blue)">10 → 8 → 6.4 → 5.12</text>
+    <circle cx="262" cy="300" r="5" fill="var(--ink)"/>
+    <text class="note" x="262" y="325" text-anchor="middle">0</text>
+    <circle cx="412.6" cy="207.4" r="11" fill="var(--blue)" opacity=".25"/>
+    <circle cx="381.6" cy="237.0" r="11" fill="var(--blue)" opacity=".45"/>
+    <circle cx="357.2" cy="255.7" r="11" fill="var(--blue)" opacity=".7"/>
+    <circle cx="337.8" cy="267.6" r="11" fill="var(--blue)"/>
+  </g>
+
+  <!-- Learning rate 1.1: ×(−1.2) each step -->
+  <g transform="translate(616 216)">
+    <rect width="524" height="330" rx="16" fill="var(--peach)" fill-opacity=".45"/>
+    <use href="#ground" clip-path="url(#panel)" fill="var(--peach)" fill-opacity=".9"/>
+    <use href="#curve" class="valley"/>
+    <path class="valley" d="M0 156.4H54M470 156.4H524" stroke-width="3" clip-path="url(#panel)"/>
+    <path class="valley" d="M470.0 156.4 L474.4 150.2 L478.8 143.9 L483.2 137.5 L487.6 131.0 L492.0 124.4 L496.4 117.6 L500.8 110.7 L505.2 103.6" stroke-dasharray="2 9"/>
+    <text class="label en" x="28" y="44" style="fill:#b83a28">Learning rate 1.1</text>
+    <text class="label zh" x="28" y="44" style="fill:#b83a28">學習率 1.1</text>
+    <text class="rate en" x="496" y="44" text-anchor="end" fill="var(--muted)">×(−1.2) per step</text>
+    <text class="rate zh" x="496" y="44" text-anchor="end" fill="var(--muted)">每步 ×(−1.2)</text>
+    <text class="seq" x="26" y="104" fill="#b83a28">10 → −12 → 14.4</text>
+    <g class="en">
+      <rect x="356" y="64" width="124" height="38" rx="19" fill="var(--coral)"/>
+      <text class="pill" x="418" y="90" text-anchor="middle">diverges</text>
+    </g>
+    <g class="zh">
+      <rect x="356" y="64" width="88" height="38" rx="19" fill="var(--coral)"/>
+      <text class="pill" x="400" y="91" text-anchor="middle">發散</text>
+    </g>
+    <circle cx="262" cy="300" r="5" fill="var(--ink)"/>
+    <text class="note" x="262" y="325" text-anchor="middle">0</text>
+    <path class="hop" stroke="var(--coral)" stroke-dasharray="8 7" d="M400 200Q246 140 94 166" marker-end="url(#head-coral)"/>
+    <path class="hop" stroke="var(--coral)" stroke-dasharray="8 7" d="M86 156Q290 120 466 113" marker-end="url(#head-coral)"/>
+    <circle cx="413.3" cy="206.8" r="12" fill="var(--coral)" opacity=".35"/>
+    <circle cx="79.4" cy="170.2" r="12" fill="var(--coral)" opacity=".6"/>
+    <circle cx="482.4" cy="117.2" r="12" fill="var(--coral)"/>
+  </g>
+
+  <!-- A tiny learning rate crawls -->
+  <g transform="translate(616 566)">
+    <path d="M2 20H36" stroke="var(--green)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M34 20V10" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="34" cy="8" r="2.5" fill="var(--green)"/>
+    <circle cx="16" cy="9" r="10" fill="var(--amber)" stroke="#b07a10" stroke-width="2"/>
+    <path d="M16 9m-4 0a4 4 0 1 1 4 4" fill="none" stroke="#b07a10" stroke-width="2"/>
+  </g>
+  <text class="note en" x="664" y="590">Learning rate 0.001: x shrinks only 0.2% a step</text>
+  <text class="note zh" x="664" y="590">學習率 0.001：每步只縮小 0.2%，要很多步才收斂</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>
