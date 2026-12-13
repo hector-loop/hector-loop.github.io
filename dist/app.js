@@ -19,6 +19,7 @@
     list: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>',
     camera: '<path d="m8 6 1.5-2h5L16 6h4a1 1 0 0 1 1 1v12H3V7a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="3.5"/>',
     expand: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
+    arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
     "education-research": '<path d="m2 9 10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M21 10v6"/>',
     work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12c6 3 12 3 18 0M10 13v3h4v-3"/>',
     volunteering: '<path d="M12 21V11m0 5C5 16 3 12 3 7c5 0 9 2 9 9zm0-5C12 5 16 3 21 3c0 5-3 9-9 9"/>',
@@ -101,9 +102,22 @@
     document.querySelectorAll("[data-layout]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.layout === layout)));
   }
 
+  // The print on the home page's graph paper: the newest article of "Exploring with AI"
+  // (ai-explorations.js lists them newest first), linking to it in its chapter, so each
+  // published article replaces the last. The coastal photograph stands in when there is none.
+  function heroPrint() {
+    const articles = window.fieldnotesAIArticles?.[locale] || [];
+    const article = articles[0];
+    const figure = article?.blocks?.find(block => block.type === "image");
+    if (figure && Object.hasOwn(themes, "education-research")) {
+      return '<a class="hero-print hero-article" href="#chapter/education-research/' + esc(article.id) + '"><span class="tape" aria-hidden="true"></span><img src="' + esc(figure.src) + '" fetchpriority="high" width="1600" height="840" alt=""><span class="hero-article-caption"><span class="hero-article-text"><span class="hero-article-label">' + esc(ui.latestArticle) + ' · ' + esc(article.period) + '</span><span class="hero-article-title">' + esc(article.title) + '</span></span>' + icon("arrow") + '</span></a>';
+    }
+    return '<figure class="hero-print"><span class="tape" aria-hidden="true"></span><button data-enlarge class="hero-photo" aria-label="' + esc(ui.enlarge) + '"><img src="media/evening-sea.jpg" fetchpriority="high" width="2000" height="1500" alt="' + esc(ui.photoAlt) + '"></button><figcaption><span>' + icon("camera") + esc(ui.photoTitle) + '</span><button class="expand-photo" data-enlarge aria-label="' + esc(ui.enlarge) + '">' + icon("expand") + '</button></figcaption></figure>';
+  }
+
   function home() {
     main.className = "";
-    main.innerHTML = '<section class="hero shell" id="overview" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="blue-line"></span>' + esc(ui.tagline) + '</p><h1 id="hero-title">' + esc(ui.heroTitle) + '<br><em>' + esc(ui.heroEmphasis) + '</em></h1><p class="intro">' + esc(ui.intro) + '</p><a href="#collection" class="browse-button">' + icon("grid") + esc(ui.browse) + '</a></div><div class="photo-mount"><div class="graph-paper" aria-hidden="true"></div><figure class="hero-print"><span class="tape" aria-hidden="true"></span><button data-enlarge class="hero-photo" aria-label="' + esc(ui.enlarge) + '"><img src="media/evening-sea.jpg" fetchpriority="high" width="2000" height="1500" alt="' + esc(ui.photoAlt) + '"></button><figcaption><span>' + icon("camera") + esc(ui.photoTitle) + '</span><button class="expand-photo" data-enlarge aria-label="' + esc(ui.enlarge) + '">' + icon("expand") + '</button></figcaption></figure></div></section>' +
+    main.innerHTML = '<section class="hero shell" id="overview" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="blue-line"></span>' + esc(ui.tagline) + '</p><h1 id="hero-title">' + esc(ui.heroTitle) + '<br><em>' + esc(ui.heroEmphasis) + '</em></h1><p class="intro">' + esc(ui.intro) + '</p><a href="#collection" class="browse-button">' + icon("grid") + esc(ui.browse) + '</a></div><div class="photo-mount"><div class="graph-paper" aria-hidden="true"></div>' + heroPrint() + '</div></section>' +
     '<section class="collection framed" id="collection" aria-labelledby="collection-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">' + esc(ui.collectionLabel) + '</p><h2 id="collection-title">' + esc(ui.collectionTitle) + '</h2></div><div class="layout-switch" role="group" aria-label="' + esc(ui.layout) + '">' + ["grid","list"].map(key => '<button class="icon-button" data-layout="' + key + '" title="' + esc(ui[key]) + '" aria-label="' + esc(ui[key]) + '">' + icon(key) + '</button>').join("") + '</div></div><div id="theme-cards"></div></div></section>';
     renderCards();
     atHome = true;

@@ -9,7 +9,7 @@ window.fieldnotesEditions = {
     intro: "Notes on what I’m learning, the work I do, the communities I’m part of, and the moments in between.",
     browse: "Explore the collection", photoTitle: "The coast at dusk",
     photoAlt: "A coconut palm against pink clouds and a pale blue sky, above a calm sea and low coastal shrubs at dusk.",
-    enlarge: "Enlarge coastal photograph", close: "Close", collectionLabel: "Browse by theme",
+    enlarge: "Enlarge coastal photograph", latestArticle: "Exploring with AI", close: "Close", collectionLabel: "Browse by theme",
     collectionTitle: "The collection", layout: "Collection layout", grid: "Grid view", list: "List view",
     restart: "Back to overview",
     contacts: [
