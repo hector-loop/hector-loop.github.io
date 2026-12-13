@@ -23,8 +23,10 @@ window.fieldnotesChapterLabels = {
 // #chapter/<chapter>/<id>, and organizationLink: { href, label } turns the
 // organization line into a link (label is its tooltip), e.g. to such a record.
 // Blocks appear in order: { type: "text", text }, { type: "image", src, alt,
-// caption }, or { type: "youtube", videoId, title, caption, start? }.
-// start is an optional playback offset in seconds. showCaption: false on a
+// caption, width? }, or { type: "youtube", videoId, title, caption, start? }.
+// width is an optional largest display width in CSS pixels, for an image whose
+// own text would otherwise show larger than the page's. start is an optional
+// playback offset in seconds. showCaption: false on a
 // youtube block hides the line under the film (caption and YouTube link).
 // Set showMedia: false on a chapter to hide its "In pictures & film" section,
 // showMediaLabel: false to hide only that section's label, showIntro: false to

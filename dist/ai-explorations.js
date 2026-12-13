@@ -12,7 +12,8 @@ window.fieldnotesAIArticles = {
           "type": "image",
           "src": "media/ai-explorations/2026-12-12.png",
           "alt": "同一段 0.25 秒、小球從左移到右的影片，用四種方式交給 Qwen3.5-27B：首末兩格左右拼成一張圖，正反兩題都答對的比例是 50.3%；同一題分開附兩張圖是 49.8%；每秒取 8 格的影片（0、125、250 毫秒）是 34.5%；每秒取 16 格的影片（每 62.5 毫秒一格）是 36.6%。",
-          "caption": "同一段影片在四種輸入方式下，模型實際看到的畫面，以及正向、反向兩題都答對的比例。依 VideoDelta 預印本表 3(c) 繪製。"
+          "caption": "同一段影片在四種輸入方式下，模型實際看到的畫面，以及正向、反向兩題都答對的比例。依 VideoDelta 預印本表 3(c) 繪製。",
+          "width": 600
         },
         {
           "type": "text",
@@ -59,7 +60,8 @@ window.fieldnotesAIArticles = {
           "type": "image",
           "src": "media/ai-explorations/2026-12-12-en.png",
           "alt": "A ball moves from left to right across a court in 0.25 seconds, shown to Qwen3.5-27B in four ways: the first and last frames joined side by side (both directions correct 50.3% of the time), the two frames as separate images (49.8%), video at 8 frames per second, with frames at 0, 125 and 250 ms (34.5%), and video at 16 frames per second, with a frame every 62.5 ms (36.6%).",
-          "caption": "What the model sees of the same clip in each input format, and how often it answered both the forward and reverse questions correctly. Drawn from Table 3(c) of the VideoDelta preprint."
+          "caption": "What the model sees of the same clip in each input format, and how often it answered both the forward and reverse questions correctly. Drawn from Table 3(c) of the VideoDelta preprint.",
+          "width": 600
         },
         {
           "type": "text",

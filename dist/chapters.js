@@ -186,6 +186,7 @@
       if (block.type === "text") content = element("p", "chapter-text", block.text);
       if (block.type === "image") {
         content = figure(block.src, block.alt, block.caption, "chapter-media");
+        if (content && block.width > 0) content.style.maxWidth = block.width + "px";
         if (content && aside && enlarge) content = enlargeable(content, block, record, labels);
       }
       if (block.type === "youtube") content = video(block, labels);
