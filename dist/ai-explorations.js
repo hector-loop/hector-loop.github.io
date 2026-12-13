@@ -3,6 +3,43 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-13",
+      "tab": "2026-12-13",
+      "period": "2026-12-13",
+      "title": "垃圾信過濾：精確率 vs 召回率",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-13.png",
+          "alt": "垃圾信過濾器的示意圖：過濾器標出 40 封信，其中 30 封是垃圾信、10 封是正常信，另有 20 封垃圾信沒被標出；precision 是 75%，recall 是 60%。",
+          "caption": "標出的信有多少真的是垃圾信（precision），全部的垃圾信又找回了多少（recall）。"
+        },
+        {
+          "type": "text",
+          "text": "1,000 封信裡有 50 封是垃圾，過濾器誤判了 10 封正常信當垃圾，會錯過 20 封真垃圾。該怎麼判斷，是太嚴還是太寬？"
+        },
+        {
+          "type": "text",
+          "text": "精確率問：模型說是的，幾成是真的？就像過濾器標出的信裡，有多少真的是垃圾。召回率問：所有真正的垃圾，有多少被找出來？就像所有真垃圾裡，有多少被系統抓到。兩者衝突，要根據任務決定誰更重要。"
+        },
+        {
+          "type": "text",
+          "text": "假設有 1,000 封信，50 封是垃圾。過濾器標出 40 封，其中 30 封是真的垃圾。精確率是 30÷40=75%，召回率是 30÷50=60%。若誤把正常信當垃圾，會讓使用者煩惱；若漏掉真垃圾，可能造成風險。當系統要推薦內容時，重視精確率；若在產線檢查瑕疵，則必須重視召回率。"
+        }
+      ],
+      "links": [
+        {
+          "label": "scikit-learn 說明文件｜Precision-Recall 範例與名詞定義",
+          "href": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html"
+        },
+        {
+          "label": "最新研究｜Precision--Recall Trade-off on the Inference Level for LLMs in Grammatical Error Correction（arXiv 預印本，2026-10-30）",
+          "href": "https://arxiv.org/abs/2610.41698"
+        }
+      ],
+      "share": "ai/2026-12-13/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-12",
       "tab": "2026-12-12",
       "period": "2026-12-12",
@@ -50,6 +87,43 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-13",
+      "tab": "2026-12-13",
+      "period": "2026-12-13",
+      "title": "Spam Filtering: Precision vs Recall",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-13-en.png",
+          "alt": "A spam filter flags 40 emails: 30 are spam and 10 are normal, while 20 spam emails slip past. Precision is 75% and recall is 60%.",
+          "caption": "How many flagged emails really are spam (precision), and how much of all the spam was caught (recall)."
+        },
+        {
+          "type": "text",
+          "text": "In 1,000 emails, 50 are spam. Filter mislabels 10 normal ones as spam and misses 20 real spam. Is the filter too strict or too loose?"
+        },
+        {
+          "type": "text",
+          "text": "Precision asks: How many of the flagged emails are actually spam? Recall asks: What fraction of real spam is caught? These trade off—choose based on the goal."
+        },
+        {
+          "type": "text",
+          "text": "With 1,000 emails and 50 spam, filter flags 40. Of those, 30 are real spam. Precision: 30÷40=75%. Recall: 30÷50=60%. False positives annoy users; missed spam creates risk. Recommend content? Prioritize precision. Quality control? Prioritize recall."
+        }
+      ],
+      "links": [
+        {
+          "label": "scikit-learn documentation: Precision-Recall example and definitions",
+          "href": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html"
+        },
+        {
+          "label": "Recent research: Precision--Recall Trade-off on the Inference Level for LLMs in Grammatical Error Correction (arXiv preprint, 2026-10-30)",
+          "href": "https://arxiv.org/abs/2610.41698"
+        }
+      ],
+      "share": "ai/2026-12-13/en/"
+    },
     {
       "id": "ai-2026-12-12",
       "tab": "2026-12-12",
