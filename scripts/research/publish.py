@@ -22,7 +22,7 @@ SUFFIX = '''
 
 for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI"]]) {
   window.fieldnotesChapters[locale]["education-research"].groups.unshift({
-    title, fields: {}, linkTabs: true, collapseLines: 10, records: window.fieldnotesAIArticles[locale],
+    title, fields: {}, linkTabs: true, collapseLines: 3, records: window.fieldnotesAIArticles[locale],
   });
 }
 '''
@@ -121,8 +121,8 @@ def store_approved(dist, approved):
             image.write_bytes(figures[locale])
             by_id[locale][identifier] = {
                 "id": identifier, "tab": day, "period": day, "title": copy["title"],
-                "blocks": [*({"type": "text", "text": p} for p in copy["paragraphs"]),
-                           {"type": "image", "src": src, "alt": copy["alt"], "caption": copy["caption"]}],
+                "blocks": [{"type": "image", "src": src, "alt": copy["alt"], "caption": copy["caption"]},
+                           *({"type": "text", "text": p} for p in copy["paragraphs"])],
                 "links": copy["sources"],
             }
         known.add(identifier)

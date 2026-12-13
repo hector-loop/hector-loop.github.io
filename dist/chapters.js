@@ -276,6 +276,8 @@
     const clip = element("div", "read-more-clip");
     const toggle = element("button", "read-more-toggle");
     clip.id = id;
+    // The fade covers the last line or two: less of a short preview.
+    clip.style.setProperty("--read-more-fade", Math.min(3.4, lines / 2) + "em");
     toggle.type = "button";
     toggle.hidden = true;
     toggle.setAttribute("aria-controls", id);

@@ -246,7 +246,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .tabs-panel .chapter-resource{margin:1rem 1rem 0 0}
 /* A long body (group.collapseLines) cut after its first lines, fading out above "Read more" */
 .read-more--closed .read-more-clip{position:relative;max-height:var(--read-more-height);overflow:clip}
-.read-more--closed .read-more-clip::after{content:"";position:absolute;inset:auto 0 0;height:3.4em;background:linear-gradient(#f9f8f200,var(--paper));pointer-events:none}
+.read-more--closed .read-more-clip::after{content:"";position:absolute;inset:auto 0 0;height:var(--read-more-fade,3.4em);background:linear-gradient(#f9f8f200,var(--paper));pointer-events:none}
 .read-more-toggle{display:inline-flex;align-items:center;gap:.5rem;margin-top:.75rem;padding:.35rem 0;border:0;background:transparent;color:var(--blue);font-size:.95rem;font-weight:600;text-underline-offset:.2rem}
 .read-more-toggle:hover{text-decoration:underline}
 .read-more-toggle::after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-.12rem) rotate(45deg)}

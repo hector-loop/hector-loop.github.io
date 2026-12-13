@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>把冰球畫面倒著放，AI 還看得懂嗎？ — Hector’s Loop</title>
-  <meta name="description" content="冰球擦過冰刀的一瞬間，AI 看得出球是靠近還是遠離嗎？VideoDelta 預印本把同一段變化正放、倒放各問一次，兩題都對才得分：Qwen3.5-27B 看首末兩格並排是 50.3%，看每秒 8 格的影片反而只有 34.5%。">
+  <meta name="description" content="冰球擦過球員的冰刀。把重播放慢，很容易認出這是一場冰球比賽。難的是說清楚，在剛才那一瞬間，球和冰刀是越來越近，還是越來越遠。Hector 在 SimplyLive 做過即時慢動作與冰球越位判讀。這兩項工作背後都碰到同一個問題。一套影像系統怎麼證明自己看懂了動作的先後？ 去年在 CVPR 發表的 MotionBench…">
   <link rel="canonical" href="https://hector-loop.github.io/ai/2026-12-12/zh-Hant/">
   <link rel="icon" href="../../../media/signature.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Hector’s Loop">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="把冰球畫面倒著放，AI 還看得懂嗎？">
-  <meta property="og:description" content="冰球擦過冰刀的一瞬間，AI 看得出球是靠近還是遠離嗎？VideoDelta 預印本把同一段變化正放、倒放各問一次，兩題都對才得分：Qwen3.5-27B 看首末兩格並排是 50.3%，看每秒 8 格的影片反而只有 34.5%。">
+  <meta property="og:description" content="冰球擦過球員的冰刀。把重播放慢，很容易認出這是一場冰球比賽。難的是說清楚，在剛才那一瞬間，球和冰刀是越來越近，還是越來越遠。Hector 在 SimplyLive 做過即時慢動作與冰球越位判讀。這兩項工作背後都碰到同一個問題。一套影像系統怎麼證明自己看懂了動作的先後？ 去年在 CVPR 發表的 MotionBench…">
   <meta property="og:url" content="https://hector-loop.github.io/ai/2026-12-12/zh-Hant/">
   <meta property="og:image" content="https://hector-loop.github.io/media/ai-explorations/2026-12-12.png">
   <meta property="og:image:alt" content="Qwen3.5-27B 在 VideoDelta 的成對答對率。首末兩格並排 50.3%，分開給兩張圖 49.8%，每秒 8 格影片 34.5%，每秒 16 格影片 36.6%。">

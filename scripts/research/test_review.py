@@ -90,8 +90,9 @@ class ReviewTests(unittest.TestCase):
             for locale, copy in a["editions"].items():
                 record, = records[locale]
                 self.assertEqual(record["title"], copy["title"])
-                self.assertEqual([p["text"] for p in record["blocks"][:-1]], copy["paragraphs"])
-                figure = record["blocks"][-1]
+                # The illustration comes first, so it shows above the opening lines before "Read more".
+                figure, *paragraphs = record["blocks"]
+                self.assertEqual([p["text"] for p in paragraphs], copy["paragraphs"])
                 self.assertEqual((figure["alt"], figure["caption"]), (copy["alt"], copy["caption"]))
                 self.assertEqual((root / figure["src"]).read_bytes(), pngs[locale])
                 self.assertEqual(record["links"], copy["sources"])
@@ -298,7 +299,7 @@ class ReviewTests(unittest.TestCase):
                     self.assertTrue(picture["alt"].strip() and picture["caption"].strip())
         self.assertTrue(set(draft.PAST_TOPICS.get("2026-12-12", [])) <= {t for c in draft.CONCEPTS for t in c["topics"]})
         guide = draft.writing_guide()
-        for direction in ("最多三行", "以基礎、核心概念為主，最新研究或討論為輔", "生動", "precision 與 recall",
+        for direction in ("最多三行", "閱讀更多", "以基礎、核心概念為主，最新研究或討論為輔", "生動", "precision 與 recall",
                           "AP 與 mAP", "experience 是空字串時"):
             self.assertIn(direction, guide)
 
@@ -313,16 +314,25 @@ class ReviewTests(unittest.TestCase):
         same = lambda command, input, **kwargs: mock.Mock(stdout=input)
         return requests, mock.patch.multiple(draft, request=answer), mock.patch.object(draft.subprocess, "run", same)
 
-    def test_the_writer_keeps_articles_to_three_lines_and_the_facts(self):
+    # A Chinese draft and its translation that pass every check, for precision and recall.
+    ZH = {"title": "垃圾信過濾器：抓得準，還是抓得全？",
+          "hook": "信箱裡的過濾器把一封封信丟進垃圾桶，可是它丟對了嗎？還有多少垃圾信溜進收件匣？這兩個問題，分別叫 precision 與 recall。",
+          "explanation": "precision 問的是：被標成垃圾信的信裡，有多少真的是垃圾信，看的是抓得準不準。recall 問的是：所有真正的垃圾信裡，過濾器找回了多少，看的是抓得全不全。兩者常常此消彼長，要一起看。",
+          "example": "過濾器標出 40 封信，其中 30 封真的是垃圾信，precision 是 75%；信箱裡一共有 50 封垃圾信，找回 30 封，recall 是 60%。漏掉重要信件代價高時，要特別盯著 precision。"}
+    EN = {"title": "Spam filters: precise or thorough?",
+          "hook": "A spam filter tosses email after email into the junk folder. Did it pick the right ones, and how much spam still slipped into the inbox? Those two questions are precision and recall.",
+          "explanation": "Precision asks how many of the emails flagged as spam really are spam: is the filter accurate? Recall asks how much of all the real spam the filter caught: is it thorough? Raising one often lowers the other, so read them together.",
+          "example": "The filter flags 40 emails and 30 really are spam, so precision is 75%. The inbox held 50 spam emails and 30 were caught, so recall is 60%. When losing an important email is costly, watch precision closely."}
+
+    def test_the_writer_opens_in_three_lines_and_keeps_to_the_facts(self):
         concept = draft.CONCEPTS[0]
-        long = {"title": "垃圾信過濾器", "text": "垃圾信" * 50}
-        invented = {"title": "垃圾信過濾器", "text": "過濾器抓到 99% 的垃圾信，看起來很厲害，但 precision 與 recall 要分開看才知道它準不準、全不全。"}
-        zh = {"title": "垃圾信過濾器：抓得準，還是抓得全？",
-              "text": "過濾器標出 40 封信，其中 30 封真的是垃圾信：precision 看標出的準不準，是 75%；recall 看全部 50 封垃圾信找回多少，是 60%。"}
-        chinese = {"title": "垃圾信", "text": "A spam filter flags 40 emails."}
-        en = {"title": "Spam filters: precise or thorough?",
-              "text": "A spam filter flags 40 emails and 30 really are spam, so precision is 75%. Recall asks how many of all 50 spam it caught: 60%."}
-        self.assertLessEqual(draft.width(zh["text"]), draft.TEXT_LIMITS["zh-Hant"])
+        zh, en = self.ZH, self.EN
+        long = dict(zh, hook="垃圾信" * 50)
+        invented = dict(zh, example=zh["example"].replace("40 封信", "99 封信"))
+        chinese = dict(en, hook="一個垃圾信過濾器")
+        for field in draft.PARAGRAPHS:
+            self.assertLessEqual(draft.width(zh[field]), draft.LENGTHS["zh-Hant"][field][1])
+            self.assertLessEqual(len(en[field]), draft.LENGTHS["en"][field][1])
         requests, model, opencc = self.writer(long, invented, zh, chinese, en)
         paper = {"concept": concept["key"], "title": "A preprint", "date": "2026-12-10",
                  "url": "https://arxiv.org/abs/2612.00001", "comments": []}
@@ -331,13 +341,14 @@ class ReviewTests(unittest.TestCase):
         # The writer saw each problem and fixed it; the translator likewise.
         self.assertEqual(len(requests), 5)
         feedback = [r["messages"][-1]["content"] for r in requests[1:]]
-        self.assertIn("請改寫成 60 到 100 字", feedback[0])
+        self.assertIn("hook 目前約 150 字，請改寫成 60 到 100 字", feedback[0])
         self.assertIn("數字 99 不在 facts 裡", feedback[1])
-        self.assertEqual(feedback[3], "Write both fields in English only.")
+        self.assertEqual(feedback[3], "Write all four fields in English only.")
         self.assertNotIn("facts", requests[3]["messages"][1]["content"])
         for locale, draft_copy in (("zh-Hant", zh), ("en", en)):
             copy = article["editions"][locale]
-            self.assertEqual((copy["title"], copy["paragraphs"]), (draft_copy["title"], [draft_copy["text"]]))
+            self.assertEqual(copy["title"], draft_copy["title"])
+            self.assertEqual(copy["paragraphs"], [draft_copy[k] for k in ("hook", "explanation", "example")])
             self.assertEqual((copy["alt"], copy["caption"]), (concept["illustration"][locale]["alt"], concept["illustration"][locale]["caption"]))
             self.assertEqual(figures[locale], draft.illustration(concept["key"], locale))
             self.assertEqual([s["href"] for s in copy["sources"]], [concept["reference"]["href"], paper["url"]])
@@ -346,17 +357,21 @@ class ReviewTests(unittest.TestCase):
     def test_the_writer_checks(self):
         allowed = draft.numbers(" ".join(draft.CONCEPTS[0]["facts"]))
         self.assertTrue({"1000", "50", "40", "30", "75", "60", "66.7"} <= allowed)
-        ok = {"title": "抓得準，還是抓得全？", "text": "過濾器標出 40 封信，其中 30 封真的是垃圾信，precision 是 75%；全部 50 封垃圾信找回 30 封，recall 是 60%。"}
+        ok = self.ZH
         self.assertIsNone(draft.problem_zh(ok, allowed, ""))
-        self.assertIn("Hector", draft.problem_zh(dict(ok, text="Hector 在工研院" + ok["text"][:60]), allowed, ""))
-        self.assertIsNone(draft.problem_zh(dict(ok, text="Hector 在工研院" + ok["text"][:60]), allowed, "工研院"))
+        self.assertIn("Hector", draft.problem_zh(dict(ok, hook="Hector 在工研院" + ok["hook"][:60]), allowed, ""))
+        self.assertIsNone(draft.problem_zh(dict(ok, hook="Hector 在工研院" + ok["hook"][:60]), allowed, "工研院"))
         self.assertIn("繁體中文", draft.problem_zh(dict(ok, title="Precision"), allowed, ""))
         self.assertIn("title 太長", draft.problem_zh(dict(ok, title="抓" * 23), allowed, ""))
-        self.assertIn("數字 1234", draft.problem_zh(dict(ok, text=ok["text"].replace("40", "1,234")), allowed, ""))
-        en = {"title": "Precise or thorough?", "text": "Of 40 flagged emails, 30 are spam: 75% precision."}
+        self.assertIn("數字 1234", draft.problem_zh(dict(ok, example=ok["example"].replace("40", "1,234")), allowed, ""))
+        # Every paragraph is checked, so the article is never just its opening lines.
+        self.assertIn("explanation 目前約 7 字", draft.problem_zh(dict(ok, explanation="兩者要一起看。"), allowed, ""))
+        self.assertIn("example 目前約 150 字", draft.problem_zh(dict(ok, example="垃圾信" * 50), allowed, ""))
+        en = self.EN
         self.assertIsNone(draft.problem_en(en, allowed))
-        self.assertIn("shorten it", draft.problem_en(dict(en, text="x" * 251), allowed))
-        self.assertIn("13", draft.problem_en(dict(en, text="Of 13 flagged emails"), allowed))
+        self.assertIn("shorten it", draft.problem_en(dict(en, hook="x" * 251), allowed))
+        self.assertIn("translate the whole", draft.problem_en(dict(en, example="Precision is 75%."), allowed))
+        self.assertIn("13", draft.problem_en(dict(en, example=en["example"].replace("40", "13")), allowed))
         self.assertEqual(draft.width("AI 的探索"), 4.5)
 
     def test_gmail_label_responses(self):

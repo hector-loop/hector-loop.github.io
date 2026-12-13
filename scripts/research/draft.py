@@ -1,4 +1,4 @@
-"""Choose a core concept and a recent preprint on it, write a three-line draft beside the concept's illustration, then email it."""
+"""Choose a core concept and a recent preprint on it, write a short draft (a three-line opening, then two paragraphs) with the concept's illustration, then email it."""
 import json
 import os
 import re
@@ -34,10 +34,12 @@ RECENCY = (("ti", 183), ("abs", 31))
 ATTEMPTS = 5
 # A concept waits this many days after a related one was written.
 WEEK = 7
-# The article is at most three lines on a desktop page: Chinese counted in full-width characters
-# (half for Latin letters, digits and spaces), English in characters.
-TEXT_LIMITS = {"zh-Hant": 100, "en": 250}
-TITLE_LIMITS = {"zh-Hant": 22, "en": 70}
+# The page shows the illustration and the opening paragraph, at most three lines on a desktop page;
+# "Read more" opens the other two. Lengths: (shortest, longest) of each field, Chinese counted in
+# full-width characters (half for Latin letters, digits and spaces), English in characters.
+PARAGRAPHS = ("hook", "explanation", "example")
+LENGTHS = {"zh-Hant": {"title": (4, 22), "hook": (40, 100), "explanation": (50, 130), "example": (50, 130)},
+           "en": {"title": (10, 70), "hook": (80, 250), "explanation": (120, 330), "example": (120, 330)}}
 WRITER_ATTEMPTS = 4
 
 
@@ -178,14 +180,19 @@ def prepare_selection():
         print("ready=true", file=out)
 
 
-FIELDS = ("title", "text")
-FIELD_GUIDE = """輸出 JSON，兩個欄位都是純文字：
+FIELDS = ("title", *PARAGRAPHS)
+FIELD_GUIDE = """輸出 JSON，四個欄位都是純文字：
 title：12 到 20 字的繁中標題，生動、有畫面，讓人想點開；點出概念本身，可以用提問或比喻。
-text：一段 60 到 100 字的短文，網頁上最多三行。先用一句具體、有畫面的情境或提問開場，再用白話說清楚這個概念，最後用 facts 裡的一個數字例子收尾。"""
-TRANSLATION_GUIDE = """Translate the Traditional Chinese title and text into natural, lively English for the same readers.
+hook：第一段，60 到 100 字。網頁上預設只顯示插圖和這一段（最多三行），讀者按「閱讀更多」才看到後兩段。用一句具體、有畫面的情境或提問開場，點出這個概念要解決的問題，讓人想讀下去。
+explanation：第二段，80 到 120 字。用白話說清楚這個概念是什麼、怎麼運作，回答 questions 中最關鍵的一題。
+example：第三段，80 到 120 字。用 facts 裡的一個數字例子把概念實際算一次或比一次，再用一句話說什麼時候特別要注意它。"""
+TRANSLATION_GUIDE = """Translate the Traditional Chinese title and its three paragraphs (hook, explanation, example) into natural, lively English for the same readers.
 Keep the same claims, numbers, formulas and any mention of Hector's work; add nothing.
-The text must stay short, at most 250 characters, so that it fits in three lines on the page: tighten the wording rather than drop the number example.
-Use the English concept name to get the technical terms right. Return plain text in both fields."""
+The page shows only the hook, in at most three lines, until the reader opens the rest: keep the hook at most 250 characters, and the explanation and the example at most 330 characters each. Tighten the wording rather than drop the number example.
+Use the English concept name to get the technical terms right. Return plain text in all four fields."""
+PURPOSE = {"hook": "一句有畫面的情境或提問開場，點出概念要解決的問題",
+           "explanation": "用白話說清楚概念是什麼、怎麼運作",
+           "example": "用 facts 裡的一個數字例子算一次，再說什麼時候要注意"}
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 HAN = re.compile(r"[一-鿿]")
 
@@ -209,32 +216,40 @@ def numbers(text):
 
 def problem_zh(draft, allowed, experience):
     """Why a Chinese draft cannot be used, for the writer to fix, or None."""
-    title, text = draft["title"], draft["text"]
-    if not HAN.search(title) or not HAN.search(text):
-        return "title 與 text 都要用台灣繁體中文寫。"
-    if width(title) > TITLE_LIMITS["zh-Hant"]:
-        return f"title 太長，請縮短到 {TITLE_LIMITS['zh-Hant']} 字以內。"
-    if not 40 <= width(text) <= TEXT_LIMITS["zh-Hant"]:
-        return (f"text 目前約 {round(width(text))} 字，請改寫成 60 到 {TEXT_LIMITS['zh-Hant']} 字："
-                "一句情境開場、白話說明概念、一個 facts 裡的數字例子。")
-    invented = sorted(numbers(title + " " + text) - allowed)
+    text = " ".join(draft[k] for k in FIELDS)
+    if not all(HAN.search(draft[k]) for k in FIELDS):
+        return "四個欄位都要用台灣繁體中文寫。"
+    lengths = LENGTHS["zh-Hant"]
+    if width(draft["title"]) > lengths["title"][1]:
+        return f"title 太長，請縮短到 {lengths['title'][1]} 字以內。"
+    for field in PARAGRAPHS:
+        shortest, longest = lengths[field]
+        if not shortest <= width(draft[field]) <= longest:
+            target = "60" if field == "hook" else "80"
+            return f"{field} 目前約 {round(width(draft[field]))} 字，請改寫成 {target} 到 {longest} 字：{PURPOSE[field]}。"
+    invented = sorted(numbers(text) - allowed)
     if invented:
         return f"數字 {'、'.join(invented)} 不在 facts 裡。只能用 facts 裡有的數字，請改寫。"
-    if not experience and "Hector" in title + text:
+    if not experience and "Hector" in text:
         return "experience 是空字串，全文不要提到 Hector，請改寫。"
     return None
 
 
 def problem_en(draft, allowed):
     """Why an English draft cannot be used, for the translator to fix, or None."""
-    title, text = draft["title"], draft["text"]
-    if HAN.search(title + text) or not re.search(r"[A-Za-z]", title) or not re.search(r"[A-Za-z]", text):
-        return "Write both fields in English only."
-    if len(title) > TITLE_LIMITS["en"]:
-        return f"The title is too long: keep it under {TITLE_LIMITS['en']} characters."
-    if len(text) > TEXT_LIMITS["en"]:
-        return f"The text is {len(text)} characters: shorten it to at most {TEXT_LIMITS['en']} and keep the number example."
-    invented = sorted(numbers(title + " " + text) - allowed)
+    text = " ".join(draft[k] for k in FIELDS)
+    if HAN.search(text) or not all(re.search(r"[A-Za-z]", draft[k]) for k in FIELDS):
+        return "Write all four fields in English only."
+    lengths = LENGTHS["en"]
+    if len(draft["title"]) > lengths["title"][1]:
+        return f"The title is too long: keep it under {lengths['title'][1]} characters."
+    for field in PARAGRAPHS:
+        shortest, longest = lengths[field]
+        if len(draft[field]) > longest:
+            return f"The {field} is {len(draft[field])} characters: shorten it to at most {longest} and keep every claim and number."
+        if len(draft[field]) < shortest:
+            return f"The {field} is only {len(draft[field])} characters: translate the whole Chinese paragraph, at least {shortest} characters."
+    invented = sorted(numbers(text) - allowed)
     if invented:
         return f"{', '.join(invented)} is not in the Chinese text: keep its numbers exactly and add none."
     return None
@@ -247,7 +262,7 @@ def generate_fields(locale, prompt, context, problem):
                 {"role": "user", "content": json.dumps(context, ensure_ascii=False)}]
     for attempt in range(WRITER_ATTEMPTS):
         payload = {"model": MODEL, "format": schema, "stream": False, "messages": messages,
-                   "options": {"temperature": 0.3 + 0.1 * attempt, "num_ctx": 8192, "num_predict": 800}}
+                   "options": {"temperature": 0.3 + 0.1 * attempt, "num_ctx": 8192, "num_predict": 1400}}
         response = json.loads(request("http://127.0.0.1:11434/api/chat", payload, timeout=1000))
         text = response["message"]["content"]
         if locale == "zh-Hant":
@@ -261,7 +276,8 @@ def generate_fields(locale, prompt, context, problem):
             draft = {k: one_line(draft[k]) for k in FIELDS}
             issue = problem(draft)
         else:
-            issue = "Return JSON with a title and a text field." if locale == "en" else "請只回傳 JSON，包含 title 與 text 兩個欄位。"
+            issue = ("Return JSON with title, hook, explanation and example fields." if locale == "en"
+                     else "請只回傳 JSON，包含 title、hook、explanation、example 四個欄位。")
         if not issue:
             return draft
         print(f"The writer revised the {locale} draft (attempt {attempt + 1} did not pass the checks).")
@@ -277,14 +293,14 @@ def illustration(key, locale):
 def write_article(paper):
     concept = next(c for c in CONCEPTS if c["key"] == paper["concept"])
     experience = EXPERIENCE.get(concept["experience"], "")
-    prompt = ("用台灣繁體中文替 Hector 的「與 AI 的探索」寫一篇可獨立閱讀的極短文，依下列注意事項撰寫。\n\n"
+    prompt = ("用台灣繁體中文替 Hector 的「與 AI 的探索」寫一篇可獨立閱讀的短文，依下列注意事項撰寫。\n\n"
               + writing_guide() + "\n\n" + FIELD_GUIDE)
     context = {"concept": concept["name"]["zh-Hant"], "questions": concept["questions"], "facts": concept["facts"],
                "experience": experience}
     allowed = numbers(" ".join([*concept["facts"], *concept["name"].values(), *concept["questions"], experience]))
     zh = generate_fields("zh-Hant", prompt, context, lambda draft: problem_zh(draft, allowed, experience))
     en = generate_fields("en", TRANSLATION_GUIDE, {"draft": zh, "concept": concept["name"]["en"]},
-                         lambda draft: problem_en(draft, allowed | numbers(zh["title"] + " " + zh["text"])))
+                         lambda draft: problem_en(draft, allowed | numbers(" ".join(zh.values()))))
     article = {"date": TODAY.isoformat(), "editions": {}}
     figures = {}
     for locale, draft in (("zh-Hant", zh), ("en", en)):
@@ -298,7 +314,7 @@ def write_article(paper):
             sources.append({"label": label, "href": paper["forum_url"]})
         picture = concept["illustration"][locale]
         article["editions"][locale] = {
-            "title": draft["title"], "paragraphs": [draft["text"]],
+            "title": draft["title"], "paragraphs": [draft[k] for k in PARAGRAPHS],
             "alt": picture["alt"], "caption": picture["caption"], "sources": sources,
         }
         figures[locale] = illustration(concept["key"], locale)
