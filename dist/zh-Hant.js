@@ -6,7 +6,7 @@ window.fieldnotesEditions["zh-Hant"] = {
   skip: "跳至主要內容", home: "首頁", collection: "主題索引",
   navigation: "主要導覽", languageMenu: "切換語言",
   tagline: "個人作品集", heroTitle: "繞一圈，", heroEmphasis: "再出發",
-  intro: "這裡記下我的學習與工作、和社區夥伴一起參與的事，也收著日常生活裡想留下的片刻。",
+  intro: "這裡記下我的學習與工作及與社群夥伴一起參與的活動，也收著日常生活裡想留下的片刻。",
   browse: "瀏覽主題", photoTitle: "傍晚的海岸",
   photoAlt: "傍晚的海邊，一棵椰子樹襯著粉色的雲和淡藍的天空，樹後是平靜的海面，前景是一片低矮的灌木。",
   enlarge: "放大海岸照片", latestArticle: "與 AI 的探索", close: "關閉", collectionLabel: "依主題瀏覽",
