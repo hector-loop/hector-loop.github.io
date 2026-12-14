@@ -2,7 +2,10 @@
 
 Each article explains one concept from its checked facts, in at most three lines, beside the
 concept's illustration (illustrations/<key>.<locale>.png, drawn from illustrations/src/<key>.svg);
-a recent preprint found by its search terms is listed as further reading. A concept names an
+further reading lists a recent preprint found by its search terms or, for a computer vision
+concept, one of its classic papers. Classics are foundational computer vision papers on the
+concept, in the order they are cited; check each title, authors, venue and link before adding one.
+"by" is the first author's surname and "et al.", or both surnames for two authors. A concept names an
 experience only when it is strongly tied to Hector's published work, and then the writer may
 connect the two; otherwise the article stays a basic one. Facts are the writer's only source for
 numbers and formulas: check every example before adding one.
@@ -80,6 +83,12 @@ CONCEPTS = [
                       "zh-Hant": "COCO 資料集｜物件偵測評估指標說明",
                       "en": "COCO dataset: Detection evaluation metrics"},
         "terms": ["mean average precision", "average precision"],
+        "classics": [
+            {"title": "The PASCAL Visual Object Classes (VOC) Challenge", "by": "Everingham et al.", "venue": "IJCV 2010",
+             "href": "https://doi.org/10.1007/s11263-009-0275-4"},
+            {"title": "Microsoft COCO: Common Objects in Context", "by": "Lin et al.", "venue": "ECCV 2014",
+             "href": "https://arxiv.org/abs/1405.0312"},
+        ],
         "experience": None,
         "topics": ["pr-metrics", "detection", "ranking"],
         "illustration": {
@@ -110,6 +119,14 @@ CONCEPTS = [
                       "zh-Hant": "PyTorch torchvision 文件｜NMS 函式說明",
                       "en": "PyTorch torchvision documentation: the nms operator"},
         "terms": ["non-maximum suppression", "intersection over union"],
+        "classics": [
+            {"title": "Soft-NMS: Improving Object Detection With One Line of Code", "by": "Bodla et al.", "venue": "ICCV 2017",
+             "href": "https://arxiv.org/abs/1704.04503"},
+            {"title": "End-to-End Object Detection with Transformers", "by": "Carion et al.", "venue": "ECCV 2020",
+             "href": "https://arxiv.org/abs/2005.12872"},
+            {"title": "You Only Look Once: Unified, Real-Time Object Detection", "by": "Redmon et al.", "venue": "CVPR 2016",
+             "href": "https://arxiv.org/abs/1506.02640"},
+        ],
         "experience": "itri-detection",
         "topics": ["detection", "overlap"],
         "illustration": {
@@ -164,6 +181,14 @@ CONCEPTS = [
                       "zh-Hant": "Jiang 等人｜Super SloMo（CVPR 2018）",
                       "en": "Jiang et al.: Super SloMo (CVPR 2018)"},
         "terms": ["video frame interpolation", "optical flow"],
+        "classics": [
+            {"title": "Determining Optical Flow", "by": "Horn and Schunck", "venue": "Artificial Intelligence 1981",
+             "href": "https://doi.org/10.1016/0004-3702(81)90024-2"},
+            {"title": "Video Frame Interpolation via Adaptive Separable Convolution", "by": "Niklaus et al.", "venue": "ICCV 2017",
+             "href": "https://arxiv.org/abs/1708.01692"},
+            {"title": "RAFT: Recurrent All-Pairs Field Transforms for Optical Flow", "by": "Teed and Deng", "venue": "ECCV 2020",
+             "href": "https://arxiv.org/abs/2003.12039"},
+        ],
         "experience": "simplylive",
         "topics": ["video", "generation"],
         "illustration": {
@@ -191,6 +216,12 @@ CONCEPTS = [
                       "zh-Hant": "scikit-learn 說明文件｜常見陷阱與資料洩漏",
                       "en": "scikit-learn documentation: Common pitfalls and data leakage"},
         "terms": ["overfitting", "data leakage"],
+        "classics": [
+            {"title": "ImageNet Classification with Deep Convolutional Neural Networks", "by": "Krizhevsky et al.", "venue": "NeurIPS 2012",
+             "href": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"},
+            {"title": "Do ImageNet Classifiers Generalize to ImageNet?", "by": "Recht et al.", "venue": "ICML 2019",
+             "href": "https://arxiv.org/abs/1902.10811"},
+        ],
         "experience": None,
         "topics": ["training"],
         "illustration": {
@@ -216,6 +247,12 @@ CONCEPTS = [
                       "zh-Hant": "Radford 等人｜CLIP：Learning Transferable Visual Models From Natural Language Supervision（2021）",
                       "en": "Radford et al.: Learning Transferable Visual Models From Natural Language Supervision (CLIP, 2021)"},
         "terms": ["contrastive language-image", "contrastive learning"],
+        "classics": [
+            {"title": "A Simple Framework for Contrastive Learning of Visual Representations", "by": "Chen et al.", "venue": "ICML 2020",
+             "href": "https://arxiv.org/abs/2002.05709"},
+            {"title": "Momentum Contrast for Unsupervised Visual Representation Learning", "by": "He et al.", "venue": "CVPR 2020",
+             "href": "https://arxiv.org/abs/1911.05722"},
+        ],
         "experience": "eslite-vlm",
         "topics": ["embeddings"],
         "illustration": {
@@ -241,6 +278,12 @@ CONCEPTS = [
                       "zh-Hant": "PyTorch 文件｜CrossEntropyLoss",
                       "en": "PyTorch documentation: CrossEntropyLoss"},
         "terms": ["cross-entropy loss", "cross-entropy"],
+        "classics": [
+            {"title": "Focal Loss for Dense Object Detection", "by": "Lin et al.", "venue": "ICCV 2017",
+             "href": "https://arxiv.org/abs/1708.02002"},
+            {"title": "Rethinking the Inception Architecture for Computer Vision", "by": "Szegedy et al.", "venue": "CVPR 2016",
+             "href": "https://arxiv.org/abs/1512.00567"},
+        ],
         "experience": None,
         "topics": ["probability", "training"],
         "illustration": {
@@ -266,6 +309,12 @@ CONCEPTS = [
                       "zh-Hant": "Wikipedia｜Word error rate（錯誤率的定義與計算）",
                       "en": "Wikipedia: Word error rate"},
         "terms": ["character error rate", "word error rate", "edit distance"],
+        "classics": [
+            {"title": "An End-to-End Trainable Neural Network for Image-based Sequence Recognition and Its Application to Scene Text Recognition", "by": "Shi et al.", "venue": "TPAMI 2017",
+             "href": "https://arxiv.org/abs/1507.05717"},
+            {"title": "What Is Wrong With Scene Text Recognition Model Comparisons? Dataset and Model Analysis", "by": "Baek et al.", "venue": "ICCV 2019",
+             "href": "https://arxiv.org/abs/1904.01906"},
+        ],
         "experience": "itri-ocr",
         "topics": ["text-metrics"],
         "illustration": {
@@ -342,6 +391,12 @@ CONCEPTS = [
                       "zh-Hant": "Zheng 等人｜Scalable Person Re-identification: A Benchmark（ICCV 2015，Market-1501）",
                       "en": "Zheng et al.: Scalable Person Re-identification: A Benchmark (ICCV 2015, Market-1501)"},
         "terms": ["person re-identification"],
+        "classics": [
+            {"title": "Re-ranking Person Re-identification with k-reciprocal Encoding", "by": "Zhong et al.", "venue": "CVPR 2017",
+             "href": "https://arxiv.org/abs/1701.08398"},
+            {"title": "In Defense of the Triplet Loss for Person Re-Identification", "by": "Hermans et al.", "venue": "arXiv 2017",
+             "href": "https://arxiv.org/abs/1703.07737"},
+        ],
         "experience": "eslite-reid",
         "topics": ["ranking", "people"],
         "illustration": {
@@ -368,6 +423,12 @@ CONCEPTS = [
                       "zh-Hant": "Vaswani 等人｜Attention Is All You Need（2017）",
                       "en": "Vaswani et al.: Attention Is All You Need (2017)"},
         "terms": ["self-attention"],
+        "classics": [
+            {"title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale", "by": "Dosovitskiy et al.", "venue": "ICLR 2021",
+             "href": "https://arxiv.org/abs/2010.11929"},
+            {"title": "Non-local Neural Networks", "by": "Wang et al.", "venue": "CVPR 2018",
+             "href": "https://arxiv.org/abs/1711.07971"},
+        ],
         "experience": None,
         "topics": ["transformers", "language"],
         "illustration": {
@@ -447,6 +508,14 @@ CONCEPTS = [
                       "zh-Hant": "COCO 資料集｜關鍵點偵測的評估方式（OKS）",
                       "en": "COCO dataset: Keypoint evaluation (OKS)"},
         "terms": ["human pose estimation", "keypoint detection"],
+        "classics": [
+            {"title": "DeepPose: Human Pose Estimation via Deep Neural Networks", "by": "Toshev and Szegedy", "venue": "CVPR 2014",
+             "href": "https://arxiv.org/abs/1312.4659"},
+            {"title": "Stacked Hourglass Networks for Human Pose Estimation", "by": "Newell et al.", "venue": "ECCV 2016",
+             "href": "https://arxiv.org/abs/1603.06937"},
+            {"title": "Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields", "by": "Cao et al.", "venue": "CVPR 2017",
+             "href": "https://arxiv.org/abs/1611.08050"},
+        ],
         "experience": None,
         "topics": ["people"],
         "illustration": {
@@ -474,6 +543,12 @@ CONCEPTS = [
                       "zh-Hant": "Wikipedia｜Dice-Sørensen coefficient（Dice 係數）",
                       "en": "Wikipedia: Dice-Sørensen coefficient"},
         "terms": ["lesion segmentation", "medical image segmentation", "Dice coefficient"],
+        "classics": [
+            {"title": "U-Net: Convolutional Networks for Biomedical Image Segmentation", "by": "Ronneberger et al.", "venue": "MICCAI 2015",
+             "href": "https://arxiv.org/abs/1505.04597"},
+            {"title": "V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation", "by": "Milletari et al.", "venue": "3DV 2016",
+             "href": "https://arxiv.org/abs/1606.04797"},
+        ],
         "experience": None,
         "topics": ["overlap", "medical"],
         "illustration": {
@@ -527,6 +602,12 @@ CONCEPTS = [
                       "zh-Hant": "Ho 等人｜Denoising Diffusion Probabilistic Models（NeurIPS 2020）",
                       "en": "Ho et al.: Denoising Diffusion Probabilistic Models (NeurIPS 2020)"},
         "terms": ["diffusion model", "denoising diffusion"],
+        "classics": [
+            {"title": "High-Resolution Image Synthesis with Latent Diffusion Models", "by": "Rombach et al.", "venue": "CVPR 2022",
+             "href": "https://arxiv.org/abs/2112.10752"},
+            {"title": "Diffusion Models Beat GANs on Image Synthesis", "by": "Dhariwal and Nichol", "venue": "NeurIPS 2021",
+             "href": "https://arxiv.org/abs/2105.05233"},
+        ],
         "experience": None,
         "topics": ["generation"],
         "illustration": {
@@ -554,6 +635,12 @@ CONCEPTS = [
                       "zh-Hant": "scikit-learn 說明文件｜矩陣分解與主成分分析（PCA）",
                       "en": "scikit-learn documentation: Decomposing signals in components (PCA)"},
         "terms": ["principal component analysis"],
+        "classics": [
+            {"title": "Eigenfaces for Recognition", "by": "Turk and Pentland", "venue": "Journal of Cognitive Neuroscience 1991",
+             "href": "https://doi.org/10.1162/jocn.1991.3.1.71"},
+            {"title": "Eigenfaces vs. Fisherfaces: Recognition Using Class Specific Linear Projection", "by": "Belhumeur et al.", "venue": "TPAMI 1997",
+             "href": "https://doi.org/10.1109/34.598228"},
+        ],
         "experience": None,
         "topics": ["embeddings"],
         "illustration": {

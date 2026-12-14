@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from email import policy
@@ -271,7 +272,43 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual((paper["concept"], paper["id"]), (second, "2612.00003"))
         self.assertEqual(searches, [("ti", first), ("abs", first), ("ti", second)])
         with self.assertRaises(RuntimeError):
-            self.choose({})
+            self.choose({}, draft.CLASSICS)
+
+    def test_classic_computer_vision_papers_take_turns_with_recent_preprints(self):
+        first, second = draft.CONCEPTS[:2]
+        self.assertFalse(first.get("classics"))
+        classics = [c["href"] for c in second["classics"]]
+        titled = self.feed(("2612.00003", "2026-12-10", "Average precision revisited"))
+        # Once reviews have cited more preprints than classics, a classic on the concept comes first, without searching arXiv.
+        recent = ["https://arxiv.org/abs/2612.00001"]
+        paper, searches = self.choose({("ti", second["key"]): titled}, recent)
+        self.assertEqual((paper["concept"], paper["kind"], paper["url"]), (second["key"], "classic", classics[0]))
+        self.assertEqual((paper["title"], paper["by"], paper["venue"]), tuple(second["classics"][0][k] for k in ("title", "by", "venue")))
+        self.assertNotIn("id", paper)
+        # The concept order still comes first: a concept with no classics keeps its recent preprint.
+        self.assertEqual(searches, [("ti", first["key"]), ("abs", first["key"])])
+        paper, _ = self.choose({("ti", first["key"]): titled}, recent)
+        self.assertEqual((paper["concept"], paper["kind"]), (first["key"], "recent"))
+        # Classics already cited are skipped; an arXiv classic keeps its id for the Hugging Face discussion.
+        paper, _ = self.choose({}, [*recent, "https://arxiv.org/abs/2612.00002", classics[0]])
+        self.assertEqual((paper["url"], paper["id"]), (classics[1], classics[1].rsplit("/", 1)[1]))
+        # Even counts start with a recent preprint, as before classics were added.
+        paper, searches = self.choose({("ti", second["key"]): titled}, [*recent, classics[0]])
+        self.assertEqual((paper["kind"], paper["id"]), ("recent", "2612.00003"))
+        # With no recent preprint on the concept, its classic is used rather than skipping the concept.
+        paper, searches = self.choose({})
+        self.assertEqual((paper["concept"], paper["url"]), (second["key"], classics[0]))
+        self.assertEqual(searches, [("ti", first["key"]), ("abs", first["key"]), ("ti", second["key"]), ("abs", second["key"])])
+        # Further reading names a classic by its authors and venue, in each language.
+        classic = {"kind": "classic", "title": "Eigenfaces for Recognition", "by": "Turk and Pentland",
+                   "venue": "Journal of Cognitive Neuroscience 1991"}
+        self.assertEqual(draft.research_label(classic, "zh-Hant"),
+                         "經典電腦視覺論文｜Eigenfaces for Recognition（Turk 與 Pentland，Journal of Cognitive Neuroscience 1991）")
+        self.assertEqual(draft.research_label(dict(classic, by="Bodla et al.", venue="ICCV 2017"), "en"),
+                         "Classic computer vision paper: Eigenfaces for Recognition (Bodla et al., ICCV 2017)")
+        self.assertIn("（Bodla 等人，", draft.research_label(dict(classic, by="Bodla et al."), "zh-Hant"))
+        self.assertEqual(draft.research_label({"title": "A preprint", "date": "2026-12-10"}, "zh-Hant"),
+                         "最新研究｜A preprint（arXiv 預印本，2026-12-10）")
 
     def test_reviews_record_their_concept(self):
         key = draft.CONCEPTS[3]["key"]
@@ -295,13 +332,22 @@ class ReviewTests(unittest.TestCase):
                 self.assertTrue(concept["experience"] is None or concept["experience"] in draft.EXPERIENCE)
                 self.assertTrue(concept["topics"] and all(isinstance(t, str) and t for t in concept["topics"]))
                 self.assertTrue((draft.ILLUSTRATIONS / "src" / f"{concept['key']}.svg").exists())
+                for classic in concept.get("classics", ()):
+                    href = urlsplit(classic["href"])
+                    self.assertTrue(href.scheme == "https" and href.hostname in ("arxiv.org", "doi.org", "papers.nips.cc"), classic["href"])
+                    self.assertNotEqual(classic["href"], reference["href"])
+                    self.assertTrue(classic["title"].strip() and re.fullmatch(r"\S+( et al\.| and \S+)?", classic["by"]))
+                    # A classic is at least four years old; the venue ends with its year.
+                    self.assertLessEqual(int(classic["venue"][-4:]), draft.TODAY.year - 4, classic["venue"])
                 for locale in ("zh-Hant", "en"):
                     self.assertTrue(draft.illustration(concept["key"], locale).startswith(PNG_SIGNATURE))
                     picture = concept["illustration"][locale]
                     self.assertTrue(picture["alt"].strip() and picture["caption"].strip())
         self.assertTrue(set(draft.PAST_TOPICS.get("2026-12-12", [])) <= {t for c in draft.CONCEPTS for t in c["topics"]})
+        hrefs = [c["href"] for concept in draft.CONCEPTS for c in concept.get("classics", ())]
+        self.assertEqual(len(hrefs), len(draft.CLASSICS))
         guide = draft.writing_guide()
-        for direction in ("最多三行", "閱讀更多", "以基礎、核心概念為主，最新研究或討論為輔", "生動", "precision 與 recall",
+        for direction in ("最多三行", "閱讀更多", "以基礎、核心概念為主，最新研究、經典電腦視覺論文或討論為輔", "生動", "precision 與 recall",
                           "AP 與 mAP", "experience 是空字串時"):
             self.assertIn(direction, guide)
 

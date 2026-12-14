@@ -1,4 +1,4 @@
-"""Choose a core concept and a recent preprint on it, write a short draft (a three-line opening, then two paragraphs) with the concept's illustration, then email it."""
+"""Choose a core concept and a recent preprint or classic computer vision paper on it, write a short draft (a three-line opening, then two paragraphs) with the concept's illustration, then email it."""
 import json
 import os
 import re
@@ -30,6 +30,8 @@ ILLUSTRATIONS = Path(__file__).with_name("illustrations")
 NETWORK_ERRORS = (OSError, TimeoutError, ValueError, ET.ParseError)
 # A preprint titled with the concept may be up to half a year old; one that only mentions it, a month.
 RECENCY = (("ti", 183), ("abs", 31))
+# Classic computer vision papers, which take turns with recent preprints as further reading.
+CLASSICS = {paper["href"] for concept in CONCEPTS for paper in concept.get("classics", ())}
 # Concepts tried in turn when arXiv has no unsent preprint on the next one.
 ATTEMPTS = 5
 # A concept waits this many days after a related one was written.
@@ -128,13 +130,28 @@ def recent_research(concept, used):
             if not re.fullmatch(r"\d{4}\.\d{4,5}", paper_id) or url in used or not summary:
                 continue
             if 0 <= (TODAY - date.fromisoformat(published)).days <= days:
-                return {"id": paper_id, "url": url, "title": one_line(item.findtext(ns + "title")),
+                return {"kind": "recent", "id": paper_id, "url": url, "title": one_line(item.findtext(ns + "title")),
                         "summary": summary, "date": published}
     return None
 
 
+def classic_paper(concept, used):
+    """The concept's first classic computer vision paper that no review has cited."""
+    for classic in concept.get("classics", ()):
+        if classic["href"] not in used:
+            paper = {"kind": "classic", "url": classic["href"], "title": classic["title"], "by": classic["by"],
+                     "venue": classic["venue"]}
+            arxiv = re.fullmatch(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})", classic["href"])
+            if arxiv:
+                paper["id"] = arxiv[1]
+            return paper
+    return None
+
+
 def add_discussion(paper):
-    """Reader comments from Hugging Face Daily Papers, when the preprint was discussed there."""
+    """Reader comments from Hugging Face Daily Papers, when the arXiv paper was discussed there."""
+    if "id" not in paper:
+        return
     forum_url = "https://huggingface.co/papers/" + paper["id"]
     try:
         forum = Discussion()
@@ -146,19 +163,23 @@ def add_discussion(paper):
 
 
 def select_source(used, written):
+    """The next concept with a paper no review has cited. Recent preprints and classic computer vision
+    papers take turns: the kind cited less often so far is tried first, and the other when the
+    concept has none of that kind left."""
+    finders = (classic_paper, recent_research) if len(used & CLASSICS) < len(used - CLASSICS) else (recent_research, classic_paper)
     for concept in concept_order(written)[:ATTEMPTS]:
-        paper = recent_research(concept, used)
+        paper = next(filter(None, (find(concept, used) for find in finders)), None)
         if not paper:
-            print(f"No recent, unsent preprint on {concept['key']}; trying the next concept.")
+            print(f"No recent preprint or classic paper on {concept['key']} is unsent; trying the next concept.")
             continue
         paper.update(concept=concept["key"], comments=[])
         add_discussion(paper)
         last = written.get(concept["key"])
         print(f"Chose {concept['key']} ({f'last written {last}' if last else 'not written before'}), "
-              f"supplemented by {paper['url']} ({paper['date']})"
+              f"supplemented by {paper['url']} ({paper['date'] if paper['kind'] == 'recent' else 'classic, ' + paper['venue']})"
               + (f" and {len(paper['comments'])} reader comments." if paper["comments"] else "."))
         return paper
-    raise RuntimeError("Could not find a recent, previously unsent preprint on the next concepts")
+    raise RuntimeError("Could not find an unsent recent preprint or classic paper on the next concepts")
 
 
 def prepare_selection():
@@ -285,6 +306,17 @@ def generate_fields(locale, prompt, context, problem):
     raise ValueError(f"Writer could not write a usable {locale} edition")
 
 
+def research_label(paper, locale):
+    """How further reading names the paper: a recent preprint with its date, a classic with its authors and venue."""
+    english = locale == "en"
+    if paper.get("kind") == "classic":
+        by = paper["by"] if english else paper["by"].replace(" et al.", " 等人").replace(" and ", " 與 ")
+        return (f"Classic computer vision paper: {paper['title']} ({by}, {paper['venue']})" if english else
+                f"經典電腦視覺論文｜{paper['title']}（{by}，{paper['venue']}）")
+    return (f"Recent research: {paper['title']} (arXiv preprint, {paper['date']})" if english else
+            f"最新研究｜{paper['title']}（arXiv 預印本，{paper['date']}）")
+
+
 def illustration(key, locale):
     """The concept's illustration, drawn in illustrations/src and rendered for each language."""
     return (ILLUSTRATIONS / f"{key}.{locale}.png").read_bytes()
@@ -306,9 +338,8 @@ def write_article(paper):
     for locale, draft in (("zh-Hant", zh), ("en", en)):
         english = locale == "en"
         reference = concept["reference"]
-        research = (f"Recent research: {paper['title']} (arXiv preprint, {paper['date']})" if english else
-                    f"最新研究｜{paper['title']}（arXiv 預印本，{paper['date']}）")
-        sources = [{"label": reference[locale], "href": reference["href"]}, {"label": research, "href": paper["url"]}]
+        sources = [{"label": reference[locale], "href": reference["href"]},
+                   {"label": research_label(paper, locale), "href": paper["url"]}]
         if paper.get("forum_url"):
             label = "Community discussion on Hugging Face Daily Papers" if english else "Hugging Face Daily Papers｜研究社群討論頁"
             sources.append({"label": label, "href": paper["forum_url"]})
