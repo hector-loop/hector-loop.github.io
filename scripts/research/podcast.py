@@ -5,6 +5,7 @@ the two podcasts made for it by hand in NotebookLM, in notebooks titled "HL-AI è
 owner can hear them in the review email's format. Without a day, it takes the newest day that has both.
 A test email can never publish.
 """
+import hashlib
 import json
 import os
 import re
@@ -28,9 +29,29 @@ PRIVATE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w\-./=+]{40,}")
 def notebooklm(*args):
     result = subprocess.run([os.environ.get("NOTEBOOKLM", "notebooklm"), "--quiet", *args], capture_output=True, text=True)
     if result.returncode:
-        print(PRIVATE.sub("<hidden>", "\n".join(result.stderr.strip().splitlines()[-5:])))
+        said = (result.stdout + "\n" + result.stderr).strip().splitlines()
+        print(PRIVATE.sub("<hidden>", "\n".join(said[-8:])))
         raise RuntimeError(f"NotebookLM {' '.join(args[:2])} failed with exit code {result.returncode}")
     return result.stdout
+
+
+def login():
+    """In a workflow: store the master token from the secret, then let NotebookLM mint a session from it."""
+    token = os.environ.pop("NOTEBOOKLM_MASTER_TOKEN_JSON", "")
+    if not token.strip():
+        raise SystemExit("The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not set.")
+    try:
+        fields = ", ".join(sorted(json.loads(token)))
+    except (json.JSONDecodeError, TypeError):
+        raise SystemExit(f"The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not JSON ({len(token)} characters).")
+    # A fingerprint, never the token, to compare the secret with the file it was copied from.
+    print(f"Secret: {len(token.encode())} bytes, sha256 {hashlib.sha256(token.encode()).hexdigest()[:12]}, fields {fields}.")
+    os.umask(0o077)
+    path = Path.home() / ".notebooklm" / "profiles" / "default" / "master_token.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(token)
+    notebooklm("auth", "refresh", "--verify")
+    print("NotebookLM accepted the master token.")
 
 
 def compress(source, target):
@@ -71,6 +92,8 @@ def published(day):
 
 
 def preview(day=None):
+    if "NOTEBOOKLM_MASTER_TOKEN_JSON" in os.environ:
+        login()
     day, notebooks = trial_notebooks(day)
     article, figures = published(day)
     podcasts = {}

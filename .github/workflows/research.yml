@@ -45,17 +45,11 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
-          if [ -z "$NOTEBOOKLM_MASTER_TOKEN_JSON" ]; then echo "The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not set."; exit 1; fi
-          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; }
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; }
           python3 -m venv "$RUNNER_TEMP/notebooklm"
           "$RUNNER_TEMP/notebooklm/bin/pip" install --quiet "notebooklm-py[headless]==0.8.7"
-          export NOTEBOOKLM="$RUNNER_TEMP/notebooklm/bin/notebooklm"
-          (umask 077 && mkdir -p ~/.notebooklm/profiles/default && printf '%s' "$NOTEBOOKLM_MASTER_TOKEN_JSON" > ~/.notebooklm/profiles/default/master_token.json)
-          unset NOTEBOOKLM_MASTER_TOKEN_JSON
-          # The CLI's own messages can name the account, so only the outcome is logged.
-          "$NOTEBOOKLM" --quiet auth refresh --verify >/dev/null 2>&1 || { echo "NotebookLM did not accept the master token."; exit 1; }
-          echo "NotebookLM accepted the master token."
-          python3 scripts/research/podcast.py preview
+          # podcast.py logs in from the secret; the CLI's messages reach the log without the account or tokens.
+          NOTEBOOKLM="$RUNNER_TEMP/notebooklm/bin/notebooklm" python3 scripts/research/podcast.py preview
       - name: Send revised reviews
         if: github.event_name == 'push'
         run: python3 scripts/research/revise.py
