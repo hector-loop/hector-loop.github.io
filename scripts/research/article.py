@@ -55,12 +55,18 @@ def edition_parts(locale, copy):
     return plain, html
 
 
-def make_message(article, figures, test=False, paper=None, concept=None):
+def make_message(article, figures, test=False, paper=None, concept=None, revision=None):
     check_article(article, figures)
     day, editions = article["date"], article["editions"]
     greeting = f"Hector，你好。請審閱 {day} 的繁體中文、英文全文與兩版配圖。"
     guide = "若同意兩個版本一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封信，只寫「同意發佈」。沒有這則回覆，稿件就不會刊登；若想修改或不刊登，不回覆即可。"
     stamp = f"[HL-AI {day}]"
+    kind = "中英文審稿"
+    if revision:
+        # A revised review replaces the day's earlier ones: only a reply to the newest can publish.
+        kind = "中英文審稿（修訂稿）"
+        greeting = f"Hector，你好。這是 {day} 的修訂稿，取代先前寄出的審稿信。請審閱修訂後的繁體中文、英文全文與兩版配圖。"
+        guide = "若同意兩個版本一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封修訂稿，只寫「同意發佈」；回覆先前的審稿信不會刊登。沒有這則回覆，稿件就不會刊登。"
     if test:
         # Without the dated stamp a test is never a review: replies to it cannot publish.
         stamp = "[HL-AI 測試]"
@@ -70,13 +76,16 @@ def make_message(article, figures, test=False, paper=None, concept=None):
     msg = EmailMessage()
     msg["From"] = f"{SENDER_NAME} <{OWNER}>"
     msg["To"] = OWNER
-    msg["Subject"] = f"{stamp} 與 AI 的探索｜中英文審稿｜{editions['zh-Hant']['title']}"
+    msg["Subject"] = f"{stamp} 與 AI 的探索｜{kind}｜{editions['zh-Hant']['title']}"
     msg["Date"] = formatdate(localtime=False)
     msg["Message-ID"] = make_msgid(domain="hector-loop.github.io")
     msg["X-HL-Paper"] = paper or editions["zh-Hant"]["sources"][0]["href"]
     if concept:
         # Read back so that every other concept is written before this one again.
         msg["X-HL-Concept"] = concept
+    if revision:
+        # Read back so that each revision is sent once.
+        msg["X-HL-Revision"] = revision
     msg.set_content("\n\n".join([greeting, *(plain for plain, _ in sections), guide]))
     body = "<hr>".join(html for _, html in sections)
     msg.add_alternative(f'''<html lang="zh-Hant"><body style="color:#243330;font-family:sans-serif;line-height:1.8">

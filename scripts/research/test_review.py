@@ -11,8 +11,10 @@ from urllib.parse import parse_qs, urlsplit
 
 import draft
 import mailbox_review
+import revise
 from article import PNG_SIGNATURE, make_message, reviewed_content
-from mailbox_review import explicit_approval, label_state, originals, reply_shape, review_state, test_history
+from mailbox_review import (explicit_approval, label_state, newest_reviews, originals, reply_shape, review_state,
+                            test_history)
 from publish import FILENAME, PREFIX, SITE, bilingual_ids, records_from, store_approved
 
 
@@ -388,6 +390,41 @@ class ReviewTests(unittest.TestCase):
         reply = EmailMessage()
         reply.set_content("同意發佈\n請先修改圖表\nOn Sat, Hector wrote:\n> 原信\n> 第二行")
         self.assertEqual(reply_shape(reply), "approval text(6) header quote×2")
+
+    def test_a_revised_review_replaces_the_same_paragraph_in_both_editions(self):
+        a = self.article
+        change = {"find": {"zh-Hant": "2 < 3", "en": "less than"}, "text": {"zh-Hant": "2 小於 3", "en": "Two is smaller than three."}}
+        revised = revise.revised(a, [change])
+        self.assertEqual(revised["editions"]["zh-Hant"]["paragraphs"], ["中文段落", "2 小於 3"])
+        self.assertEqual(revised["editions"]["en"]["paragraphs"], ["An English paragraph.", "Two is smaller than three."])
+        self.assertEqual(a["editions"]["zh-Hant"]["paragraphs"][1], "2 < 3")
+        for find in ({"zh-Hant": "不存在", "en": "less than"}, {"zh-Hant": "", "en": "paragraph"},
+                     {"zh-Hant": "2 < 3", "en": "English"}):
+            with self.subTest(find=find), self.assertRaises(ValueError):
+                revise.revised(a, [dict(change, find=find)])
+        sent = BytesParser(policy=policy.default).parsebytes(
+            make_message(revised, self.figures, paper="https://arxiv.org/abs/2612.00001", revision="abc123").as_bytes())
+        self.assertIn("（修訂稿）", str(sent["Subject"]))
+        self.assertEqual(str(sent["X-HL-Revision"]), "abc123")
+        self.assertIn(str(sent["Message-ID"]), originals([(b"1", sent)]))
+        self.assertEqual(reviewed_content(sent, a["date"]), (revised, self.figures))
+        # Every revision file is named after its day and changes paragraphs it can find.
+        for revision, _ in revise.pending(set()):
+            with self.subTest(day=revision["date"]):
+                self.assertTrue(revision["changes"])
+                for change in revision["changes"]:
+                    self.assertTrue(all(change["find"][locale] and change["text"][locale].strip() for locale in ("zh-Hant", "en")))
+
+    def test_only_the_newest_review_of_a_day_can_be_approved(self):
+        def sent(day):
+            msg = EmailMessage()
+            msg["Subject"] = f"[HL-AI {day}] 與 AI 的探索"
+            msg["Message-ID"] = f"<{day}-{id(msg)}@example.org>"
+            return msg
+        first, revised, other = sent("2020-01-02"), sent("2020-01-02"), sent("2020-01-03")
+        # Gmail UIDs grow with each message, and compare as numbers.
+        drafts = originals([(b"9", first), (b"12", revised), (b"10", other)])
+        self.assertEqual(newest_reviews(drafts), {str(revised["Message-ID"]), str(other["Message-ID"])})
 
     def test_incomplete_bilingual_mail_fails_before_publication(self):
         msg = make_message(self.article, self.figures)

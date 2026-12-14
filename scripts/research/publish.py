@@ -9,7 +9,8 @@ from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
 from article import LOCALES, check_article, reviewed_content
-from mailbox_review import explicit_approval, full_message, originals, reply_shape, review_headers, sent_mail
+from mailbox_review import (explicit_approval, full_message, newest_reviews, originals, reply_shape, review_headers,
+                            sent_mail)
 
 # Replies to recently published days are still read, so the run log confirms how they were understood.
 AUDIT_DAYS = 7
@@ -164,8 +165,10 @@ def main():
     with sent_mail() as mail:
         headers = review_headers(mail)
         drafts = originals(headers)
+        current = newest_reviews(drafts)
         for uid, msg in headers:
-            parent = drafts.get(str(msg["In-Reply-To"] or "").strip())
+            answered = str(msg["In-Reply-To"] or "").strip()
+            parent = drafts.get(answered)
             if not parent:
                 continue
             original, day, _ = parent
@@ -178,6 +181,9 @@ def main():
                 continue
             if published:
                 print(f"{day}: approved and already published.")
+                continue
+            if answered not in current:
+                print(f"{day}: the approval answers a review that a revised one replaced, so nothing is published.")
                 continue
             article, figures = reviewed_content(full_message(mail, original), day)
             if "en" not in article["editions"]:

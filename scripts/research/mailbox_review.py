@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 from article import OWNER, SENDER_NAME, reviewed_content
 
 STAMP = re.compile(r"^\[HL-AI (\d{4}-\d{2}-\d{2})\] ")
-HEADERS = "SUBJECT FROM TO DATE MESSAGE-ID IN-REPLY-TO X-HL-PAPER X-HL-CONCEPT"
+HEADERS = "SUBJECT FROM TO DATE MESSAGE-ID IN-REPLY-TO X-HL-PAPER X-HL-CONCEPT X-HL-REVISION"
 TEST_STAMP = "[HL-AI 測試] "
 APPROVAL = re.compile(r"(?P<emphasis>\*{0,3}|_{1,3})同意發[佈布](?P=emphasis)")
 ATTRIBUTION_ENDS = ("寫道：", "寫道:", "wrote:", "提到：")
@@ -98,6 +98,15 @@ def originals(headers):
         if match and msg["Message-ID"] and not msg["In-Reply-To"]:
             found[str(msg["Message-ID"]).strip()] = (uid, match[1], msg)
     return found
+
+
+def newest_reviews(drafts):
+    """The Message-ID of each day's newest review: a revised review replaces the ones sent before it that day."""
+    newest = {}
+    for message_id, (uid, day, _) in drafts.items():
+        if day not in newest or int(uid) > int(drafts[newest[day]][0]):
+            newest[day] = message_id
+    return set(newest.values())
 
 
 def latest(days, key, day):

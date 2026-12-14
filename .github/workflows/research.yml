@@ -37,6 +37,12 @@ jobs:
           persist-credentials: false
       - name: Verify the approval boundary and publication format
         run: python3 scripts/research/test_review.py
+      - name: Send revised reviews
+        if: github.event_name == 'push'
+        run: python3 scripts/research/revise.py
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       - name: Check for approved replies in preview
         if: github.event_name == 'push' || inputs.task == 'preview'
         run: python3 scripts/research/publish.py
