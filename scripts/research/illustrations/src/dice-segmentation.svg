@@ -15,9 +15,8 @@
   <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
 
   <!-- Eyebrow and concept name -->
-  <rect x="60" y="62" width="32" height="3" fill="var(--blue)"/>
-  <text class="eyebrow en" x="104" y="71">EXPLORING WITH AI</text>
-  <text class="eyebrow zh" x="104" y="72">與 AI 的探索</text>
+  <text class="eyebrow en" x="60" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="60" y="72">與 AI 的探索</text>
   <text class="title en" x="58" y="138">Image segmentation and the Dice coefficient</text>
   <text class="title zh" x="58" y="134">影像分割與 Dice 係數</text>
 
