@@ -55,7 +55,7 @@ def edition_parts(locale, copy):
     return plain, html
 
 
-def make_message(article, figures, test=False, paper=None, concept=None, revision=None):
+def make_message(article, figures, test=False, paper=None, concept=None, revision=None, audio=None):
     check_article(article, figures)
     day, editions = article["date"], article["editions"]
     greeting = f"Hector，你好。請審閱 {day} 的繁體中文、英文全文與兩版配圖。"
@@ -72,6 +72,11 @@ def make_message(article, figures, test=False, paper=None, concept=None, revisio
         stamp = "[HL-AI 測試]"
         greeting = f"Hector，你好。這是一封測試信，內容與格式和每天的審稿信相同（{day} 的繁體中文、英文全文與兩版配圖）。"
         guide = "這封是測試信，回覆它不會刊登任何內容。正式審稿信的主旨以「[HL-AI 日期]」開頭，回覆「同意發佈」才會刊登。"
+    if audio:
+        # audio: {locale: (m4a bytes, seconds)}, attached so the owner can listen before replying.
+        listing = "、".join(f"{'繁體中文' if locale == 'zh-Hant' else '英文'}版 {seconds // 60} 分 {seconds % 60:02d} 秒"
+                           for locale, (_, seconds) in audio.items())
+        greeting += f"兩集 podcast 在附件：{listing}。"
     sections = [edition_parts(locale, editions[locale]) for locale in LOCALES]
     msg = EmailMessage()
     msg["From"] = f"{SENDER_NAME} <{OWNER}>"
@@ -94,6 +99,8 @@ def make_message(article, figures, test=False, paper=None, concept=None, revisio
     for locale in LOCALES:
         related.add_related(figures[locale], maintype="image", subtype="png", cid=f"<{FIGURE_IDS[locale]}>",
                             disposition="inline", filename=f"ai-{day}-{locale}.png")
+    for locale, (data, _) in (audio or {}).items():
+        msg.add_attachment(data, maintype="audio", subtype="mp4", filename=f"ai-{day}-{locale}.m4a")
     return msg
 
 

@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import draft
 import mailbox_review
+import podcast
 import revise
 from article import PNG_SIGNATURE, make_message, reviewed_content
 from mailbox_review import (explicit_approval, label_state, newest_reviews, originals, reply_shape, review_state,
@@ -460,6 +461,19 @@ class ReviewTests(unittest.TestCase):
                 self.assertTrue(revision["changes"])
                 for change in revision["changes"]:
                     self.assertTrue(all(change["find"][locale] and change["text"][locale].strip() for locale in ("zh-Hant", "en")))
+
+    def test_podcasts_ride_along_without_changing_the_reviewed_article(self):
+        audio = {"zh-Hant": (b"zh-audio", 1504), "en": (b"en-audio", 1435)}
+        sent = BytesParser(policy=policy.default).parsebytes(
+            make_message(self.article, self.figures, test=True, audio=audio).as_bytes())
+        self.assertEqual(reviewed_content(sent, self.article["date"]), (self.article, self.figures))
+        attached = {part.get_filename(): (part.get_content_type(), part.get_payload(decode=True)) for part in sent.iter_attachments()}
+        self.assertEqual(attached, {"ai-2020-01-02-zh-Hant.m4a": ("audio/mp4", b"zh-audio"),
+                                    "ai-2020-01-02-en.m4a": ("audio/mp4", b"en-audio")})
+        self.assertIn("繁體中文版 25 分 04 秒、英文版 23 分 55 秒", sent.get_body(preferencelist=("plain",)).get_content())
+        # Messages from NotebookLM reach the public run log only without the account or token-like strings.
+        self.assertEqual(podcast.PRIVATE.sub("<hidden>", "signed in as someone@gmail.com with " + "x" * 48),
+                         "signed in as <hidden> with <hidden>")
 
     def test_only_the_newest_review_of_a_day_can_be_approved(self):
         def sent(day):

@@ -37,6 +37,25 @@ jobs:
           persist-credentials: false
       - name: Verify the approval boundary and publication format
         run: python3 scripts/research/test_review.py
+      - name: Send a podcast preview
+        # A push whose message has [podcast preview] mails a test email with the trial podcasts attached.
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[podcast preview]')
+        env:
+          NOTEBOOKLM_MASTER_TOKEN_JSON: ${{ secrets.NOTEBOOKLM_MASTER_TOKEN_JSON }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          if [ -z "$NOTEBOOKLM_MASTER_TOKEN_JSON" ]; then echo "The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not set."; exit 1; fi
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg; }
+          python3 -m venv "$RUNNER_TEMP/notebooklm"
+          "$RUNNER_TEMP/notebooklm/bin/pip" install --quiet "notebooklm-py[headless]==0.8.7"
+          export NOTEBOOKLM="$RUNNER_TEMP/notebooklm/bin/notebooklm"
+          (umask 077 && mkdir -p ~/.notebooklm/profiles/default && printf '%s' "$NOTEBOOKLM_MASTER_TOKEN_JSON" > ~/.notebooklm/profiles/default/master_token.json)
+          unset NOTEBOOKLM_MASTER_TOKEN_JSON
+          # The CLI's own messages can name the account, so only the outcome is logged.
+          "$NOTEBOOKLM" --quiet auth refresh --verify >/dev/null 2>&1 || { echo "NotebookLM did not accept the master token."; exit 1; }
+          echo "NotebookLM accepted the master token."
+          python3 scripts/research/podcast.py preview
       - name: Send revised reviews
         if: github.event_name == 'push'
         run: python3 scripts/research/revise.py

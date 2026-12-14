@@ -34,4 +34,4 @@ In the repository's Settings → Pages, set Source to "GitHub Actions" once.
 
 審稿信的文字需要修正時，在 `scripts/research/revisions/<日期>.json` 寫下要換掉的段落：`find` 是中文段落裡的一段文字，以及英文同一段裡的一段文字；`text` 是兩種語言的新段落。推送後，排程會從寄件備份取出撰稿模型當天寄出的原稿，換掉這些段落，寄出主旨標有「修訂稿」的審稿信。每個修訂檔只寄一次，當天的文章已刊登就不再寄。同一天寄出多封審稿信時，只有回覆最新的那封才會刊登。
 
-可在 GitHub Actions 手動執行 `preview` 驗證選題、撰稿、配圖與郵件格式，`test` 寄一封內容完整、但主旨為「[HL-AI 測試]」且回覆不會刊登的測試信，`draft` 寄出當日稿件，或 `approvals` 處理核准信。推送的 commit 訊息含 `[test email]` 時，也會寄出測試信。每封測試信會避開之前測試信用過的論文，並依正式審稿信與測試信寫過的概念，選下一個概念；測試信不影響正式審稿信的選題。排程沿用現有的 `GMAIL_USER` 與 `GMAIL_APP_PASSWORD`。
+可在 GitHub Actions 手動執行 `preview` 驗證選題、撰稿、配圖與郵件格式，`test` 寄一封內容完整、但主旨為「[HL-AI 測試]」且回覆不會刊登的測試信，`draft` 寄出當日稿件，或 `approvals` 處理核准信。推送的 commit 訊息含 `[test email]` 時，也會寄出測試信。含 `[podcast preview]` 時，會從 NotebookLM 下載手動試做的 podcast（筆記本標題為「HL-AI 試做 <日期> <語言>」），壓縮成 32 kbps 單聲道，寄出附上中英兩集的測試信；登入 NotebookLM 用的是 `NOTEBOOKLM_MASTER_TOKEN_JSON` secret。每封測試信會避開之前測試信用過的論文，並依正式審稿信與測試信寫過的概念，選下一個概念；測試信不影響正式審稿信的選題。排程沿用現有的 `GMAIL_USER` 與 `GMAIL_APP_PASSWORD`。
