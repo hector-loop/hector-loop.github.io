@@ -2,7 +2,8 @@
 
 Each file in revisions/ is named after the day it corrects. Every change finds the one Chinese paragraph that
 contains its Chinese text, checks that the English paragraph in the same place contains its English text, and
-replaces both with the new paragraphs. Each revision file is sent once, while its day is not yet published.
+replaces both with the new paragraphs. Each revision file is sent once, while its day is not yet published, with
+podcasts made again from the corrected text (or a note that NotebookLM made none).
 """
 import hashlib
 import json
@@ -10,9 +11,10 @@ from email import policy
 from email.parser import BytesParser
 from pathlib import Path
 
-from article import LOCALES, make_message, reviewed_content
+from article import LOCALES, make_message, reviewed_content, reviewed_podcasts
 from draft import deliver
 from mailbox_review import full_message, originals, review_headers, sent_mail
+from podcast import make_podcasts
 from publish import FILENAME, ROOT, bilingual_ids, records_from
 
 REVISIONS = Path(__file__).with_name("revisions")
@@ -57,7 +59,7 @@ def main():
     if not waiting:
         print("No revision is waiting to be sent.")
         return
-    messages = []
+    corrected = []
     with sent_mail() as mail:
         headers = review_headers(mail)
         sent = {str(msg["X-HL-Revision"] or "").strip() for _, msg in headers}
@@ -73,14 +75,18 @@ def main():
                 raise ValueError(f"{day}: there is no review email to revise")
             _, uid, base = max(written)
             article, figures = reviewed_content(full_message(mail, uid), day)
-            article = revised(article, revision["changes"])
-            message = make_message(article, figures, paper=str(base["X-HL-Paper"] or "").strip() or None,
-                                   concept=str(base["X-HL-Concept"] or "").strip() or None, revision=identifier)
-            parsed = BytesParser(policy=policy.default).parsebytes(message.as_bytes())
-            if reviewed_content(parsed, day) != (article, figures):
-                raise ValueError("The revised review email did not preserve both editions and both images")
-            messages.append((day, message))
-    for day, message in messages:
+            corrected.append((revised(article, revision["changes"]), figures, base, identifier))
+    # NotebookLM takes minutes, so the podcasts are made after the mailbox is closed.
+    for article, figures, base, identifier in corrected:
+        day = article["date"]
+        audio = make_podcasts(article)
+        message = make_message(article, figures, paper=str(base["X-HL-Paper"] or "").strip() or None,
+                               concept=str(base["X-HL-Concept"] or "").strip() or None, revision=identifier,
+                               audio=audio, audio_missing=not audio)
+        parsed = BytesParser(policy=policy.default).parsebytes(message.as_bytes())
+        if (reviewed_content(parsed, day) != (article, figures)
+                or reviewed_podcasts(parsed, day) != {locale: data for locale, (data, _) in (audio or {}).items()}):
+            raise ValueError("The revised review email did not preserve both editions, both images and the podcasts")
         deliver(message, f"revised {day} review")
 
 

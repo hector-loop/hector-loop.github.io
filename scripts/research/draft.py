@@ -16,10 +16,11 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-from article import make_message, reviewed_content
+from article import make_message, reviewed_content, reviewed_podcasts
 from concepts import CONCEPTS, EXPERIENCE, PAST_TOPICS
 from mailbox_review import (credentials, deliver_to_inbox, inbox_report, originals, review_headers,
                             review_state, sent_mail, test_history)
+from podcast import ARTICLE, saved
 
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 TODAY = datetime.now(ZoneInfo("Asia/Taipei")).date()
@@ -363,13 +364,34 @@ def write():
     if saved != article or pictures != figures:
         raise ValueError("Review email did not preserve both editions and both images")
     (TMP / "hl-review.eml").write_bytes(contents)
+    # podcast.py make reads the article from here.
+    ARTICLE.write_text(json.dumps(article, ensure_ascii=False))
     print("Chinese and English text, sources and both illustrations verified in the review email.")
+
+
+def with_podcasts(message):
+    """The review email again, with both podcasts that podcast.py made attached, or a note that there are none."""
+    from email import policy
+    from email.parser import BytesParser
+    day = json.loads(ARTICLE.read_text())["date"]
+    article, figures = reviewed_content(message, day)
+    audio = saved()
+    rebuilt = make_message(article, figures, test=os.environ.get("TEST") == "true", paper=str(message["X-HL-Paper"]).strip(),
+                           concept=str(message["X-HL-Concept"] or "").strip() or None, audio=audio, audio_missing=not audio)
+    parsed = BytesParser(policy=policy.default).parsebytes(rebuilt.as_bytes())
+    if (reviewed_content(parsed, day) != (article, figures)
+            or reviewed_podcasts(parsed, day) != {locale: data for locale, (data, _) in (audio or {}).items()}):
+        raise ValueError("Review email did not preserve both editions, both images and the podcasts")
+    print("Both podcasts are attached to the review email." if audio else "The review email says it has no podcasts.")
+    return parsed
 
 
 def send():
     from email import policy
     from email.parser import BytesParser
     message = BytesParser(policy=policy.default).parsebytes((TMP / "hl-review.eml").read_bytes())
+    if os.environ.get("PODCASTS") == "true":
+        message = with_podcasts(message)
     if os.environ.get("TEST") == "true":
         deliver(message, "test")
         return

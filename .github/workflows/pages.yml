@@ -24,6 +24,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      - name: Add the podcasts the articles play
+        # Podcasts are kept in the "podcasts" release, not in git (scripts/research/publish.py).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          names=$(grep -o '"media/podcasts/[^"]*\.m4a"' dist/ai-explorations.js | tr -d '"' | sed 's|.*/||' | sort -u || true)
+          [ -n "$names" ] || exit 0
+          patterns=()
+          for name in $names; do patterns+=(--pattern "$name"); done
+          gh release download podcasts --repo "$GITHUB_REPOSITORY" --dir dist/media/podcasts --clobber "${patterns[@]}"
+          for name in $names; do
+            [ -s "dist/media/podcasts/$name" ] || { echo "::error::The podcasts release has no $name"; exit 1; }
+          done
+          echo "Added $(wc -w <<<"$names") podcasts."
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

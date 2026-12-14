@@ -1,9 +1,10 @@
-"""NotebookLM podcasts for 與 AI 的探索: fetch them, compress them, and mail them with their article.
+"""NotebookLM podcasts for 與 AI 的探索: a short deep dive for each language edition, made from the article and every
+link it cites, compressed for speech, and attached to the review email.
 
-So far only a preview exists. `podcast.py preview [day]` mails a test email with a published day's article and
-the two podcasts made for it by hand in NotebookLM, in notebooks titled "HL-AI 試做 <day> <locale>", so the
-owner can hear them in the review email's format. Without a day, it takes the newest day that has both.
-A test email can never publish.
+`podcast.py make` runs in the daily draft job after `draft.py write`. It saves both podcasts beside the drafted
+article, or nothing when NotebookLM cannot make both; `draft.py send` then attaches them, or says in the email that
+there are none. A revised review makes its own (revise.py). One 同意發佈 reply publishes the article with its
+podcasts, and the site plays each above its edition.
 """
 import hashlib
 import json
@@ -12,16 +13,27 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from article import LOCALES, make_message
-from draft import deliver
-from publish import FILENAME, ROOT, records_from
+from article import LOCALES
 
-# Speech stays clear in mono AAC at 32 kbps: about 6 MB for 25 minutes. Sixty days of two podcasts then fit in
-# GitHub Pages' 1 GB, and both podcasts fit in one review email.
+TMP = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
+ARTICLE = TMP / "hl-article.json"
+DURATIONS = TMP / "hl-podcasts.json"
+# Speech stays clear in mono AAC at 32 kbps, about 0.24 MB a minute: sixty days of podcasts fit in GitHub Pages'
+# 1 GB, and both podcasts fit in one review email.
 BITRATE = "32k"
-TRIAL = re.compile(r"HL-AI 試做 (\d{4}-\d{2}-\d{2}) (\S+)")
+LANGUAGES = {"zh-Hant": "zh_Hant", "en": "en"}
+# The owner's choice after the trial, whose deep dive drifted from the concept to the cited preprint.
+INSTRUCTIONS = {
+    "zh-Hant": "以這篇文章介紹的概念為主軸，用台灣慣用的說法與用語。延伸閱讀裡的論文只當背景：簡短說它在做什麼、和這個概念有什麼關係就好，不要展開論文的細節。",
+    "en": "Center the conversation on the concept the article explains. Treat the papers in its further reading as "
+          "background only: say briefly what each does and how it relates to the concept, without going into its details.",
+}
+FIGURE = {"zh-Hant": "圖說", "en": "Figure"}
+SOURCE_SECONDS = 300
+AUDIO_SECONDS = 1500
 # NotebookLM's messages can name the Google account or carry token-like strings; the run log is public.
 PRIVATE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w\-./=+]{40,}")
 
@@ -35,17 +47,22 @@ def notebooklm(*args):
     return result.stdout
 
 
+def answer(output):
+    """The JSON object a --json command printed."""
+    return json.loads(output[output.index("{"):])
+
+
 def login():
     """In a workflow: store the master token from the secret, then let NotebookLM mint a session from it."""
     token = os.environ.pop("NOTEBOOKLM_MASTER_TOKEN_JSON", "")
     if not token.strip():
-        raise SystemExit("The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not set.")
+        raise RuntimeError("The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not set.")
     try:
         fields = ", ".join(sorted(json.loads(token)))
     except (json.JSONDecodeError, TypeError):
         hint = (" It holds the copy command itself: run the command in Terminal and paste what it copied."
                 if token.lstrip().startswith("pbcopy") else "")
-        raise SystemExit(f"The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not JSON ({len(token)} characters).{hint}")
+        raise RuntimeError(f"The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not JSON ({len(token)} characters).{hint}") from None
     # A fingerprint, never the token, to compare the secret with the file it was copied from.
     print(f"Secret: {len(token.encode())} bytes, sha256 {hashlib.sha256(token.encode()).hexdigest()[:12]}, fields {fields}.")
     os.umask(0o077)
@@ -65,50 +82,77 @@ def compress(source, target):
     return Path(target).read_bytes(), round(float(probe.stdout))
 
 
-def trial_notebooks(day=None):
-    """The day and {locale: notebook id} of the trial notebooks, for `day` or else the newest day with both."""
-    days = {}
-    for notebook in json.loads(notebooklm("list", "--json"))["notebooks"]:
-        match = TRIAL.fullmatch(notebook["title"])
-        if match and match[2] in LOCALES:
-            days.setdefault(match[1], {})[match[2]] = notebook["id"]
-    complete = sorted(d for d, found in days.items() if set(found) == set(LOCALES) and (day is None or d == day))
-    if not complete:
-        raise ValueError(f"No trial notebooks in both languages for {day or 'any day'}")
-    return complete[-1], days[complete[-1]]
+def article_text(copy, locale):
+    """The edition as NotebookLM reads it: title, paragraphs and the illustration's caption."""
+    return "\n\n".join([copy["title"], *copy["paragraphs"], f"{FIGURE[locale]}: {copy['caption']}"]) + "\n"
 
 
-def published(day):
-    """A published day's article and illustrations, as the review email carries them."""
-    records = records_from((ROOT / "dist" / FILENAME).read_text())
-    article, figures = {"date": day, "editions": {}}, {}
-    for locale in LOCALES:
-        record = next(r for r in records[locale] if r["id"] == "ai-" + day)
-        image = next(block for block in record["blocks"] if block.get("type") == "image")
-        article["editions"][locale] = {
-            "title": record["title"], "alt": image["alt"], "caption": image["caption"], "sources": record["links"],
-            "paragraphs": [block["text"] for block in record["blocks"] if block.get("type") == "text"],
-        }
-        figures[locale] = (ROOT / "dist" / image["src"]).read_bytes()
-    return article, figures
+def podcast(day, locale, copy, folder):
+    """One edition's podcast as (m4a bytes, seconds). Its notebook is deleted afterwards: an account holds 100."""
+    # The article goes in as a file, so an error message names the file, never the unpublished text.
+    text = folder / f"article-{locale}.txt"
+    text.write_text(article_text(copy, locale))
+    notebook = answer(notebooklm("create", f"HL-AI {day} {locale}", "--json"))["notebook"]["id"]
+    try:
+        ready = []
+        sources = [("file", str(text)), *(("url", source["href"]) for source in copy["sources"])]
+        for index, (kind, source) in enumerate(sources):
+            try:
+                added = answer(notebooklm("source", "add", source, "--type", kind, "-n", notebook, "--json"))["source"]["id"]
+                notebooklm("source", "wait", added, "-n", notebook, "--timeout", str(SOURCE_SECONDS))
+            except (RuntimeError, ValueError, KeyError):
+                if kind == "file":
+                    raise
+                print(f"{locale}: NotebookLM could not read cited link {index}; the podcast goes on without it.")
+                continue
+            ready.append(added)
+        notebooklm("generate", "audio", INSTRUCTIONS[locale], "-n", notebook, *(arg for added in ready for arg in ("-s", added)),
+                   "--format", "deep-dive", "--length", "short", "--language", LANGUAGES[locale],
+                   "--wait", "--timeout", str(AUDIO_SECONDS), "--json")
+        original = folder / f"{locale}-original.m4a"
+        notebooklm("download", "audio", str(original), "-n", notebook, "--force")
+        return compress(original, folder / f"{locale}.m4a")
+    finally:
+        try:
+            notebooklm("delete", "-n", notebook, "-y")
+        except RuntimeError:
+            print(f"{locale}: the notebook could not be deleted; delete it in NotebookLM.")
 
 
-def preview(day=None):
-    if "NOTEBOOKLM_MASTER_TOKEN_JSON" in os.environ:
-        login()
-    day, notebooks = trial_notebooks(day)
-    article, figures = published(day)
-    podcasts = {}
-    with tempfile.TemporaryDirectory() as folder:
-        for locale in LOCALES:
-            original = Path(folder) / f"{locale}-original.m4a"
-            notebooklm("download", "audio", str(original), "-n", notebooks[locale], "--force")
-            podcasts[locale] = compress(original, Path(folder) / f"{locale}.m4a")
-            data, seconds = podcasts[locale]
-            print(f"{day} {locale} podcast: {seconds // 60}:{seconds % 60:02d}, {len(data) / 2**20:.1f} MB at {BITRATE}bps.")
-    paper = next((s["href"] for s in article["editions"]["en"]["sources"] if "arxiv.org/abs/" in s["href"]), None)
-    deliver(make_message(article, figures, test=True, paper=paper, audio=podcasts), "podcast preview")
+def make_podcasts(article):
+    """{locale: (m4a bytes, seconds)} for both editions, or None when NotebookLM could not make both."""
+    try:
+        if "NOTEBOOKLM_MASTER_TOKEN_JSON" in os.environ:
+            login()
+        with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(len(LOCALES)) as pool:
+            jobs = {locale: pool.submit(podcast, article["date"], locale, article["editions"][locale], Path(folder))
+                    for locale in LOCALES}
+            podcasts = {locale: job.result() for locale, job in jobs.items()}
+    except Exception as error:
+        print(PRIVATE.sub("<hidden>", f"No podcasts this time ({type(error).__name__}: {error})."))
+        return None
+    for locale, (data, seconds) in podcasts.items():
+        print(f"{locale} podcast: {seconds // 60}:{seconds % 60:02d}, {len(data) / 2**20:.1f} MB at {BITRATE}bps.")
+    return podcasts
+
+
+def saved():
+    """The podcasts `make` saved for the drafted article, or None when it saved none."""
+    if not DURATIONS.exists():
+        return None
+    durations = json.loads(DURATIONS.read_text())
+    return {locale: ((TMP / f"hl-podcast-{locale}.m4a").read_bytes(), durations[locale]) for locale in LOCALES}
+
+
+def make():
+    podcasts = make_podcasts(json.loads(ARTICLE.read_text()))
+    if not podcasts:
+        return
+    for locale, (data, _) in podcasts.items():
+        (TMP / f"hl-podcast-{locale}.m4a").write_bytes(data)
+    # Written last: saved() reads podcasts only when both were written.
+    DURATIONS.write_text(json.dumps({locale: seconds for locale, (_, seconds) in podcasts.items()}))
 
 
 if __name__ == "__main__":
-    {"preview": preview}[sys.argv[1]](*sys.argv[2:])
+    {"make": make}[sys.argv[1]]()

@@ -11,6 +11,8 @@ SENDER_NAME = "Hector’s Loop"
 LOCALES = ("zh-Hant", "en")
 FIGURE_IDS = {"zh-Hant": "research-figure", "en": "research-figure-en"}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+# An MP4 file opens with its ftyp box: four bytes of length, then "ftyp".
+MP4_BRAND = b"ftyp"
 
 
 def check_article(article, figures, *, legacy=False):
@@ -55,18 +57,23 @@ def edition_parts(locale, copy):
     return plain, html
 
 
-def make_message(article, figures, test=False, paper=None, concept=None, revision=None, audio=None):
+def make_message(article, figures, test=False, paper=None, concept=None, revision=None, audio=None, audio_missing=False):
+    """The review email. audio: {locale: (m4a bytes, seconds)} for both editions; audio_missing says NotebookLM made none."""
     check_article(article, figures)
+    if audio and set(audio) != set(LOCALES):
+        raise ValueError("A review email carries both podcasts or neither")
     day, editions = article["date"], article["editions"]
+    # One approval publishes everything the email carries.
+    what = "兩個版本（含兩集 podcast）" if audio else "兩個版本"
     greeting = f"Hector，你好。請審閱 {day} 的繁體中文、英文全文與兩版配圖。"
-    guide = "若同意兩個版本一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封信，只寫「同意發佈」。沒有這則回覆，稿件就不會刊登；若想修改或不刊登，不回覆即可。"
+    guide = f"若同意{what}一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封信，只寫「同意發佈」。沒有這則回覆，稿件就不會刊登；若想修改或不刊登，不回覆即可。"
     stamp = f"[HL-AI {day}]"
     kind = "中英文審稿"
     if revision:
         # A revised review replaces the day's earlier ones: only a reply to the newest can publish.
         kind = "中英文審稿（修訂稿）"
         greeting = f"Hector，你好。這是 {day} 的修訂稿，取代先前寄出的審稿信。請審閱修訂後的繁體中文、英文全文與兩版配圖。"
-        guide = "若同意兩個版本一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封修訂稿，只寫「同意發佈」；回覆先前的審稿信不會刊登。沒有這則回覆，稿件就不會刊登。"
+        guide = f"若同意{what}一併刊登在「學歷與研究 → 與 AI 的探索」，請直接回覆這封修訂稿，只寫「同意發佈」；回覆先前的審稿信不會刊登。沒有這則回覆，稿件就不會刊登。"
     if test:
         # Without the dated stamp a test is never a review: replies to it cannot publish.
         stamp = "[HL-AI 測試]"
@@ -77,6 +84,8 @@ def make_message(article, figures, test=False, paper=None, concept=None, revisio
         listing = "、".join(f"{'繁體中文' if locale == 'zh-Hant' else '英文'}版 {seconds // 60} 分 {seconds % 60:02d} 秒"
                            for locale, (_, seconds) in audio.items())
         greeting += f"兩集 podcast 在附件：{listing}。"
+    elif audio_missing:
+        greeting += "這次沒有 podcast：NotebookLM 沒有順利做出兩集，同意發佈後只刊登文字。"
     sections = [edition_parts(locale, editions[locale]) for locale in LOCALES]
     msg = EmailMessage()
     msg["From"] = f"{SENDER_NAME} <{OWNER}>"
@@ -165,3 +174,19 @@ def reviewed_content(message, day):
     figures = {locale: images[cid] for locale, cid in FIGURE_IDS.items() if cid in images}
     check_article(parser.article, figures, legacy=parser.legacy)
     return parser.article, figures
+
+
+def reviewed_podcasts(message, day):
+    """The podcasts a review email carries: {locale: m4a bytes} for both editions, or {} for none."""
+    found = {}
+    for part in message.walk():
+        locale = next((locale for locale in LOCALES if part.get_filename() == f"ai-{day}-{locale}.m4a"), None)
+        if not locale or part.get_content_type() != "audio/mp4":
+            continue
+        data = part.get_payload(decode=True)
+        if locale in found or data[4:8] != MP4_BRAND:
+            raise ValueError(f"Repeated or invalid {locale} podcast in the review message")
+        found[locale] = data
+    if found and set(found) != set(LOCALES):
+        raise ValueError("A review email must carry both podcasts or neither")
+    return found

@@ -3,3 +3,5 @@
 digest-title.txt
 digest-body.txt
 __pycache__/
+# Podcasts live in the "podcasts" release; the deploy adds them (scripts/research/publish.py).
+dist/media/podcasts/

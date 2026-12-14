@@ -211,6 +211,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .chapter-meta-pair dt{font-weight:600}
 .chapter-meta-pair dd{margin:0}
 .chapter-media,.chapter-video{margin-block:1rem}
+.chapter-audio{margin-block:1rem}
+.chapter-audio .chapter-caption{padding:0 .1rem .45rem}
+.chapter-audio audio{display:block;width:100%}
 .chapter-player{width:100%;height:auto;aspect-ratio:16/9;border:0}
 .chapter-resource{display:inline-block;margin:1rem 1rem 0 0}
 /* Wide records (chapter.layout "timeline" or "tabs"): essay on two columns, records full width below */

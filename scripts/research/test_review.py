@@ -14,10 +14,14 @@ import draft
 import mailbox_review
 import podcast
 import revise
-from article import PNG_SIGNATURE, make_message, reviewed_content
+from article import PNG_SIGNATURE, make_message, reviewed_content, reviewed_podcasts
 from mailbox_review import (explicit_approval, label_state, newest_reviews, originals, reply_shape, review_state,
                             test_history)
 from publish import FILENAME, PREFIX, SITE, bilingual_ids, records_from, store_approved
+
+
+# The start of an MP4 file: a 24-byte ftyp box.
+M4A = b"\0\0\0\x18ftypM4A \0\0\0\0M4A isom"
 
 
 class ReviewTests(unittest.TestCase):
@@ -86,8 +90,8 @@ class ReviewTests(unittest.TestCase):
             index.write_text('<script defer src="app.js"></script>')
             self.assertFalse(store_approved(root, []))
             self.assertFalse((root / FILENAME).exists())
-            self.assertEqual(store_approved(root, [(a, pngs)]), {"ai-2020-01-02"})
-            self.assertFalse(store_approved(root, [(a, pngs)]))
+            self.assertEqual(store_approved(root, [(a, pngs, {})]), {"ai-2020-01-02"})
+            self.assertFalse(store_approved(root, [(a, pngs, {})]))
             self.assertEqual(index.read_text().count(FILENAME), 1)
             archive = root / FILENAME
             records = records_from(archive.read_text())
@@ -112,9 +116,9 @@ class ReviewTests(unittest.TestCase):
             # Upgrade the same article from the previously published single-array format.
             archive.write_text(PREFIX + json.dumps(records["zh-Hant"]) + "\n;\n")
             self.assertFalse(bilingual_ids(records_from(archive.read_text())))
-            self.assertTrue(store_approved(root, [(a, pngs)]))
+            self.assertTrue(store_approved(root, [(a, pngs, {})]))
             newer = dict(a, date="2020-01-03")
-            self.assertEqual(store_approved(root, [(newer, pngs)]), {"ai-2020-01-03"})
+            self.assertEqual(store_approved(root, [(newer, pngs, {})]), {"ai-2020-01-03"})
             self.assertIn(".groups.unshift(", archive.read_text())
             for records in records_from(archive.read_text()).values():
                 self.assertEqual([r["id"] for r in records], ["ai-2020-01-03", "ai-2020-01-02"])
@@ -131,7 +135,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(saved[0]["editions"]["zh-Hant"]["sources"][0]["href"], "https://example.org/")
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaises(ValueError):
-                store_approved(Path(temporary), [saved])
+                store_approved(Path(temporary), [(*saved, {})])
             self.assertFalse((Path(temporary) / FILENAME).exists())
 
     def test_only_a_bilingual_review_counts_as_sent_today(self):
@@ -463,17 +467,93 @@ class ReviewTests(unittest.TestCase):
                     self.assertTrue(all(change["find"][locale] and change["text"][locale].strip() for locale in ("zh-Hant", "en")))
 
     def test_podcasts_ride_along_without_changing_the_reviewed_article(self):
-        audio = {"zh-Hant": (b"zh-audio", 1504), "en": (b"en-audio", 1435)}
-        sent = BytesParser(policy=policy.default).parsebytes(
-            make_message(self.article, self.figures, test=True, audio=audio).as_bytes())
-        self.assertEqual(reviewed_content(sent, self.article["date"]), (self.article, self.figures))
-        attached = {part.get_filename(): (part.get_content_type(), part.get_payload(decode=True)) for part in sent.iter_attachments()}
-        self.assertEqual(attached, {"ai-2020-01-02-zh-Hant.m4a": ("audio/mp4", b"zh-audio"),
-                                    "ai-2020-01-02-en.m4a": ("audio/mp4", b"en-audio")})
-        self.assertIn("繁體中文版 25 分 04 秒、英文版 23 分 55 秒", sent.get_body(preferencelist=("plain",)).get_content())
+        day = self.article["date"]
+        audio = {"zh-Hant": (M4A + b"zh", 424), "en": (M4A + b"en", 395)}
+        sent = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, audio=audio).as_bytes())
+        self.assertEqual(reviewed_content(sent, day), (self.article, self.figures))
+        self.assertEqual(reviewed_podcasts(sent, day), {"zh-Hant": M4A + b"zh", "en": M4A + b"en"})
+        attached = {part.get_filename(): part.get_content_type() for part in sent.iter_attachments()}
+        self.assertEqual(attached, {"ai-2020-01-02-zh-Hant.m4a": "audio/mp4", "ai-2020-01-02-en.m4a": "audio/mp4"})
+        plain = sent.get_body(preferencelist=("plain",)).get_content()
+        self.assertIn("繁體中文版 7 分 04 秒、英文版 6 分 35 秒", plain)
+        # One approval publishes the podcasts too, and the email says so.
+        self.assertIn("若同意兩個版本（含兩集 podcast）一併刊登", plain)
+        # Without podcasts, the email says there are none, and carries none.
+        bare = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, audio_missing=True).as_bytes())
+        self.assertIn("這次沒有 podcast", bare.get_body(preferencelist=("plain",)).get_content())
+        self.assertEqual(reviewed_podcasts(bare, day), {})
+        # Both podcasts or neither.
+        with self.assertRaises(ValueError):
+            make_message(self.article, self.figures, audio={"zh-Hant": audio["zh-Hant"]})
+        for part in sent.walk():
+            if part.get_filename() == "ai-2020-01-02-en.m4a":
+                part.set_param("name", "other.m4a")
+                part.set_param("filename", "other.m4a", header="Content-Disposition")
+        with self.assertRaises(ValueError):
+            reviewed_podcasts(sent, day)
         # Messages from NotebookLM reach the public run log only without the account or token-like strings.
         self.assertEqual(podcast.PRIVATE.sub("<hidden>", "signed in as someone@gmail.com with " + "x" * 48),
                          "signed in as <hidden> with <hidden>")
+
+    def test_published_podcasts_play_above_the_article_for_sixty_days(self):
+        a, pngs = self.article, self.figures
+        podcasts = {"zh-Hant": M4A + b"zh", "en": M4A + b"en"}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "index.html").write_text('<script defer src="app.js"></script>')
+            store_approved(root, [(a, pngs, podcasts)], day="2020-01-02")
+            for locale, records in records_from((root / FILENAME).read_text()).items():
+                audio, figure, *paragraphs = records[0]["blocks"]
+                self.assertEqual((audio["type"], figure["type"]), ("audio", "image"))
+                self.assertEqual(audio["src"], f"media/podcasts/2020-01-02-{locale}.m4a")
+                self.assertEqual((root / audio["src"]).read_bytes(), podcasts[locale])
+                self.assertTrue(audio["caption"])
+                self.assertEqual([p["text"] for p in paragraphs], a["editions"][locale]["paragraphs"])
+            # Sixty days on, the article still plays its podcast; a day later it keeps only its text.
+            for day, plays in (("2020-03-02", True), ("2020-03-04", False)):
+                newer = dict(a, date=day)
+                store_approved(root, [(newer, pngs, {})], day=day)
+                for records in records_from((root / FILENAME).read_text()).values():
+                    first = next(r for r in records if r["id"] == "ai-2020-01-02")
+                    self.assertEqual(first["blocks"][0]["type"] == "audio", plays)
+        with tempfile.TemporaryDirectory() as temporary, self.assertRaises(ValueError):
+            store_approved(Path(temporary), [(a, pngs, {"zh-Hant": podcasts["zh-Hant"]})])
+
+    def test_notebooklm_makes_each_podcast_from_the_article_and_its_links(self):
+        calls = []
+
+        def cli(*args):
+            calls.append(args)
+            if args[0] == "create":
+                return '{"notebook": {"id": "nb1"}}'
+            if args[:2] == ("source", "add"):
+                if "arxiv" in args[2]:
+                    raise RuntimeError("NotebookLM source add failed with exit code 1")
+                return '{"source": {"id": "s%d"}}' % len(calls)
+            return "{}"
+        copy = dict(self.article["editions"]["zh-Hant"],
+                    sources=[{"label": "Docs", "href": "https://example.org/docs"}, {"label": "Paper", "href": "https://arxiv.org/abs/2612.00001"}])
+        with tempfile.TemporaryDirectory() as temporary, \
+                mock.patch.object(podcast, "notebooklm", side_effect=cli), \
+                mock.patch.object(podcast, "compress", return_value=(M4A, 424)):
+            self.assertEqual(podcast.podcast("2020-01-02", "zh-Hant", copy, Path(temporary)), (M4A, 424))
+            article = (Path(temporary) / "article-zh-Hant.txt").read_text()
+        self.assertIn(copy["paragraphs"][1], article)
+        # The article is read from a file, so an error names the file, never the unpublished text.
+        self.assertFalse(any(copy["paragraphs"][0] in " ".join(call) for call in calls))
+        generate = next(call for call in calls if call[:2] == ("generate", "audio"))
+        self.assertEqual(generate[2], podcast.INSTRUCTIONS["zh-Hant"])
+        # The link NotebookLM could not read is left out; the others are the podcast's sources.
+        added = [call for call in calls if call[:2] == ("source", "add")]
+        self.assertEqual([call[2].endswith(".txt") or call[2] for call in added], [True, "https://example.org/docs", "https://arxiv.org/abs/2612.00001"])
+        self.assertEqual([generate[i + 1] for i, arg in enumerate(generate) if arg == "-s"], ["s2", "s4"])
+        for option, value in (("--format", "deep-dive"), ("--length", "short"), ("--language", "zh_Hant")):
+            self.assertEqual(generate[generate.index(option) + 1], value)
+        # The notebook is deleted afterwards, even when NotebookLM fails.
+        self.assertEqual(calls[-1], ("delete", "-n", "nb1", "-y"))
+        with mock.patch.object(podcast, "podcast", side_effect=RuntimeError("NotebookLM generate audio failed")), \
+                mock.patch.dict("os.environ", {}, clear=False):
+            self.assertIsNone(podcast.make_podcasts(self.article))
 
     def test_only_the_newest_review_of_a_day_can_be_approved(self):
         def sent(day):

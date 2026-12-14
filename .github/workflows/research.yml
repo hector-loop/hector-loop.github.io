@@ -24,38 +24,37 @@ jobs:
   draft:
     if: github.event_name == 'push' || (github.event_name == 'schedule' && github.event.schedule != '23 * * * *') || (github.event_name == 'workflow_dispatch' && inputs.task != 'approvals')
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 75
     concurrency:
       group: research-draft
       cancel-in-progress: false
     env:
-      # A test sends a full review email that cannot be approved; a push asks for one with [test email] in its message.
-      TEST: ${{ inputs.task == 'test' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[test email]')) }}
+      # A test sends a full review email that cannot be approved; a push asks for one with [test email] in its message,
+      # or [test podcasts] for one with podcasts.
+      TEST: ${{ inputs.task == 'test' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[test email]') || contains(github.event.head_commit.message, '[test podcasts]'))) }}
+      # NotebookLM makes three podcasts a day, so only reviews make them, and a test when it asks.
+      PODCASTS: ${{ (github.event_name == 'schedule' && github.event.schedule != '23 * * * *') || inputs.task == 'draft' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[test podcasts]')) }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Verify the approval boundary and publication format
         run: python3 scripts/research/test_review.py
-      - name: Send a podcast preview
-        # A push whose message has [podcast preview] mails a test email with the trial podcasts attached.
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[podcast preview]')
+      - name: Send revised reviews
+        if: github.event_name == 'push'
         env:
           NOTEBOOKLM_MASTER_TOKEN_JSON: ${{ secrets.NOTEBOOKLM_MASTER_TOKEN_JSON }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
-          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; }
-          python3 -m venv "$RUNNER_TEMP/notebooklm"
-          "$RUNNER_TEMP/notebooklm/bin/pip" install --quiet "notebooklm-py[headless]==0.8.7"
-          # podcast.py logs in from the secret; the CLI's messages reach the log without the account or tokens.
-          NOTEBOOKLM="$RUNNER_TEMP/notebooklm/bin/notebooklm" python3 scripts/research/podcast.py preview
-      - name: Send revised reviews
-        if: github.event_name == 'push'
-        run: python3 scripts/research/revise.py
-        env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # A revised review makes its podcasts again, so NotebookLM is installed while a revision file exists.
+          if compgen -G 'scripts/research/revisions/*.json' >/dev/null; then
+            command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; }
+            python3 -m venv "$RUNNER_TEMP/notebooklm"
+            "$RUNNER_TEMP/notebooklm/bin/pip" install --quiet "notebooklm-py[headless]==0.8.7"
+            export NOTEBOOKLM="$RUNNER_TEMP/notebooklm/bin/notebooklm"
+          fi
+          python3 scripts/research/revise.py
       - name: Check for approved replies in preview
         if: github.event_name == 'push' || inputs.task == 'preview'
         run: python3 scripts/research/publish.py
@@ -90,6 +89,19 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get -qq install -y opencc
           /usr/bin/python3 scripts/research/draft.py write
+      - name: Make the podcasts
+        # Both podcasts or none: whatever NotebookLM does, the review is still sent, and says when it has none.
+        if: steps.selection.outputs.ready == 'true' && env.PODCASTS == 'true'
+        continue-on-error: true
+        timeout-minutes: 35
+        env:
+          NOTEBOOKLM_MASTER_TOKEN_JSON: ${{ secrets.NOTEBOOKLM_MASTER_TOKEN_JSON }}
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; }
+          python3 -m venv "$RUNNER_TEMP/notebooklm"
+          "$RUNNER_TEMP/notebooklm/bin/pip" install --quiet "notebooklm-py[headless]==0.8.7"
+          # podcast.py logs in from the secret; the CLI's messages reach the log without the account or tokens.
+          NOTEBOOKLM="$RUNNER_TEMP/notebooklm/bin/notebooklm" python3 scripts/research/podcast.py make
       - name: Verify delivery or send for review
         if: steps.selection.outputs.ready == 'true'
         run: python3 scripts/research/draft.py send
@@ -120,7 +132,17 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       - name: Save approved articles
         if: steps.approvals.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # Podcasts stay out of git: they go to the "podcasts" release first, and the deploy adds them to the site.
+          shopt -s nullglob
+          podcasts=(dist/media/podcasts/*.m4a)
+          if (( ${#podcasts[@]} )); then
+            gh release view podcasts >/dev/null 2>&1 ||
+              gh release create podcasts --prerelease --title 'Podcasts' --notes 'Podcasts of the AI exploration articles. The site serves those of the last 60 days.'
+            gh release upload podcasts "${podcasts[@]}" --clobber
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- dist/ai-explorations.js dist/index.html dist/media/ai-explorations dist/ai

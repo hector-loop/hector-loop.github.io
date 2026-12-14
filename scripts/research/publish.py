@@ -1,19 +1,26 @@
-"""Add the exact emailed text and image after a direct, explicit owner reply, with a share page for each article."""
+"""Add the exact emailed text, image and podcasts after a direct, explicit owner reply, with a share page for each article."""
 import json
 import os
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from html import escape
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
-from article import LOCALES, check_article, reviewed_content
+from article import LOCALES, check_article, reviewed_content, reviewed_podcasts
 from mailbox_review import (explicit_approval, full_message, newest_reviews, originals, reply_shape, review_headers,
                             sent_mail)
 
 # Replies to recently published days are still read, so the run log confirms how they were understood.
 AUDIT_DAYS = 7
+# Podcasts are served from here but kept out of git: the workflow keeps them in the repository's "podcasts"
+# release, and the deploy adds the ones the articles play. After PODCAST_DAYS an article keeps only its text,
+# so the site stays within GitHub Pages' 1 GB; the release keeps every file.
+PODCASTS = "media/podcasts"
+PODCAST_DAYS = 60
+PODCAST_CAPTIONS = {"zh-Hant": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談",
+                    "en": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"}
 
 ROOT = Path(__file__).resolve().parents[2]
 FILENAME = "ai-explorations.js"
@@ -101,35 +108,58 @@ def bilingual_ids(records):
     return {r["id"] for r in records["zh-Hant"]} & {r["id"] for r in records["en"]}
 
 
-def store_approved(dist, approved):
+def today():
+    return datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
+
+
+def retire_podcasts(records, day):
+    """Articles published more than PODCAST_DAYS before day keep their text but no longer play a podcast."""
+    oldest = (date.fromisoformat(day) - timedelta(days=PODCAST_DAYS)).isoformat()
+    for items in records.values():
+        for record in items:
+            if record["period"] < oldest:
+                record["blocks"] = [block for block in record["blocks"] if block.get("type") != "audio"]
+
+
+def store_approved(dist, approved, day=None):
+    """approved: (article, figures, podcasts) for each approved review; podcasts is {locale: m4a bytes} or {}."""
     archive = dist / FILENAME
     records = records_from(archive.read_text()) if archive.exists() else {locale: [] for locale in LOCALES}
     known = bilingual_ids(records)
     by_id = {locale: {r["id"]: r for r in records[locale]} for locale in LOCALES}
     added = set()
-    for article, figures in approved:
+    for article, figures, podcasts in approved:
         check_article(article, figures)
-        day = article["date"]
-        identifier = "ai-" + day
+        published = article["date"]
+        identifier = "ai-" + published
         if identifier in known:
             continue
+        if podcasts and set(podcasts) != set(LOCALES):
+            raise ValueError("An article publishes both podcasts or neither")
         for locale in LOCALES:
             copy = article["editions"][locale]
-            filename = day + ("-en.png" if locale == "en" else ".png")
+            filename = published + ("-en.png" if locale == "en" else ".png")
             src = f"media/ai-explorations/{filename}"
             image = dist / src
             image.parent.mkdir(parents=True, exist_ok=True)
             image.write_bytes(figures[locale])
+            blocks = [{"type": "image", "src": src, "alt": copy["alt"], "caption": copy["caption"]},
+                      *({"type": "text", "text": p} for p in copy["paragraphs"])]
+            if podcasts:
+                # The podcast comes first, so it plays above the illustration while the rest is folded.
+                audio = f"{PODCASTS}/{published}-{locale}.m4a"
+                (dist / audio).parent.mkdir(parents=True, exist_ok=True)
+                (dist / audio).write_bytes(podcasts[locale])
+                blocks.insert(0, {"type": "audio", "src": audio, "caption": PODCAST_CAPTIONS[locale]})
             by_id[locale][identifier] = {
-                "id": identifier, "tab": day, "period": day, "title": copy["title"],
-                "blocks": [{"type": "image", "src": src, "alt": copy["alt"], "caption": copy["caption"]},
-                           *({"type": "text", "text": p} for p in copy["paragraphs"])],
-                "links": copy["sources"],
+                "id": identifier, "tab": published, "period": published, "title": copy["title"],
+                "blocks": blocks, "links": copy["sources"],
             }
         known.add(identifier)
         added.add(identifier)
     if added:
         records = {locale: [items[key] for key in sorted(items, reverse=True)] for locale, items in by_id.items()}
+        retire_podcasts(records, day or today())
         write_share_pages(dist, records)
         archive.write_text(PREFIX + json.dumps(records, ensure_ascii=False, indent=2) + SUFFIX)
         index = dist / "index.html"
@@ -160,7 +190,7 @@ def main():
     dist = ROOT / "dist"
     archive = dist / FILENAME
     existing = bilingual_ids(records_from(archive.read_text())) if archive.exists() else set()
-    audit_from = (datetime.now(ZoneInfo("Asia/Taipei")).date() - timedelta(days=AUDIT_DAYS)).isoformat()
+    audit_from = (date.fromisoformat(today()) - timedelta(days=AUDIT_DAYS)).isoformat()
     approved, queued = [], set()
     with sent_mail() as mail:
         headers = review_headers(mail)
@@ -185,12 +215,14 @@ def main():
             if answered not in current:
                 print(f"{day}: the approval answers a review that a revised one replaced, so nothing is published.")
                 continue
-            article, figures = reviewed_content(full_message(mail, original), day)
+            review = full_message(mail, original)
+            article, figures = reviewed_content(review, day)
             if "en" not in article["editions"]:
                 print(f"{day}: the approved email has only the Chinese edition, so it is not published.")
                 continue
-            print(f"{day}: approved; publishing both editions.")
-            approved.append((article, figures))
+            podcasts = reviewed_podcasts(review, day)
+            print(f"{day}: approved; publishing both editions" + (" with their podcasts." if podcasts else "."))
+            approved.append((article, figures, podcasts))
             queued.add(day)
     changed = store_approved(dist, approved)
     existing |= changed

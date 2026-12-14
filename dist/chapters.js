@@ -160,6 +160,21 @@
     return details.childElementCount ? details : null;
   }
 
+  // A podcast (block.type "audio"): its caption above the browser's own player.
+  // Only the length is fetched until it plays.
+  function podcast(block) {
+    const url = safeURL(block.src);
+    if (!url) return null;
+    const frame = element("figure", "chapter-audio");
+    if (block.caption) frame.append(element("figcaption", "chapter-caption", block.caption));
+    const player = element("audio");
+    player.controls = true;
+    player.preload = "metadata";
+    player.src = url;
+    frame.append(player);
+    return frame;
+  }
+
   // A record's photo as a button that opens it in the viewer, titled with its
   // caption or the record's title, and the organization and dates underneath.
   function enlargeable(frame, block, record, labels) {
@@ -190,6 +205,7 @@
         if (content && aside && enlarge) content = enlargeable(content, block, record, labels);
       }
       if (block.type === "youtube") content = video(block, labels);
+      if (block.type === "audio") content = podcast(block);
       if (content) (aside && block.type !== "text" ? aside : article).append(content);
     }
     for (const resource of record.links || []) {
