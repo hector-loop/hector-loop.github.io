@@ -3,6 +3,43 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-14",
+      "tab": "2026-12-14",
+      "period": "2026-12-14",
+      "title": "兩個框重疊，算一個還是算兩個？",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-14.png",
+          "alt": "藍色預測框與綠色真實框面積都是 100，重疊的橘色區域是 50；IoU = 50 ÷ (100 + 100 − 50) = 50 ÷ 150 ≈ 0.33，門檻是 0.5 時這個預測算錯。右邊是 NMS：在一個寶特瓶上保留信心分數最高的框，刪掉另外兩個與它 IoU 超過門檻（常設在 0.5 左右）的框。",
+          "caption": "兩個重疊框的 IoU，以及 NMS 為每個物件只留下一個框。"
+        },
+        {
+          "type": "text",
+          "text": "輸送帶上，兩個瓶子緊挨著，模型卻只看到一個。它怎麼分辨這兩個是獨立物件，還是隻是重疊的同一個？當偵測框重疊時，是該算一個還是兩個？這關係到是否漏掉關鍵物件。"
+        },
+        {
+          "type": "text",
+          "text": "IoU（交集除以聯集）判斷兩個偵測框是否重疊。如果重疊程度高，就視為對同一個物件。NMS 則是把所有預測框按信心分數排序，先保留最可信的框，再刪掉與它重疊超過門檻的其他框，避免一個物件被偵測成多個。"
+        },
+        {
+          "type": "text",
+          "text": "假設兩個預測框面積都是 100，重疊 50，IoU = 50 ÷ 150 ≈ 0.33。若 NMS 門檻是 0.5，0.33 沒有超過，兩個框都會保留；若門檻降到 0.3，就會被視為重複，只留下分數較高的那個。門檻設得太低，緊鄰的兩個物件可能被當成一個，導致漏偵測；設得太高，同一個物件會留下多個框，增加誤報。"
+        }
+      ],
+      "links": [
+        {
+          "label": "PyTorch torchvision 文件｜NMS 函式說明",
+          "href": "https://pytorch.org/vision/stable/generated/torchvision.ops.nms.html"
+        },
+        {
+          "label": "最新研究｜Monolithic Graph Optimization and Co-Design for FPGA Vision Inference（arXiv 預印本，2026-12-10）",
+          "href": "https://arxiv.org/abs/2612.17629"
+        }
+      ],
+      "share": "ai/2026-12-14/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-13",
       "tab": "2026-12-13",
       "period": "2026-12-13",
@@ -87,6 +124,43 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-14",
+      "tab": "2026-12-14",
+      "period": "2026-12-14",
+      "title": "Two boxes overlap—count as one or two?",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-14-en.png",
+          "alt": "A blue prediction box and a green ground-truth box, each of area 100, overlap in an amber area of 50; IoU = 50 ÷ (100 + 100 − 50) = 50 ÷ 150 ≈ 0.33, below the 0.5 threshold, so the prediction counts as wrong. Beside it, NMS keeps the top-scoring box around a plastic bottle and drops two overlapping boxes whose IoU with it is over the threshold, often about 0.5.",
+          "caption": "IoU of two overlapping boxes, and NMS keeping one box per object."
+        },
+        {
+          "type": "text",
+          "text": "On a conveyor belt, two bottles touch—but the model sees only one. How does it tell if they're separate objects or just overlapping? When detection boxes overlap, should they count as one or two? This affects whether key objects are missed."
+        },
+        {
+          "type": "text",
+          "text": "IoU (intersection over union) measures overlap between boxes. High IoU means the model treats them as one object. NMS sorts boxes by confidence, keeps the highest-scoring one, and removes others overlapping beyond a threshold, preventing one object from being detected multiple times."
+        },
+        {
+          "type": "text",
+          "text": "Two predicted boxes of area 100 overlap by 50: IoU = 50 ÷ 150 ≈ 0.33. At an NMS threshold of 0.5, both stay; at 0.3, they count as duplicates and only the higher-scoring one is kept. Too low, and two neighboring objects can merge into one, a missed detection; too high, and one object keeps several boxes, adding false positives."
+        }
+      ],
+      "links": [
+        {
+          "label": "PyTorch torchvision documentation: the nms operator",
+          "href": "https://pytorch.org/vision/stable/generated/torchvision.ops.nms.html"
+        },
+        {
+          "label": "Recent research: Monolithic Graph Optimization and Co-Design for FPGA Vision Inference (arXiv preprint, 2026-12-10)",
+          "href": "https://arxiv.org/abs/2612.17629"
+        }
+      ],
+      "share": "ai/2026-12-14/en/"
+    },
     {
       "id": "ai-2026-12-13",
       "tab": "2026-12-13",

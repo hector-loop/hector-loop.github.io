@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>兩個框重疊，算一個還是算兩個？ — Hector’s Loop</title>
+  <meta name="description" content="輸送帶上，兩個瓶子緊挨著，模型卻只看到一個。它怎麼分辨這兩個是獨立物件，還是隻是重疊的同一個？當偵測框重疊時，是該算一個還是兩個？這關係到是否漏掉關鍵物件。 IoU（交集除以聯集）判斷兩個偵測框是否重疊。如果重疊程度高，就視為對同一個物件。NMS 則是把所有預測框按信心分數排序，先保留最可信的框，再刪掉與它重疊超過門…">
+  <link rel="canonical" href="https://hector-loop.github.io/ai/2026-12-14/zh-Hant/">
+  <link rel="icon" href="../../../media/signature.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hector’s Loop">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="兩個框重疊，算一個還是算兩個？">
+  <meta property="og:description" content="輸送帶上，兩個瓶子緊挨著，模型卻只看到一個。它怎麼分辨這兩個是獨立物件，還是隻是重疊的同一個？當偵測框重疊時，是該算一個還是兩個？這關係到是否漏掉關鍵物件。 IoU（交集除以聯集）判斷兩個偵測框是否重疊。如果重疊程度高，就視為對同一個物件。NMS 則是把所有預測框按信心分數排序，先保留最可信的框，再刪掉與它重疊超過門…">
+  <meta property="og:url" content="https://hector-loop.github.io/ai/2026-12-14/zh-Hant/">
+  <meta property="og:image" content="https://hector-loop.github.io/media/ai-explorations/2026-12-14.png">
+  <meta property="og:image:alt" content="藍色預測框與綠色真實框面積都是 100，重疊的橘色區域是 50；IoU = 50 ÷ (100 + 100 − 50) = 50 ÷ 150 ≈ 0.33，門檻是 0.5 時這個預測算錯。右邊是 NMS：在一個寶特瓶上保留信心分數最高的框，刪掉另外兩個與它 IoU 超過門檻（常設在 0.5 左右）的框。">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>location.replace("../../../?lang=zh-Hant#chapter/education-research/ai-2026-12-14");</script>
+</head>
+<body>
+  <p><a href="../../../?lang=zh-Hant#chapter/education-research/ai-2026-12-14">兩個框重疊，算一個還是算兩個？</a></p>
+</body>
+</html>
