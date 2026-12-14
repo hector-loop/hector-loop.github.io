@@ -43,7 +43,9 @@ def login():
     try:
         fields = ", ".join(sorted(json.loads(token)))
     except (json.JSONDecodeError, TypeError):
-        raise SystemExit(f"The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not JSON ({len(token)} characters).")
+        hint = (" It holds the copy command itself: run the command in Terminal and paste what it copied."
+                if token.lstrip().startswith("pbcopy") else "")
+        raise SystemExit(f"The NOTEBOOKLM_MASTER_TOKEN_JSON secret is not JSON ({len(token)} characters).{hint}")
     # A fingerprint, never the token, to compare the secret with the file it was copied from.
     print(f"Secret: {len(token.encode())} bytes, sha256 {hashlib.sha256(token.encode()).hexdigest()[:12]}, fields {fields}.")
     os.umask(0o077)
