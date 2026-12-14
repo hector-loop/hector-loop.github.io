@@ -209,13 +209,17 @@
     return list;
   }
 
+  // A link's href: a page address such as "#chapter/work/nogle", or a web address.
+  function linkHref(href) {
+    return /^#[\w/-]+$/.test(href || "") ? href : safeURL(href);
+  }
+
   // The organization line, as a link when the record has organizationLink:
-  // { href, label? }. href is a page address such as "#chapter/work/nogle" or a
-  // web address; label is shown as the link's tooltip.
+  // { href, label? }. href is as in linkHref; label is shown as the link's tooltip.
   function recordOrg(record, where) {
     const line = element("p", "record-org");
     const link = record.organizationLink;
-    const href = link && (/^#[\w/-]+$/.test(link.href || "") ? link.href : safeURL(link.href));
+    const href = link && linkHref(link.href);
     if (!href) {
       line.textContent = where;
       return line;
@@ -224,6 +228,28 @@
     anchor.href = href;
     if (link.label) anchor.title = link.label;
     line.append(anchor);
+    return line;
+  }
+
+  // The summary paragraph. summaryLinks: [{ text, href }] makes the first place
+  // each text appears in the summary a link (href as in linkHref). A gallery
+  // tile, being a button, still shows the summary as plain text.
+  function recordSummary(record) {
+    const line = element("p", "record-summary");
+    const summary = record.summary;
+    const found = (record.summaryLinks || [])
+      .map(link => ({ text: link?.text, href: link && linkHref(link.href), at: link?.text ? summary.indexOf(link.text) : -1 }))
+      .filter(link => link.at >= 0 && link.href)
+      .sort((a, b) => a.at - b.at);
+    let from = 0;
+    for (const link of found) {
+      if (link.at < from) continue;
+      const anchor = element("a", "", link.text);
+      anchor.href = link.href;
+      line.append(summary.slice(from, link.at), anchor);
+      from = link.at + link.text.length;
+    }
+    line.append(summary.slice(from));
     return line;
   }
 
@@ -245,7 +271,7 @@
     if (record.period) text.append(element("p", "record-period", record.period));
     text.append(element("h3", "record-title", heading));
     if (where) text.append(recordOrg(record, where));
-    if (record.summary) text.append(element("p", "record-summary", record.summary));
+    if (record.summary) text.append(recordSummary(record));
     const points = recordPoints(record);
     if (points) text.append(points);
     const skip = new Set(["period", "organization", "institution"]);
@@ -379,7 +405,7 @@
     panel.append(heading);
     const when = record.period || record.year;
     if (when) panel.append(element("p", "record-period tabs-period", String(when)));
-    if (record.summary) panel.append(element("p", "record-summary", record.summary));
+    if (record.summary) panel.append(recordSummary(record));
     const points = recordPoints(record);
     if (points) panel.append(points);
     const skip = new Set(["institution", "organization", record.period ? "period" : "year"]);

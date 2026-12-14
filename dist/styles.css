@@ -118,7 +118,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .video-frame iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#151a1e}
 .metadata,.viewer-caption p,.chapter-caption{font-size:.83rem;line-height:1.4;color:#60675d}
 .source-links{display:flex;gap:1.3rem;flex-wrap:wrap;margin-top:1.2rem}
-.source-links a,.chapter-external,.chapter-resource{color:var(--blue);text-underline-offset:.2rem}
+.source-links a,.chapter-external,.chapter-resource,.record-summary a{color:var(--blue);text-underline-offset:.2rem}
 #footer{border-top:1px solid var(--rule)}
 .footer-inner{display:flex;align-items:center;gap:1rem;min-height:5.3rem;font-size:.9rem;color:var(--muted)}
 .footer-inner .brand{font-size:1.65rem}

@@ -271,7 +271,8 @@ window.fieldnotesChapters["zh-Hant"] = {
       title: "確診多發性硬化症",
       organization: "臺北榮民總醫院",
       period: "2021 年 12 月 30 日",
-      summary: "萬分之一的 MS 確診，生活轉了個彎。",
+      summary: "萬分之一的 MS 確診，生活被迫轉了個彎。但也因此加入了「罕見疾病基金會」，一起參與了許多志願服務，看見了世界另一個美好的一面。",
+      summaryLinks: [{ text: "志願服務", href: "#chapter/volunteering" }],
       blocks: [{
         type: "image", src: "media/brain-mri.jpg",
         alt: "2021 年 12 月 30 日我的腦部 MRI 橫切面影像。中間左右兩側各有一個小亮點，用青色圓圈標出 A、B。下方註記寫著「AI 參考圈選　畫面左為病人右側」。",

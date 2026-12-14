@@ -304,7 +304,8 @@ window.fieldnotesChapters = {
         title: "Diagnosed with multiple sclerosis",
         organization: "Taipei Veterans General Hospital",
         period: "Dec 30, 2021",
-        summary: "A one-in-ten-thousand MS diagnosis, and life took a turn.",
+        summary: "A one-in-ten-thousand MS diagnosis, and life was forced to take a turn. But because of it, I joined the Taiwan Foundation for Rare Disorders, took part in plenty of volunteer work alongside others, and saw another, beautiful side of the world.",
+        summaryLinks: [{ text: "volunteer work", href: "#chapter/volunteering" }],
         blocks: [{
           type: "image", src: "media/brain-mri.jpg",
           alt: "An axial MRI scan of my brain from Dec 30, 2021. Two small bright spots near the middle, one on each side, are circled in cyan and labeled A and B. A note at the bottom, in Chinese, says the circles were suggested by AI and that the left of the image is the patient’s right.",
