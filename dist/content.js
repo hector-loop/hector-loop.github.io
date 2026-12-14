@@ -5,11 +5,11 @@ window.fieldnotesEditions = {
     description: "An illustrated personal portfolio of education, research, work, volunteering, and everyday life.",
     skip: "Skip to content", home: "Overview", collection: "Collection",
     navigation: "Main navigation", languageMenu: "Choose language",
-    tagline: "Personal portfolio", heroTitle: "A life in", heroEmphasis: "loops.",
+    heroTitle: "A life in", heroEmphasis: "loops.",
     intro: "Notes on what I’m learning, the work I do, the communities I’m part of, and the moments in between.",
     browse: "Explore the collection", photoTitle: "The coast at dusk",
     photoAlt: "A coconut palm against pink clouds and a pale blue sky, above a calm sea and low coastal shrubs at dusk.",
-    enlarge: "Enlarge coastal photograph", latestArticle: "Exploring with AI", close: "Close", collectionLabel: "Browse by theme",
+    enlarge: "Enlarge coastal photograph", latestArticle: "Exploring with AI", close: "Close",
     collectionTitle: "The collection", layout: "Collection layout", grid: "Grid view", list: "List view",
     restart: "Back to overview",
     contacts: [
