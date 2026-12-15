@@ -3,6 +3,48 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-15",
+      "tab": "2026-12-15",
+      "period": "2026-12-15",
+      "title": "模型學會了什麼？學的太細了嗎？",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-15-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-15.png",
+          "alt": "誤差對訓練時間的圖：訓練誤差持續下降，驗證誤差先降後升，兩條曲線分岔處標示「開始過擬合」。旁邊三張卡片：訓練集用來學參數，驗證集用來挑模型、調超參數、決定何時停止，測試集只在最後用一次。",
+          "caption": "訓練誤差持續下降、驗證誤差卻回升的地方就是過擬合的開始，三份資料各有分工。"
+        },
+        {
+          "type": "text",
+          "text": "訓練時表現完美，但一遇到新資料就失敗——這不是模型笨，是它學了太多細節，甚至雜訊。當訓練誤差持續下降，驗證誤差卻開始上升，模型已經開始「過擬合」了。"
+        },
+        {
+          "type": "text",
+          "text": "過擬合是模型把訓練資料的細節與雜訊都記下來，只會在訓練資料上表現好，面對新資料就崩潰。我們用訓練和驗證資料比較來判斷：如果訓練誤差下降，但驗證誤差反而上升，就代表模型開始過擬合，該停下來調整。"
+        },
+        {
+          "type": "text",
+          "text": "訓練20輪時，訓練誤差8%，驗證誤差12%；訓練到50輪，訓練誤差降到1%，驗證誤不降反升到19%。兩者差距從4個百分點擴大到18個百分點，明顯過擬合。此時若停止訓練，選第20輪的模型，就能在新資料上穩定表現。"
+        }
+      ],
+      "links": [
+        {
+          "label": "scikit-learn 說明文件｜常見陷阱與資料洩漏",
+          "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+        },
+        {
+          "label": "經典電腦視覺論文｜ImageNet Classification with Deep Convolutional Neural Networks（Krizhevsky 等人，NeurIPS 2012）",
+          "href": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+        }
+      ],
+      "share": "ai/2026-12-15/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-14",
       "tab": "2026-12-14",
       "period": "2026-12-14",
@@ -124,6 +166,48 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-15",
+      "tab": "2026-12-15",
+      "period": "2026-12-15",
+      "title": "What Did the Model Learn? Too Much Detail?",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-15-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-15-en.png",
+          "alt": "A chart of error against training time: training error keeps falling while validation error falls and then rises, and the point where the two curves part is marked 'overfitting begins'. Beside it, three cards say the training set learns the parameters, the validation set picks the model and when to stop, and the test set is used once, at the very end.",
+          "caption": "Training error keeps falling while validation error turns back up where overfitting begins, and each data split has its own job."
+        },
+        {
+          "type": "text",
+          "text": "It performs perfectly on training data but fails on new data—not because it's dumb, but because it memorized noise and details. When training error drops but validation error rises, overfitting has occurred."
+        },
+        {
+          "type": "text",
+          "text": "Overfitting happens when a model memorizes training details and noise, performing well only on training data and collapsing on new data. Compare training and validation errors: if training error decreases but validation error increases, overfitting has started—training should stop and adjust."
+        },
+        {
+          "type": "text",
+          "text": "After 20 rounds: training error 8%, validation error 12%. After 50 rounds: training error 1%, validation error jumps to 19%. The gap grows from 4 to 18 percentage points—clear overfitting. Stopping at round 20 and selecting that model ensures stable performance on new data."
+        }
+      ],
+      "links": [
+        {
+          "label": "scikit-learn documentation: Common pitfalls and data leakage",
+          "href": "https://scikit-learn.org/stable/common_pitfalls.html"
+        },
+        {
+          "label": "Classic computer vision paper: ImageNet Classification with Deep Convolutional Neural Networks (Krizhevsky et al., NeurIPS 2012)",
+          "href": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+        }
+      ],
+      "share": "ai/2026-12-15/en/"
+    },
     {
       "id": "ai-2026-12-14",
       "tab": "2026-12-14",
