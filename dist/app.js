@@ -53,7 +53,15 @@
     const key = esc(language.key);
     return '<a class="lang-option" href="' + esc(editionURL(language.key)) + '" hreflang="' + key + '" data-edition="' + key + '"' + (language.key === locale ? ' aria-current="true"' : '') + '><span lang="' + key + '">' + esc(language.name) + '</span>' + (language.key === locale ? icon("check") : '') + '</a>';
   }).join("");
-  document.getElementById("skip").textContent = ui.skip;
+  const skip = document.getElementById("skip");
+  skip.textContent = ui.skip;
+  skip.addEventListener("click", event => {
+    // On a chapter, navigating to #main would replace the current article URL and render home.
+    if (atHome) return;
+    event.preventDefault();
+    main.focus({preventScroll: true});
+    main.scrollIntoView({block: "start"});
+  });
   document.getElementById("masthead").innerHTML = '<div class="shell mast-inner"><a class="brand" href="#overview">' + brand + '</a><nav class="primary-nav" aria-label="' + esc(ui.navigation) + '">' + navItems.map(([id, name]) => '<a href="#' + id + '" data-nav="' + id + '">' + esc(name) + '</a>').join("") + '</nav><details class="language"><summary aria-label="' + esc(ui.languageMenu) + '"><span>' + icon("globe") + esc(ui.short) + icon("down") + '</span></summary><div class="language-options">' + languageRows + '</div></details></div>';
   // ui.contacts: [{ href, label, icon }], icon one of brandMarks; only https: and mailto: links are shown.
   const contacts = (ui.contacts || []).filter(item => /^(https:|mailto:)/.test(item.href) && Object.hasOwn(brandMarks, item.icon));
