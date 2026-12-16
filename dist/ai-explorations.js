@@ -235,7 +235,7 @@ window.fieldnotesAIArticles = {
         },
         {
           "type": "text",
-          "text": "CLIP converts both images and image-text into numerical vectors. It trains two models—one for images, one for text—using billions of online image-text pairs. Paired vectors get closer, unpaired ones get farther. This puts images and text in the same space, enabling mutual understanding."
+          "text": "CLIP converts both images and text into numerical vectors. It trains two models—one for images, one for text—using a large number of online image-text pairs. Paired vectors get closer, unpaired ones get farther. This puts images and text in the same space, enabling mutual understanding."
         },
         {
           "type": "text",
