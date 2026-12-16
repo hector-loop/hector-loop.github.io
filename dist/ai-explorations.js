@@ -239,7 +239,7 @@ window.fieldnotesAIArticles = {
         },
         {
           "type": "text",
-          "text": "CLIP trains on about 4 billion image-text pairs, aligning image and text vectors. If prompted with 'a photo of a dog', it picks the most similar image. If prompted with 'a photo of a small animal', it might pick a cat—showing it struggles with fine details like species, requiring careful prompt design."
+          "text": "CLIP trains on about 400 million image-text pairs, aligning image and text vectors. If prompted with 'a photo of a dog', it picks the most similar image. If prompted with 'a photo of a small animal', it might pick a cat—showing it struggles with fine details like species, requiring careful prompt design."
         }
       ],
       "links": [
