@@ -29,7 +29,7 @@ window.fieldnotesAIArticles = {
         },
         {
           "type": "text",
-          "text": "CLIP 用約 4 億組圖文對訓練，讓圖片與文字向量方向一致。若提示寫成「a photo of a dog」，系統會選最相似的句子。若提示是「a photo of a small animal」，模型可能誤選貓，顯示在細節如種類或樣貌時，特別容易失準，需謹慎設計提示語。"
+          "text": "CLIP 用約 4 億組圖文對訓練，讓圖片與文字向量方向一致。若提示寫成「a photo of a dog」，系統會選最相似的圖片。若提示是「a photo of a small animal」，模型可能誤選貓，顯示在細節如種類或樣貌時，特別容易失準，需謹慎設計提示語。"
         }
       ],
       "links": [
