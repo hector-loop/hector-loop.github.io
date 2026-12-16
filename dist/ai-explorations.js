@@ -3,6 +3,52 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-16",
+      "tab": "2026-12-16",
+      "period": "2026-12-16",
+      "title": "圖片與文字怎麼「對上」？",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-16-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-16.png",
+          "alt": "4 × 4 的格子把四張圖片（狗、貓、汽車、樹）和四段文字兩兩比對：對角線上 4 個正確配對打綠勾，其餘 12 個錯誤配對打紅叉。右側寫著正確配對 N 個、相似度拉高；錯誤配對 N² − N 個、相似度壓低；CLIP 用約 4 億組網路圖文訓練。",
+          "caption": "一個批次有 N = 4 組圖文時，對比學習拉高 4 個正確配對的相似度，壓低 12 個錯誤配對的相似度。"
+        },
+        {
+          "type": "text",
+          "text": "你會不會也遇到過：搜尋「一隻狗」卻出現貓的圖？CLIP 的秘密，是讓圖片和文字在數字世界裡「對上」。"
+        },
+        {
+          "type": "text",
+          "text": "CLIP 把圖片和文字都轉成一串數字向量，就像把聲音轉成波形。它用大量網路上的圖文對（如「一隻狗」配圖）同時訓練兩個模型：一個看圖，一個看字。訓練時，系統會讓配對的圖文向量越接近越好，不配對的則越遠。這樣，影象和文字就「長在一個空間」裡，能互相理解。"
+        },
+        {
+          "type": "text",
+          "text": "CLIP 用約 4 億組圖文對訓練，讓圖片與文字向量方向一致。若提示寫成「a photo of a dog」，系統會選最相似的句子。若提示是「a photo of a small animal」，模型可能誤選貓，顯示在細節如種類或樣貌時，特別容易失準，需謹慎設計提示語。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Radford 等人｜CLIP：Learning Transferable Visual Models From Natural Language Supervision（2021）",
+          "href": "https://arxiv.org/abs/2103.00020"
+        },
+        {
+          "label": "經典電腦視覺論文｜A Simple Framework for Contrastive Learning of Visual Representations（Chen 等人，ICML 2020）",
+          "href": "https://arxiv.org/abs/2002.05709"
+        },
+        {
+          "label": "Hugging Face Daily Papers｜研究社群討論頁",
+          "href": "https://huggingface.co/papers/2002.05709"
+        }
+      ],
+      "share": "ai/2026-12-16/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-15",
       "tab": "2026-12-15",
       "period": "2026-12-15",
@@ -166,6 +212,52 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-16",
+      "tab": "2026-12-16",
+      "period": "2026-12-16",
+      "title": "How Do Images and Text 'Match'?",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-16-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-16-en.png",
+          "alt": "A 4 × 4 grid scores four images (dog, cat, car, tree) against four captions; the 4 matching pairs on the diagonal are green checks and the 12 mismatches are red crosses. Cards read: N matching pairs, raise similarity; N² − N mismatches, lower similarity; CLIP was trained on about 400 million web image–text pairs.",
+          "caption": "In a batch of N = 4 image–text pairs, contrastive learning raises similarity for 4 matches and lowers it for 12 mismatches."
+        },
+        {
+          "type": "text",
+          "text": "Have you ever searched for 'a dog' and got a cat image? CLIP's secret: aligning images and text in the digital world."
+        },
+        {
+          "type": "text",
+          "text": "CLIP converts both images and image-text into numerical vectors. It trains two models—one for images, one for text—using billions of online image-text pairs. Paired vectors get closer, unpaired ones get farther. This puts images and text in the same space, enabling mutual understanding."
+        },
+        {
+          "type": "text",
+          "text": "CLIP trains on about 4 billion image-text pairs, aligning image and text vectors. If prompted with 'a photo of a dog', it picks the most similar image. If prompted with 'a photo of a small animal', it might pick a cat—showing it struggles with fine details like species, requiring careful prompt design."
+        }
+      ],
+      "links": [
+        {
+          "label": "Radford et al.: Learning Transferable Visual Models From Natural Language Supervision (CLIP, 2021)",
+          "href": "https://arxiv.org/abs/2103.00020"
+        },
+        {
+          "label": "Classic computer vision paper: A Simple Framework for Contrastive Learning of Visual Representations (Chen et al., ICML 2020)",
+          "href": "https://arxiv.org/abs/2002.05709"
+        },
+        {
+          "label": "Community discussion on Hugging Face Daily Papers",
+          "href": "https://huggingface.co/papers/2002.05709"
+        }
+      ],
+      "share": "ai/2026-12-16/en/"
+    },
     {
       "id": "ai-2026-12-15",
       "tab": "2026-12-15",
