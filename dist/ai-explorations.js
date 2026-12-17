@@ -3,6 +3,48 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-17",
+      "tab": "2026-12-17",
+      "period": "2026-12-17",
+      "title": "車牌辨識錯一個字，還能用嗎？",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-17-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-17.png",
+          "alt": "8 個字元的車牌 ABC-1234 被辨識成 A8C-123：B 被替換成 8（S），最後的 4 被刪除（D）。CER = (1 + 1 + 0) ÷ 8 = 25%；旁邊提醒，只錯一個字元時 CER 是 12.5%，這筆辨識卻完全不能用。",
+          "caption": "OCR 讀錯一張車牌，用字元錯誤率計分。"
+        },
+        {
+          "type": "text",
+          "text": "車牌上一個字寫錯，整張證件就失效。但我們怎麼知道，辨識結果真的正確？一個字錯，是 12.5% 的錯誤率，還是完全無效？"
+        },
+        {
+          "type": "text",
+          "text": "編輯距離計算把錯誤變成操作步驟：替換、刪除、插入。字元錯誤率（CER）就是這些操作總數除以正確字元數。例如，把 ABC-1234 變成 A8C-123，要改一個字（B→8），刪一個字（4），CER 是 2÷8=25%。但若只錯一個字，整串仍可能無效，尤其在車牌這種關鍵場景。"
+        },
+        {
+          "type": "text",
+          "text": "正確車牌是 ABC-1234（8 字元），辨識成 A8C-123，需一次替換（B→8）和一次刪除（4），總共 2 次操作。CER = 2 ÷ 8 = 25%。但這筆結果仍無法使用，因為車牌號碼缺了最後一個數字。在車牌、條碼等關鍵任務中，即使 CER 低，只要序列不完整，就必須拒絕使用。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia｜Word error rate（錯誤率的定義與計算）",
+          "href": "https://en.wikipedia.org/wiki/Word_error_rate"
+        },
+        {
+          "label": "經典電腦視覺論文｜An End-to-End Trainable Neural Network for Image-based Sequence Recognition and Its Application to Scene Text Recognition（Shi 等人，TPAMI 2017）",
+          "href": "https://arxiv.org/abs/1507.05717"
+        }
+      ],
+      "share": "ai/2026-12-17/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-16",
       "tab": "2026-12-16",
       "period": "2026-12-16",
@@ -212,6 +254,48 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-17",
+      "tab": "2026-12-17",
+      "period": "2026-12-17",
+      "title": "Can a Wrong Character on a License Plate Still Make It Valid?",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-17-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-17-en.png",
+          "alt": "The license plate ABC-1234, 8 characters, is read by OCR as A8C-123: B is substituted by 8 (S) and the last 4 is deleted (D). CER = (1 + 1 + 0) ÷ 8 = 25%; a note adds that even one wrong character, a CER of 12.5%, makes the plate read unusable.",
+          "caption": "A license plate misread by OCR, scored with the character error rate."
+        },
+        {
+          "type": "text",
+          "text": "One wrong character on a license plate makes the whole document invalid. But how do we know the result is truly correct? A single error is 12.5% CER—still wrong—or completely invalid?"
+        },
+        {
+          "type": "text",
+          "text": "Edit distance turns errors into operations: replace, delete, insert. Character Error Rate (CER) is total operations divided by correct characters. For ABC-1234 to A8C-123, one replace (B→8) and one delete (4) give 2 operations. CER = 2÷8 = 25%. Yet one wrong character can still break validity in critical cases."
+        },
+        {
+          "type": "text",
+          "text": "Correct plate: ABC-1234 (8 chars). Recognized as A8C-123: one replace (B→8), one delete (4). CER = 2÷8 = 25%. But the result is invalid—last digit missing. In license plates or barcodes, low CER doesn't mean valid if the sequence is broken."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia: Word error rate",
+          "href": "https://en.wikipedia.org/wiki/Word_error_rate"
+        },
+        {
+          "label": "Classic computer vision paper: An End-to-End Trainable Neural Network for Image-based Sequence Recognition and Its Application to Scene Text Recognition (Shi et al., TPAMI 2017)",
+          "href": "https://arxiv.org/abs/1507.05717"
+        }
+      ],
+      "share": "ai/2026-12-17/en/"
+    },
     {
       "id": "ai-2026-12-16",
       "tab": "2026-12-16",
