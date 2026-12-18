@@ -24,7 +24,20 @@ from mailbox_review import (credentials, deliver_to_inbox, inbox_report, origina
 from podcast import ARTICLE, saved
 
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
-TODAY = datetime.now(ZoneInfo("Asia/Taipei")).date()
+
+
+def review_day(choice):
+    """The day a run drafts for: today in Taipei, or yesterday when a missed review is sent late."""
+    today = datetime.now(ZoneInfo("Asia/Taipei")).date()
+    if choice in ("", "today"):
+        return today
+    if choice == "yesterday":
+        return today - timedelta(days=1)
+    raise ValueError(f"REVIEW_DAY must be today or yesterday, not {choice!r}")
+
+
+# A late review is dated, chosen and checked as yesterday's, so it neither repeats a sent review nor takes today's.
+TODAY = review_day(os.environ.get("REVIEW_DAY", ""))
 TMP = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
 GUIDE = Path(__file__).with_name("writing_guide.md")
 GUIDE_HEADING = "## 撰寫方向"
@@ -192,6 +205,8 @@ def select_source(used, written, skip=()):
 
 
 def prepare_selection():
+    if os.environ.get("REVIEW_DAY") == "yesterday":
+        print(f"Drafting the late review of {TODAY}.")
     with sent_mail() as mail:
         sent_today, used, written = review_state(mail, TODAY.isoformat())
         if os.environ.get("TEST") == "true":

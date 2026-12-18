@@ -11,7 +11,7 @@ on:
     inputs:
       task:
         type: choice
-        options: [preview, test, draft, approvals]
+        options: [preview, test, draft, late, approvals]
         default: preview
   push:
     branches: [main]
@@ -33,7 +33,10 @@ jobs:
       # or [test podcasts] for one with podcasts.
       TEST: ${{ inputs.task == 'test' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[test email]') || contains(github.event.head_commit.message, '[test podcasts]'))) }}
       # NotebookLM makes three podcasts a day, so only reviews make them, and a test when it asks.
-      PODCASTS: ${{ (github.event_name == 'schedule' && github.event.schedule != '23 * * * *') || inputs.task == 'draft' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[test podcasts]')) }}
+      PODCASTS: ${{ (github.event_name == 'schedule' && github.event.schedule != '23 * * * *') || inputs.task == 'draft' || (inputs.task == 'late' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[late review]'))) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[test podcasts]')) }}
+      # A late review sends yesterday's missed review, dated and checked as yesterday's, for approval like any other;
+      # a dispatch asks for it with task late, a push with [late review] in its message.
+      REVIEW_DAY: ${{ (inputs.task == 'late' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[late review]'))) && 'yesterday' || 'today' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,7 +70,7 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          PREVIEW: ${{ github.event_name == 'push' || inputs.task == 'preview' || inputs.task == 'test' }}
+          PREVIEW: ${{ (github.event_name == 'push' && env.REVIEW_DAY != 'yesterday') || inputs.task == 'preview' || inputs.task == 'test' }}
       - name: Restore the public writing model
         if: steps.selection.outputs.ready == 'true'
         uses: actions/cache@v4
@@ -108,7 +111,7 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          PREVIEW: ${{ github.event_name == 'push' || inputs.task == 'preview' || inputs.task == 'test' }}
+          PREVIEW: ${{ (github.event_name == 'push' && env.REVIEW_DAY != 'yesterday') || inputs.task == 'preview' || inputs.task == 'test' }}
 
   approvals:
     if: github.event.schedule == '23 * * * *' || inputs.task == 'approvals'

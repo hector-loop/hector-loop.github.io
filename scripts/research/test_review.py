@@ -138,6 +138,14 @@ class ReviewTests(unittest.TestCase):
                 store_approved(Path(temporary), [(*saved, {})])
             self.assertFalse((Path(temporary) / FILENAME).exists())
 
+    def test_a_late_review_is_yesterdays(self):
+        today = draft.review_day("today")
+        self.assertEqual(draft.review_day(""), today)
+        self.assertEqual(draft.review_day("yesterday"), today - draft.timedelta(days=1))
+        for choice in ("2026-12-18", "tomorrow", "Yesterday"):
+            with self.assertRaises(ValueError):
+                draft.review_day(choice)
+
     def test_only_a_bilingual_review_counts_as_sent_today(self):
         bilingual = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures).as_bytes())
         legacy = EmailMessage()

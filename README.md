@@ -36,4 +36,4 @@ In the repository's Settings → Pages, set Source to "GitHub Actions" once.
 
 審稿信的文字需要修正時，在 `scripts/research/revisions/<日期>.json` 寫下要換掉的段落：`find` 是中文段落裡的一段文字，以及英文同一段裡的一段文字；`text` 是兩種語言的新段落。推送後，排程會從寄件備份取出撰稿模型當天寄出的原稿，換掉這些段落，寄出主旨標有「修訂稿」的審稿信。每個修訂檔只寄一次，當天的文章已刊登就不再寄。同一天寄出多封審稿信時，只有回覆最新的那封才會刊登。修訂稿會依修正後的文字重新製作 podcast。有修訂檔時，每次推送都會先安裝 NotebookLM，所以文章刊登後就刪掉它的修訂檔。
 
-可在 GitHub Actions 手動執行 `preview` 驗證選題、撰稿、配圖與郵件格式，`test` 寄一封內容完整、但主旨為「[HL-AI 測試]」且回覆不會刊登的測試信，`draft` 寄出當日稿件，或 `approvals` 處理核准信。推送的 commit 訊息含 `[test email]` 時，也會寄出測試信。含 `[test podcasts]` 時，測試信也會附上新做的兩集 podcast，會用掉 NotebookLM 當天三集中的兩集。每封測試信會避開之前測試信用過的論文，並依正式審稿信與測試信寫過的概念，選下一個概念；測試信不影響正式審稿信的選題。排程沿用現有的 `GMAIL_USER` 與 `GMAIL_APP_PASSWORD`。
+可在 GitHub Actions 手動執行 `preview` 驗證選題、撰稿、配圖與郵件格式，`test` 寄一封內容完整、但主旨為「[HL-AI 測試]」且回覆不會刊登的測試信，`draft` 寄出當日稿件，`late` 補寄前一天（台北時間）沒寄出的審稿信，或 `approvals` 處理核准信。補寄的稿件以前一天為日期選題、核對與刊登，不占當天的審稿信；那天已寄出時就不再寄，也會做兩集 podcast。推送的 commit 訊息含 `[late review]` 時，同樣會補寄前一天的審稿信。推送的 commit 訊息含 `[test email]` 時，也會寄出測試信。含 `[test podcasts]` 時，測試信也會附上新做的兩集 podcast，會用掉 NotebookLM 當天三集中的兩集。每封測試信會避開之前測試信用過的論文，並依正式審稿信與測試信寫過的概念，選下一個概念；測試信不影響正式審稿信的選題。排程沿用現有的 `GMAIL_USER` 與 `GMAIL_APP_PASSWORD`。
