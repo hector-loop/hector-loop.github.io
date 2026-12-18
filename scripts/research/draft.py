@@ -44,6 +44,13 @@ PARAGRAPHS = ("hook", "explanation", "example")
 LENGTHS = {"zh-Hant": {"title": (4, 22), "hook": (40, 100), "explanation": (50, 130), "example": (50, 130)},
            "en": {"title": (10, 70), "hook": (80, 250), "explanation": (120, 330), "example": (120, 330)}}
 WRITER_ATTEMPTS = 4
+# Concepts one run may try: when the writer cannot write one, the next concept takes its turn, and the
+# one it could not write stays unwritten, to come up again on a later day.
+WRITTEN_CONCEPTS = 3
+
+
+class WriterFailed(ValueError):
+    """The writer could not write an edition that passes the checks."""
 
 
 def request(url, payload=None, timeout=30):
@@ -163,12 +170,12 @@ def add_discussion(paper):
         paper.update(comments=forum.notes[:3], forum_url=forum_url)
 
 
-def select_source(used, written):
-    """The next concept with a paper no review has cited. Recent preprints and classic computer vision
-    papers take turns: the kind cited less often so far is tried first, and the other when the
-    concept has none of that kind left."""
+def select_source(used, written, skip=()):
+    """The next concept, other than those in skip, with a paper no review has cited. Recent preprints and
+    classic computer vision papers take turns: the kind cited less often so far is tried first, and the
+    other when the concept has none of that kind left."""
     finders = (classic_paper, recent_research) if len(used & CLASSICS) < len(used - CLASSICS) else (recent_research, classic_paper)
-    for concept in concept_order(written)[:ATTEMPTS]:
+    for concept in [c for c in concept_order(written) if c["key"] not in skip][:ATTEMPTS]:
         paper = next(filter(None, (find(concept, used) for find in finders)), None)
         if not paper:
             print(f"No recent preprint or classic paper on {concept['key']} is unsent; trying the next concept.")
@@ -197,7 +204,9 @@ def prepare_selection():
         if os.environ.get("PREVIEW") != "true":
             return
     paper = select_source(used, written)
-    (TMP / "hl-research-source.json").write_text(json.dumps(paper, ensure_ascii=False))
+    # The write step has no mail access, so it gets what it needs to choose the next concept itself.
+    selection = {"paper": paper, "used": sorted(used), "written": written}
+    (TMP / "hl-research-source.json").write_text(json.dumps(selection, ensure_ascii=False))
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print("ready=true", file=out)
 
@@ -304,7 +313,7 @@ def generate_fields(locale, prompt, context, problem):
             return draft
         print(f"The writer revised the {locale} draft (attempt {attempt + 1} did not pass the checks: {issue})")
         messages += [{"role": "assistant", "content": text}, {"role": "user", "content": issue}]
-    raise ValueError(f"Writer could not write a usable {locale} edition")
+    raise WriterFailed(f"Writer could not write a usable {locale} edition")
 
 
 def research_label(paper, locale):
@@ -354,10 +363,20 @@ def write_article(paper):
 
 
 def write():
-    paper = json.loads((TMP / "hl-research-source.json").read_text())
+    selection = json.loads((TMP / "hl-research-source.json").read_text())
+    paper, failed = selection["paper"], []
     from email import policy
     from email.parser import BytesParser
-    article, figures = write_article(paper)
+    while True:
+        try:
+            article, figures = write_article(paper)
+            break
+        except WriterFailed as error:
+            failed.append(paper["concept"])
+            if len(failed) == WRITTEN_CONCEPTS:
+                raise
+            print(f"{error} on {paper['concept']}; it stays unwritten, and the next concept takes its turn.")
+            paper = select_source(set(selection["used"]), selection["written"], skip=failed)
     contents = make_message(article, figures, test=os.environ.get("TEST") == "true",
                             paper=paper["url"], concept=paper["concept"]).as_bytes()
     saved, pictures = reviewed_content(BytesParser(policy=policy.default).parsebytes(contents), article["date"])

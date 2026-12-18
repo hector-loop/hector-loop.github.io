@@ -191,7 +191,7 @@ class ReviewTests(unittest.TestCase):
                        f"<title>{title}</title><summary>About {title}.</summary></entry>" for id, day, title in entries)
         return f'<feed xmlns="http://www.w3.org/2005/Atom">{rows}</feed>'.encode()
 
-    def choose(self, answers, used=(), written=None):
+    def choose(self, answers, used=(), written=None, skip=()):
         """Select with arXiv answering each search from `answers`, keyed by its field and concept key."""
         searches = []
 
@@ -206,7 +206,7 @@ class ReviewTests(unittest.TestCase):
 
         with mock.patch.object(draft, "TODAY", draft.date(2026, 12, 13)), \
              mock.patch.object(draft, "request", answer), mock.patch.object(draft.time, "sleep", lambda seconds: None):
-            return draft.select_source(set(used), written or {}), searches
+            return draft.select_source(set(used), written or {}, skip), searches
 
     def order(self, written, day, past=None):
         with mock.patch.object(draft, "TODAY", day), mock.patch.object(draft, "PAST_TOPICS", past or {}):
@@ -276,6 +276,9 @@ class ReviewTests(unittest.TestCase):
         paper, searches = self.choose({("abs", first): stale, ("ti", second): titled})
         self.assertEqual((paper["concept"], paper["id"]), (second, "2612.00003"))
         self.assertEqual(searches, [("ti", first), ("abs", first), ("ti", second)])
+        # A concept the writer could not write is skipped without searching for it.
+        paper, searches = self.choose({("ti", first): titled, ("ti", second): titled}, skip=[first])
+        self.assertEqual((paper["concept"], searches), (second, [("ti", second)]))
         with self.assertRaises(RuntimeError):
             self.choose({}, draft.CLASSICS)
 
@@ -406,6 +409,48 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(figures[locale], draft.illustration(concept["key"], locale))
             self.assertEqual([s["href"] for s in copy["sources"]], [concept["reference"]["href"], paper["url"]])
         make_message(article, figures)
+
+    def test_a_concept_the_writer_cannot_write_gives_way_to_the_next(self):
+        long = dict(self.ZH, hook="垃圾信" * 50)
+        # The drafts in ZH and EN are about precision and recall, so that concept is the one written.
+        keys = ["density-functional-theory", "precision-recall", "time-integration"]
+        papers = {key: {"concept": key, "kind": "recent", "title": "A preprint", "date": "2026-12-17",
+                        "url": f"https://arxiv.org/abs/2612.0000{i}", "comments": []} for i, key in enumerate(keys)}
+        selection = {"paper": papers[keys[0]], "used": ["https://arxiv.org/abs/2612.00009"], "written": {"pca": "2026-12-15"}}
+
+        def run(*replies):
+            """Write from the selection, the model answering `replies`; return the requests and the later selections."""
+            selections = []
+
+            def choose(used, written, skip=()):
+                selections.append((used, written, list(skip)))
+                return papers[keys[len(skip)]]
+
+            requests, model, opencc = self.writer(*replies)
+            with tempfile.TemporaryDirectory() as temporary, model, opencc, \
+                 mock.patch.object(draft, "TMP", Path(temporary)), \
+                 mock.patch.object(draft, "ARTICLE", Path(temporary) / "hl-article.json"), \
+                 mock.patch.object(draft, "select_source", choose):
+                (Path(temporary) / "hl-research-source.json").write_text(json.dumps(selection))
+                try:
+                    draft.write()
+                    review = BytesParser(policy=policy.default).parsebytes((Path(temporary) / "hl-review.eml").read_bytes())
+                    return requests, selections, review, json.loads(draft.ARTICLE.read_text())
+                except draft.WriterFailed:
+                    return requests, selections, None, None
+
+        # The writer cannot write the first concept, so the next one is chosen, skipping it, and written instead.
+        requests, selections, review, article = run(*[long] * draft.WRITER_ATTEMPTS, self.ZH, self.EN)
+        self.assertEqual(len(requests), draft.WRITER_ATTEMPTS + 2)
+        self.assertEqual(selections, [({"https://arxiv.org/abs/2612.00009"}, {"pca": "2026-12-15"}, [keys[0]])])
+        self.assertEqual((str(review["X-HL-Concept"]), str(review["X-HL-Paper"])), (keys[1], papers[keys[1]]["url"]))
+        self.assertEqual(article["editions"]["zh-Hant"]["paragraphs"][0], self.ZH["hook"])
+        self.assertEqual(article["editions"]["en"]["sources"][1]["href"], papers[keys[1]]["url"])
+        # After as many concepts as one run may try, the run fails as before.
+        requests, selections, review, _ = run(*[long] * (draft.WRITER_ATTEMPTS * draft.WRITTEN_CONCEPTS))
+        self.assertIsNone(review)
+        self.assertEqual([skip for _, _, skip in selections], [keys[:n] for n in range(1, draft.WRITTEN_CONCEPTS)])
+        self.assertEqual(len(requests), draft.WRITER_ATTEMPTS * draft.WRITTEN_CONCEPTS)
 
     def test_the_writer_checks(self):
         allowed = draft.numbers(" ".join(draft.CONCEPTS[0]["facts"]))
