@@ -3,6 +3,48 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-18",
+      "tab": "2026-12-18",
+      "period": "2026-12-18",
+      "title": "為什麼電子這麼多，還能算得出來？",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-18-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-18.png",
+          "alt": "左邊的多電子波函數 Ψ 需要每個電子的 (x, y, z) 三個座標，共 3N 個變數；箭頭指向右邊的電子密度 ρ(x, y, z)，以包住分子的電子雲表示，不論有多少電子都只有 3 個變數（Hohenberg–Kohn，1964）。下方是 Kohn–Sham 方法（1965）的交換相關泛函，由 LDA、GGA（PBE）到混成泛函（B3LYP）逐級往上，旁邊的獎牌代表 Kohn 的 1998 年諾貝爾化學獎。",
+          "caption": "DFT 用只有三個變數的電子密度，取代 3N 個變數的波函數。"
+        },
+        {
+          "type": "text",
+          "text": "水分子有10個電子，直接算要處理30個空間變數；苯分子則是126個。如果每個電子都像一顆小球在空間中亂跑，怎麼辦？答案是：我們不看電子的「位置」，只看它們的「密度」。"
+        },
+        {
+          "type": "text",
+          "text": "密度泛函理論（DFT）的關鍵是，電子的全部行為其實只由「密度」決定——也就是單位空間內有多少電子。不用解複雜的多電子方程式，改用一個三維函式來描述密度，計算量從爆炸性增長變成線性增長。這讓我們能處理從水到金屬的分子結構，而不會讓電腦直接崩潰。"
+        },
+        {
+          "type": "text",
+          "text": "水分子有10個電子，直接解波函式需處理30個空間變數；改用電子密度後，只須3個空間變數。這項轉換讓計算效率提升數百倍，尤其在處理大分子時，差異會直接影響結果的穩定性與準確性，因此研究必須說明所用泛函與基底函式組。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia｜Density functional theory（密度泛函理論）",
+          "href": "https://en.wikipedia.org/wiki/Density_functional_theory"
+        },
+        {
+          "label": "最新研究｜A convex universal functional for Gross--Oliveira--Kohn ensemble density functional theory: duality, lower semicontinuity and Kohn--Sham scheme（arXiv 預印本，2026-12-17）",
+          "href": "https://arxiv.org/abs/2612.28695"
+        }
+      ],
+      "share": "ai/2026-12-18/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-17",
       "tab": "2026-12-17",
       "period": "2026-12-17",
@@ -254,6 +296,48 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-18",
+      "tab": "2026-12-18",
+      "period": "2026-12-18",
+      "title": "Why so many electrons, and yet we can calculate them?",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-18-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-18-en.png",
+          "alt": "On the left, the many-electron wavefunction Ψ needs three coordinates (x, y, z) for every electron, 3N variables in all. An arrow leads to the electron density ρ(x, y, z), drawn as a cloud around a molecule, with just 3 variables however many electrons there are (Hohenberg–Kohn, 1964). Below, Kohn–Sham (1965) exchange-correlation functionals climb from LDA to GGA (PBE) to hybrid (B3LYP), beside a medal for Kohn's 1998 Nobel Prize in Chemistry.",
+          "caption": "DFT trades the 3N-variable wavefunction for an electron density of just three variables."
+        },
+        {
+          "type": "text",
+          "text": "A water molecule has 10 electrons—directly solving would require 30 spatial variables. Benzene has than 126. If each electron moves randomly, how do we handle it? The answer: we don’t track position. We track electron density."
+        },
+        {
+          "type": "text",
+          "text": "DFT shows electron behavior is fully determined by density—electrons per unit volume. Instead of solving complex multi-electron equations, DFT uses a 3D density function. This reduces computation from explosive to linear growth, enabling simulations from water to metals without computer crash."
+        },
+        {
+          "type": "text",
+          "text": "Water’s 10 electrons need 30 spatial variables in full wavefunction calculations. With density, only 3 are needed. This boost—hundreds of times faster—matters most for large molecules, directly affecting stability and accuracy. Studies must specify the functional and basis set."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia: Density functional theory",
+          "href": "https://en.wikipedia.org/wiki/Density_functional_theory"
+        },
+        {
+          "label": "Recent research: A convex universal functional for Gross--Oliveira--Kohn ensemble density functional theory: duality, lower semicontinuity and Kohn--Sham scheme (arXiv preprint, 2026-12-17)",
+          "href": "https://arxiv.org/abs/2612.28695"
+        }
+      ],
+      "share": "ai/2026-12-18/en/"
+    },
     {
       "id": "ai-2026-12-17",
       "tab": "2026-12-17",
