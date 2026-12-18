@@ -302,7 +302,7 @@ def generate_fields(locale, prompt, context, problem):
                      else "請只回傳 JSON，包含 title、hook、explanation、example 四個欄位。")
         if not issue:
             return draft
-        print(f"The writer revised the {locale} draft (attempt {attempt + 1} did not pass the checks).")
+        print(f"The writer revised the {locale} draft (attempt {attempt + 1} did not pass the checks: {issue})")
         messages += [{"role": "assistant", "content": text}, {"role": "user", "content": issue}]
     raise ValueError(f"Writer could not write a usable {locale} edition")
 
