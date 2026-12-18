@@ -453,8 +453,13 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(len(requests), draft.WRITER_ATTEMPTS * draft.WRITTEN_CONCEPTS)
 
     def test_the_writer_checks(self):
-        allowed = draft.numbers(" ".join(draft.CONCEPTS[0]["facts"]))
-        self.assertTrue({"1000", "50", "40", "30", "75", "60", "66.7"} <= allowed)
+        allowed = draft.values(" ".join(draft.CONCEPTS[0]["facts"]))
+        self.assertTrue({draft.Decimal(n) for n in ("1000", "50", "40", "30", "75", "60", "66.7")} <= allowed)
+        # A percentage and the fraction it stands for are the same number, either way round, but only as a percentage.
+        self.assertEqual(draft.invented("AP ≈ 56.7%，也就是 56.7 percent 或 0.567", draft.values("AP ≈ 0.567")), [])
+        self.assertEqual(draft.invented("precision is 0.75, or 0.750", draft.values("precision 是 75%")), [])
+        self.assertEqual(draft.invented("56.7 of 10 emails", draft.values("AP ≈ 0.567，1,000 封信")), ["10", "56.7"])
+        self.assertEqual(draft.invented("1,000 封信", draft.values("1000 封")), [])
         ok = self.ZH
         self.assertIsNone(draft.problem_zh(ok, allowed, ""))
         self.assertIn("Hector", draft.problem_zh(dict(ok, hook="Hector 在工研院" + ok["hook"][:60]), allowed, ""))
@@ -467,7 +472,11 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("example 目前約 150 字", draft.problem_zh(dict(ok, example="垃圾信" * 50), allowed, ""))
         en = self.EN
         self.assertIsNone(draft.problem_en(en, allowed))
-        self.assertIn("shorten it", draft.problem_en(dict(en, hook="x" * 251), allowed))
+        # A paragraph over its limit gets a target with room to spare, and how much to cut.
+        self.assertEqual(draft.problem_en(dict(en, explanation="x" * 347), allowed),
+                         "The explanation is 347 characters, 17 over the limit of 330: shorten it to about 300 characters "
+                         "by cutting at least 47, and keep every claim and number. Change only the explanation.")
+        self.assertIn("shorten it to about 220", draft.problem_en(dict(en, hook="x" * 251), allowed))
         self.assertIn("translate the whole", draft.problem_en(dict(en, example="Precision is 75%."), allowed))
         self.assertIn("13", draft.problem_en(dict(en, example=en["example"].replace("40", "13")), allowed))
         self.assertEqual(draft.width("AI 的探索"), 4.5)

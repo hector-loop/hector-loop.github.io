@@ -10,6 +10,7 @@ import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
+from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlencode
@@ -225,6 +226,7 @@ PURPOSE = {"hook": "一句有畫面的情境或提問開場，點出概念要解
            "explanation": "用白話說清楚概念是什麼、怎麼運作",
            "example": "用 facts 裡的一個數字例子算一次，再說什麼時候要注意"}
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+PERCENT = re.compile(r" ?(?:[%％]|per ?cent\b)", re.IGNORECASE)
 HAN = re.compile(r"[一-鿿]")
 
 
@@ -242,7 +244,31 @@ def width(text):
 
 
 def numbers(text):
-    return {number.rstrip(",").replace(",", "") for number in NUMBER.findall(text)}
+    """Each number in text, with the values it can stand for: a percentage stands for its fraction too,
+    so 56.7% and 0.567 are the same number."""
+    found = {}
+    for match in NUMBER.finditer(text):
+        number = match.group().rstrip(",").replace(",", "")
+        value = Decimal(number)
+        found.setdefault(number, set()).update({value, value / 100} if PERCENT.match(text, match.end()) else {value})
+    return found
+
+
+def values(text):
+    """Every value the numbers in text can stand for."""
+    return set().union(*numbers(text).values())
+
+
+def invented(text, allowed):
+    """The numbers in text that stand for none of the allowed values."""
+    return sorted(number for number, stands_for in numbers(text).items() if not stands_for & allowed)
+
+
+def shorter(field, length, longest):
+    """What the translator is told when a field is too long: by how much, and a target with room to spare."""
+    target = 10 * round(longest * 0.9 / 10)
+    return (f"The {field} is {length} characters, {length - longest} over the limit of {longest}: shorten it to about {target} "
+            f"characters by cutting at least {length - target}, and keep every claim and number. Change only the {field}.")
 
 
 def problem_zh(draft, allowed, experience):
@@ -258,9 +284,9 @@ def problem_zh(draft, allowed, experience):
         if not shortest <= width(draft[field]) <= longest:
             target = "60" if field == "hook" else "80"
             return f"{field} 目前約 {round(width(draft[field]))} 字，請改寫成 {target} 到 {longest} 字：{PURPOSE[field]}。"
-    invented = sorted(numbers(text) - allowed)
-    if invented:
-        return f"數字 {'、'.join(invented)} 不在 facts 裡。只能用 facts 裡有的數字，請改寫。"
+    new = invented(text, allowed)
+    if new:
+        return f"數字 {'、'.join(new)} 不在 facts 裡。只能用 facts 裡有的數字，請改寫。"
     if not experience and "Hector" in text:
         return "experience 是空字串，全文不要提到 Hector，請改寫。"
     return None
@@ -277,12 +303,12 @@ def problem_en(draft, allowed):
     for field in PARAGRAPHS:
         shortest, longest = lengths[field]
         if len(draft[field]) > longest:
-            return f"The {field} is {len(draft[field])} characters: shorten it to at most {longest} and keep every claim and number."
+            return shorter(field, len(draft[field]), longest)
         if len(draft[field]) < shortest:
             return f"The {field} is only {len(draft[field])} characters: translate the whole Chinese paragraph, at least {shortest} characters."
-    invented = sorted(numbers(text) - allowed)
-    if invented:
-        return f"{', '.join(invented)} is not in the Chinese text: keep its numbers exactly and add none."
+    new = invented(text, allowed)
+    if new:
+        return f"{', '.join(new)} is not in the Chinese text: keep its numbers exactly and add none."
     return None
 
 
@@ -339,10 +365,10 @@ def write_article(paper):
               + writing_guide() + "\n\n" + FIELD_GUIDE)
     context = {"concept": concept["name"]["zh-Hant"], "questions": concept["questions"], "facts": concept["facts"],
                "experience": experience}
-    allowed = numbers(" ".join([*concept["facts"], *concept["name"].values(), *concept["questions"], experience]))
+    allowed = values(" ".join([*concept["facts"], *concept["name"].values(), *concept["questions"], experience]))
     zh = generate_fields("zh-Hant", prompt, context, lambda draft: problem_zh(draft, allowed, experience))
     en = generate_fields("en", TRANSLATION_GUIDE, {"draft": zh, "concept": concept["name"]["en"]},
-                         lambda draft: problem_en(draft, allowed | numbers(" ".join(zh.values()))))
+                         lambda draft: problem_en(draft, allowed | values(" ".join(zh.values()))))
     article = {"date": TODAY.isoformat(), "editions": {}}
     figures = {}
     for locale, draft in (("zh-Hant", zh), ("en", en)):
