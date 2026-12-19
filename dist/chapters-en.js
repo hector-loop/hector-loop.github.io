@@ -237,6 +237,18 @@ window.fieldnotesChapters = {
       // Every record follows one shape: period, title, organization, summary,
       // initiative and role, then a film or photos, then one link.
       records: [{
+        title: "Mom, I’m on the radio!",
+        organization: "Taiwan Foundation for Rare Disorders",
+        summary: "My wife and I went on ICRT for the Taiwan Foundation for Rare Disorders. I grew up groaning my way through English with this station, and today I made my on-air debut 🤣. What an honor!",
+        blocks: [{
+          type: "image", src: "media/icrt-photo.jpg",
+          alt: "In the ICRT studio, under a red ON AIR sign and an orange ICRT FM banner, a guest in headphones and a tan jacket speaks into a microphone. On the right, a host in headphones and a grey hoodie sits at an orange microphone beside a screen showing a sound wave, and at the left edge someone listens with a smile, chin resting on clasped hands.",
+          caption: "In the ICRT studio",
+        }, {
+          type: "audio", src: "media/icrt-radio.m4a",
+          caption: "Listen to the ICRT segment",
+        }],
+      }, {
         title: "Let’s Go to the Night Market: TFRD 2026 Creative Arts Exhibition",
         organization: "Taiwan Foundation for Rare Disorders",
         period: "Oct 17, 2026",

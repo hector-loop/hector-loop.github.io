@@ -205,6 +205,18 @@ window.fieldnotesChapters["zh-Hant"] = {
     // 新的放最前面。要新增一筆就複製一筆修改；用不到的欄位可以省略。
     // 每一筆的格式都一樣：時間、標題、單位、說明、服務計畫與角色，接著影片或照片，最後一個連結。
     records: [{
+      title: "媽！我上廣播了！",
+      organization: "罕見疾病基金會",
+      summary: "帶著老婆一起為「罕見疾病基金會」來上 ICRT，一個從小哀嚎學習的英文的電台，今天竟然來個處女秀🤣，實在太榮幸啦！",
+      blocks: [{
+        type: "image", src: "media/icrt-photo.jpg",
+        alt: "ICRT 錄音室裡，紅色的 ON AIR 燈號和橘色的 ICRT FM 看板下，一位戴耳機、穿卡其色外套的來賓對著麥克風說話。右邊戴耳機、穿灰色連帽外套的主持人坐在橘色麥克風前，旁邊的螢幕顯示著聲波；畫面左邊有人雙手交握抵著下巴，笑著聆聽。",
+        caption: "在 ICRT 錄音室",
+      }, {
+        type: "audio", src: "media/icrt-radio.m4a",
+        caption: "收聽 ICRT 節目錄音",
+      }],
+    }, {
       title: "相揪迺夜市：2026 罕見疾病文創成果展",
       organization: "罕見疾病基金會",
       period: "2026 年 10 月 17 日",
