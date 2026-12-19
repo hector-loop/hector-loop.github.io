@@ -6,7 +6,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-19",
       "period": "2026-12-19",
       "title": "慢動作多出來的畫面，是怎麼來的？",
-      "category": "applications",
+      "categories": [
+        "applications"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -48,7 +50,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-18",
       "period": "2026-12-18",
       "title": "為什麼電子這麼多，還能算得出來？",
-      "category": "others",
+      "categories": [
+        "scientific-computing"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -90,7 +94,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-17",
       "period": "2026-12-17",
       "title": "車牌辨識錯一個字，還能用嗎？",
-      "category": "applications",
+      "categories": [
+        "fundamentals",
+        "applications"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -132,7 +139,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-16",
       "period": "2026-12-16",
       "title": "圖片與文字怎麼「對上」？",
-      "category": "fundamentals",
+      "categories": [
+        "fundamentals",
+        "applications"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -178,7 +188,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-15",
       "period": "2026-12-15",
       "title": "模型學會了什麼？學的太細了嗎？",
-      "category": "fundamentals",
+      "categories": [
+        "fundamentals"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -220,7 +232,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-14",
       "period": "2026-12-14",
       "title": "兩個框重疊，算一個還是算兩個？",
-      "category": "applications",
+      "categories": [
+        "fundamentals",
+        "applications"
+      ],
       "blocks": [
         {
           "type": "image",
@@ -257,7 +272,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-13",
       "period": "2026-12-13",
       "title": "垃圾信過濾：精確率 vs 召回率",
-      "category": "fundamentals",
+      "categories": [
+        "fundamentals"
+      ],
       "blocks": [
         {
           "type": "image",
@@ -294,7 +311,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-12",
       "period": "2026-12-12",
       "title": "把冰球畫面倒著放，AI 還看得懂嗎？",
-      "category": "applications",
+      "categories": [
+        "applications"
+      ],
       "blocks": [
         {
           "type": "image",
@@ -342,7 +361,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-19",
       "period": "2026-12-19",
       "title": "What Creates the Extra Frames in Slow Motion?",
-      "category": "applications",
+      "categories": [
+        "applications"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -384,7 +405,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-18",
       "period": "2026-12-18",
       "title": "Why so many electrons, and yet we can calculate them?",
-      "category": "others",
+      "categories": [
+        "scientific-computing"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -426,7 +449,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-17",
       "period": "2026-12-17",
       "title": "Can a Wrong Character on a License Plate Still Make It Valid?",
-      "category": "applications",
+      "categories": [
+        "fundamentals",
+        "applications"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -468,7 +494,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-16",
       "period": "2026-12-16",
       "title": "How Do Images and Text 'Match'?",
-      "category": "fundamentals",
+      "categories": [
+        "fundamentals",
+        "applications"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -514,7 +543,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-15",
       "period": "2026-12-15",
       "title": "What Did the Model Learn? Too Much Detail?",
-      "category": "fundamentals",
+      "categories": [
+        "fundamentals"
+      ],
       "blocks": [
         {
           "type": "audio",
@@ -556,7 +587,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-14",
       "period": "2026-12-14",
       "title": "Two boxes overlap—count as one or two?",
-      "category": "applications",
+      "categories": [
+        "fundamentals",
+        "applications"
+      ],
       "blocks": [
         {
           "type": "image",
@@ -593,7 +627,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-13",
       "period": "2026-12-13",
       "title": "Spam Filtering: Precision vs Recall",
-      "category": "fundamentals",
+      "categories": [
+        "fundamentals"
+      ],
       "blocks": [
         {
           "type": "image",
@@ -630,7 +666,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-12",
       "period": "2026-12-12",
       "title": "Can AI follow a hockey replay in reverse?",
-      "category": "applications",
+      "categories": [
+        "applications"
+      ],
       "blocks": [
         {
           "type": "image",

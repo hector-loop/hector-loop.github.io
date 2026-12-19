@@ -10,11 +10,13 @@ experience only when it is strongly tied to Hector's published work, and then th
 connect the two; otherwise the article stays a basic one. Facts are the writer's only source for
 numbers and formulas: check every example before adding one.
 
-Concepts can come from any theme of the site. Each is filed under one category of
-dist/ai-categories.js: AI fundamentals (metrics, training and models), AI applications (tasks
-such as detection, recognition, translation or generation) or others. Each concept is written
-once. A concept whose category was written in the past week waits, if another can be written, and
-so does one that shares a topic with a concept written in the past week.
+Concepts can come from any theme of the site. Each carries one or more categories of
+dist/ai-categories.js, its main one first: AI fundamentals (metrics, training and models), AI
+applications (tasks such as detection, recognition, translation or generation) and scientific
+computing (simulation and numerical methods). A concept about a metric or method that a task
+leans on carries both AI categories. Each concept is written once. A concept whose main category
+was written in the past week waits, if another can be written, and so does one that shares a topic
+with a concept written in the past week.
 """
 
 # Hector's public experience, quoted from the site's work and education chapters.
@@ -57,7 +59,7 @@ CONCEPTS = [
         "terms": ["precision-recall", "precision and recall"],
         "experience": None,
         "topics": ["pr-metrics"],
-        "category": "fundamentals",
+        "categories": ["fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "垃圾信過濾器的示意圖：過濾器標出 40 封信，其中 30 封是垃圾信、10 封是正常信，另有 20 封垃圾信沒被標出；precision 是 75%，recall 是 60%。",
                         "caption": "標出的信有多少真的是垃圾信（precision），全部的垃圾信又找回了多少（recall）。"},
@@ -95,7 +97,7 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["pr-metrics", "detection", "ranking"],
-        "category": "fundamentals",
+        "categories": ["fundamentals", "applications"],
         "illustration": {
             "zh-Hant": {"alt": "前 5 名結果依序是對、錯、對、錯、對，每找到一個正例時的 precision 分別是 1/1、2/3、3/5；三者平均 (1 + 0.667 + 0.6) ÷ 3，得到 AP ≈ 0.756。mAP 則是對多個類別或查詢的 AP 再取平均。",
                         "caption": "AP 把排序中每找到一個正例時的 precision 取平均。"},
@@ -134,7 +136,7 @@ CONCEPTS = [
         ],
         "experience": "itri-detection",
         "topics": ["detection", "overlap"],
-        "category": "applications",
+        "categories": ["fundamentals", "applications"],
         "illustration": {
             "zh-Hant": {"alt": "藍色預測框與綠色真實框面積都是 100，重疊的橘色區域是 50；IoU = 50 ÷ (100 + 100 − 50) = 50 ÷ 150 ≈ 0.33，門檻是 0.5 時這個預測算錯。右邊是 NMS：在一個寶特瓶上保留信心分數最高的框，刪掉另外兩個與它 IoU 超過門檻（常設在 0.5 左右）的框。",
                         "caption": "兩個重疊框的 IoU，以及 NMS 為每個物件只留下一個框。"},
@@ -162,7 +164,7 @@ CONCEPTS = [
         "terms": ["AUROC", "AUPRC", "ROC curve", "precision-recall curve"],
         "experience": None,
         "topics": ["pr-metrics"],
-        "category": "fundamentals",
+        "categories": ["fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "10 萬筆交易中有 100 筆詐欺，模型抓到 80 筆，同時誤報 1,000 筆。ROC 曲線看的 FPR = 1,000 ÷ 99,900 ≈ 1.0%，看起來很低；PR 曲線看的 precision 卻只有 80 ÷ 1,080 ≈ 7.4%，平均每 13 到 14 筆警示才 1 筆是真的詐欺。",
                         "caption": "同一個詐欺偵測模型，FPR 看起來很低，precision 卻只有 7.4%。"},
@@ -198,7 +200,7 @@ CONCEPTS = [
         ],
         "experience": "simplylive",
         "topics": ["video", "generation"],
-        "category": "applications",
+        "categories": ["applications"],
         "illustration": {
             "zh-Hant": {"alt": "一段足球射門的底片：兩端是原始畫面，中間沿著虛線光流箭頭補出 3 張新畫面，球一格格飛向球門。下方寫著每秒 30 格、每兩格補 3 格，約成為每秒 120 格，以每秒 30 格播放就是 4 倍慢動作。",
                         "caption": "沿著光流在每兩格之間補出 3 格，每秒 30 格變成約 120 格，就是 4 倍慢動作。"},
@@ -235,7 +237,7 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["training"],
-        "category": "fundamentals",
+        "categories": ["fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "誤差對訓練時間的圖：訓練誤差持續下降，驗證誤差先降後升，兩條曲線分岔處標示「開始過擬合」。旁邊三張卡片：訓練集用來學參數，驗證集用來挑模型、調超參數、決定何時停止，測試集只在最後用一次。",
                         "caption": "訓練誤差持續下降、驗證誤差卻回升的地方就是過擬合的開始，三份資料各有分工。"},
@@ -267,7 +269,7 @@ CONCEPTS = [
         ],
         "experience": "eslite-vlm",
         "topics": ["embeddings"],
-        "category": "fundamentals",
+        "categories": ["fundamentals", "applications"],
         "illustration": {
             "zh-Hant": {"alt": "4 × 4 的格子把四張圖片（狗、貓、汽車、樹）和四段文字兩兩比對：對角線上 4 個正確配對打綠勾，其餘 12 個錯誤配對打紅叉。右側寫著正確配對 N 個、相似度拉高；錯誤配對 N² − N 個、相似度壓低；CLIP 用約 4 億組網路圖文訓練。",
                         "caption": "一個批次有 N = 4 組圖文時，對比學習拉高 4 個正確配對的相似度，壓低 12 個錯誤配對的相似度。"},
@@ -299,7 +301,7 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["probability", "training"],
-        "category": "fundamentals",
+        "categories": ["fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "softmax 把 logits 轉成總和為 1 的機率，交叉熵損失是正確類別機率 p 的 −ln(p)。曲線標出 p = 0.9 時損失 0.105、p = 0.5 時 0.693、p = 0.01 時 4.61：很有把握卻答錯，懲罰急遽變大。",
                         "caption": "正確類別的機率越低，交叉熵損失 −ln(p) 越急遽變大。"},
@@ -331,7 +333,7 @@ CONCEPTS = [
         ],
         "experience": "itri-ocr",
         "topics": ["text-metrics"],
-        "category": "applications",
+        "categories": ["fundamentals", "applications"],
         "illustration": {
             "zh-Hant": {"alt": "8 個字元的車牌 ABC-1234 被辨識成 A8C-123：B 被替換成 8（S），最後的 4 被刪除（D）。CER = (1 + 1 + 0) ÷ 8 = 25%；旁邊提醒，只錯一個字元時 CER 是 12.5%，這筆辨識卻完全不能用。",
                         "caption": "OCR 讀錯一張車牌，用字元錯誤率計分。"},
@@ -357,7 +359,7 @@ CONCEPTS = [
         "terms": ["gradient descent", "learning rate"],
         "experience": None,
         "topics": ["training"],
-        "category": "fundamentals",
+        "categories": ["fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "兩個 f(x) = x² 的山谷。學習率 0.1 時，小球沿坡往下走，x 從 10 → 8 → 6.4 → 5.12（每步 ×0.8），靠近最低點 0；學習率 1.1 時，小球在谷間來回跳，x 從 10 → −12 → 14.4（每步 ×(−1.2)），越跳越遠而發散。下方註記學習率 0.001 時每步只縮小 0.2%，要很多步才收斂。",
                         "caption": "在 f(x) = x² 上，學習率 0.1 穩穩走向最低點，1.1 卻越跳越遠。"},
@@ -385,7 +387,7 @@ CONCEPTS = [
         "terms": ["density functional theory", "exchange-correlation functional"],
         "experience": "qchem",
         "topics": ["physics"],
-        "category": "others",
+        "categories": ["scientific-computing"],
         "illustration": {
             "zh-Hant": {"alt": "左邊的多電子波函數 Ψ 需要每個電子的 (x, y, z) 三個座標，共 3N 個變數；箭頭指向右邊的電子密度 ρ(x, y, z)，以包住分子的電子雲表示，不論有多少電子都只有 3 個變數（Hohenberg–Kohn，1964）。下方是 Kohn–Sham 方法（1965）的交換相關泛函，由 LDA、GGA（PBE）到混成泛函（B3LYP）逐級往上，旁邊的獎牌代表 Kohn 的 1998 年諾貝爾化學獎。",
                         "caption": "DFT 用只有三個變數的電子密度，取代 3N 個變數的波函數。"},
@@ -418,7 +420,7 @@ CONCEPTS = [
         ],
         "experience": "eslite-reid",
         "topics": ["ranking", "people"],
-        "category": "applications",
+        "categories": ["applications", "fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "查詢影像中的人與依相似度排序的影像庫比對，同一個人的 3 張影像排在第 1、5、10 名。Rank-1 算命中，但這個查詢的 AP = (1/1 + 2/5 + 3/10) ÷ 3 ≈ 0.567。",
                         "caption": "同一個查詢，Rank-1 命中，AP 卻只有約 0.567。"},
@@ -452,7 +454,7 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["transformers", "language"],
-        "category": "fundamentals",
+        "categories": ["fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "句子「小貓坐在墊子上，因為牠累了」，從「牠」拉出弧線連到每個詞，最粗的一條連到「小貓」。下方是公式：權重 = softmax(Q·K ÷ √d)，再用權重對 V 加權平均；旁邊兩個方格顯示長度變 2 倍，注意力矩陣變 4 倍。",
                         "caption": "「牠」參考句中每個詞，最關注「小貓」；長度變 2 倍，注意力矩陣就變 4 倍。"},
@@ -481,7 +483,7 @@ CONCEPTS = [
         "terms": ["cloth simulation", "implicit time integration", "physics-based simulation"],
         "experience": "physics-sim",
         "topics": ["physics"],
-        "category": "others",
+        "categories": ["scientific-computing"],
         "illustration": {
             "zh-Hant": {"alt": "左邊是由質量 m 與很硬的彈簧 k 組成的布料，旁邊寫著顯式方法能穩定使用的 Δt 約與 √(m/k) 成正比，彈簧越硬 Δt 越小。右邊用同樣的 Δt 模擬同一個彈簧：顯式歐拉法（用目前的受力）振幅越來越大而爆開，半隱式歐拉法（先更新 v，再更新 x）穩定擺動，隱式歐拉法（用下一步的受力）穩定但因數值阻尼逐漸停下。",
                         "caption": "同樣的 Δt 下，顯式歐拉法爆開，半隱式歐拉法穩定擺動，隱式歐拉法穩定但有數值阻尼。"},
@@ -507,7 +509,7 @@ CONCEPTS = [
         "terms": ["calibration error", "confidence calibration", "model calibration"],
         "experience": None,
         "topics": ["pr-metrics", "probability"],
-        "category": "fundamentals",
+        "categories": ["fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "可靠度圖以虛線對角線代表完美校準；其中一組 100 筆預測的平均信心是 0.9，實際只答對 70 筆（正確率 0.7），差距 0.2。下方註明修正方法：temperature scaling，把 logits 除以 T。",
                         "caption": "平均信心 0.9、實際正確率只有 0.7 的一組預測，校準差距是 0.2。"},
@@ -544,7 +546,7 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["people"],
-        "category": "applications",
+        "categories": ["applications"],
         "illustration": {
             "zh-Hant": {"alt": "聚光燈下一位舉手指向天空的舞者，身上標了 17 個關鍵點：14 個綠點與正確位置相距不到 10 像素，3 個紅點（舉起的手腕、一隻耳朵與一個腳踝）超出門檻。PCK = 14 ÷ 17 ≈ 82.4%。",
                         "caption": "舞者的 17 個關鍵點，其中 14 個落在 10 像素門檻內。"},
@@ -578,7 +580,7 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["overlap", "medical"],
-        "category": "applications",
+        "categories": ["applications", "fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "示意的 MRI 切面上有幾個亮點，其中一個病灶放大成體素格：正確病灶 100 個體素、模型標出 80 個、兩者重疊 60 個。Dice = 2 × 60 ÷ (80 + 100) ≈ 0.667，IoU = 60 ÷ (80 + 100 − 60) = 0.5。",
                         "caption": "逐個體素比對一個病灶，分別算出 Dice 與 IoU。"},
@@ -605,7 +607,7 @@ CONCEPTS = [
         "terms": ["machine translation evaluation", "translation quality", "BLEU"],
         "experience": None,
         "topics": ["text-metrics", "language"],
-        "category": "applications",
+        "categories": ["applications", "fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "上方是參考譯文「The cat is on the mat.」，下方是由 7 個 the 組成的機器譯文；只有 2 個 the 連到參考譯文裡的 2 個 the，其餘 5 個被劃掉、截斷不計分。單詞精確率是 2 ÷ 7，而不是 7 ÷ 7。",
                         "caption": "BLEU 的截斷：7 個 the 只算 2 個對。"},
@@ -639,7 +641,7 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["generation"],
-        "category": "applications",
+        "categories": ["applications"],
         "illustration": {
             "zh-Hant": {"alt": "五格像素畫從一片彩色純雜訊開始，一步步去掉雜訊，最後變成有房子和山的風景；DDPM 共 T = 1000 步。下方：512 × 512 × 3 的圖片有 786,432 個數值，經自編碼器壓成 Stable Diffusion v1 的 64 × 64 × 4 潛在表示，只有 16,384 個數值，少了 48 倍。",
                         "caption": "圖片從雜訊中一步步浮現；潛在擴散要處理的數值少了 48 倍。"},
@@ -673,12 +675,132 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["embeddings"],
-        "category": "fundamentals",
+        "categories": ["fundamentals"],
         "illustration": {
             "zh-Hant": {"alt": "兩個特徵的散布圖：藍色長箭頭是第一主成分（特徵值 4），沿著資料延伸；紅色短箭頭是第二主成分（特徵值 1），每個點都投影到第一主成分上。右側寫著 4 ÷ (4 + 1) = 80%，只靠第一主成分就保留 80% 的變異，下方是 4 比 1 的長條，以及沿第一主成分從 2 維降成 1 維的點。",
                         "caption": "特徵值是 4 與 1 時，只留第一主成分就保有 80% 的變異。"},
             "en": {"alt": "A scatter plot of two features with a long blue arrow (PC1, eigenvalue 4) along the point cloud and a short coral arrow (PC2, eigenvalue 1) across it, with each point projected onto PC1. At right, 4 ÷ (4 + 1) = 80% of the variance is kept by PC1 alone, shown as a 4-to-1 bar, and the points are reduced from 2-D to 1-D along PC1.",
                    "caption": "With eigenvalues 4 and 1, the first principal component alone keeps 80% of the variance."},
+        },
+    },
+    # Scientific computing: the physics degree's computational physics and simulation, and numbers in training.
+    {
+        "key": "monte-carlo",
+        "name": {"zh-Hant": "蒙地卡羅方法：用亂數估算積分", "en": "Monte Carlo methods: estimating integrals with random numbers"},
+        "questions": ["怎麼用隨機撒點估算 π 或一個積分？", "為什麼點數要變成 100 倍，誤差才縮小成 1/10？維度很高時它為什麼特別有用？"],
+        "facts": [
+            "蒙地卡羅方法用大量隨機抽樣來估計一個數值，例如積分、機率或平均值；抽樣越多，估計越準。",
+            "例子：在邊長 1 的正方形裡均勻撒點，點落在半徑 1 的四分之一圓裡的機率是 π/4。撒 10,000 個點，若有 7,850 個落在圓內，"
+            "π ≈ 4 × 7,850 ÷ 10,000 = 3.14。",
+            "誤差大約與 1/√N 成正比，N 是點數。上例用 10,000 個點，典型誤差約 0.016；點數增加 100 倍到 1,000,000 個，典型誤差約 0.0016，只縮小成 1/10。",
+            "這個 1/√N 的收斂速度與積分的維度無關。改用格點的話，10 維空間每個維度只取 10 個點，就要 10 的 10 次方、也就是 100 億個點，"
+            "所以高維度的積分常用蒙地卡羅方法。",
+            "名稱來自摩納哥的蒙地卡羅賭場：1940 年代，Ulam 在美國洛斯阿拉莫斯國家實驗室參與核武計畫時，和 von Neumann 發展出這種隨機模擬方法，"
+            "同事 Metropolis 建議了這個名字。",
+            "應用：統計物理與粒子輸運的模擬、電腦繪圖的路徑追蹤（path tracing）、金融選擇權定價；AlphaGo（Silver 等人，Nature 2016）也結合深度神經網路與蒙地卡羅樹搜尋。",
+            "限制：每多要一位準確的數字，點數就要增加 100 倍；實務上常用重要性抽樣（importance sampling）等變異數縮減技巧，在相同點數下降低誤差。",
+        ],
+        "reference": {"href": "https://en.wikipedia.org/wiki/Monte_Carlo_integration",
+                      "zh-Hant": "Wikipedia｜Monte Carlo integration（蒙地卡羅積分）",
+                      "en": "Wikipedia: Monte Carlo integration"},
+        "terms": ["Monte Carlo integration", "Monte Carlo simulation", "Monte Carlo sampling"],
+        "experience": None,
+        "topics": ["sampling"],
+        "categories": ["scientific-computing"],
+        "illustration": {
+            "zh-Hant": {"alt": "邊長 1 的正方形裡隨機撒點，落在四分之一圓內的點是藍色，圓外是紅色。旁邊寫著：撒 10,000 個點、7,850 個落在圓內，π ≈ 4 × 7,850 ÷ 10,000 = 3.14。下方的長條比較誤差：10,000 個點約 0.016，1,000,000 個點約 0.0016，點數變 100 倍，誤差只縮小成 1/10，而且與維度無關。",
+                        "caption": "撒 10,000 個點估出 π ≈ 3.14；點數變 100 倍，誤差才縮小成 1/10。"},
+            "en": {"alt": "Random points fill a unit square: blue inside a quarter circle of radius 1, coral outside. Beside it: of 10,000 points, 7,850 land inside, so π ≈ 4 × 7,850 ÷ 10,000 = 3.14. Bars below compare the error: about 0.016 with 10,000 points and about 0.0016 with 1,000,000, so 100 times the points cut the error to 1/10, whatever the number of dimensions.",
+                   "caption": "10,000 random points estimate π ≈ 3.14; 100 times the points cut the error only to 1/10."},
+        },
+    },
+    {
+        "key": "floating-point",
+        "name": {"zh-Hant": "浮點數精度與混合精度訓練", "en": "Floating-point precision and mixed-precision training"},
+        "questions": ["為什麼 0.1 + 0.2 在電腦裡不等於 0.3？", "訓練模型改用 FP16 時，可能在哪裡出錯？混合精度訓練怎麼避免？"],
+        "facts": [
+            "電腦用有限的位元，以二進位的科學記號存實數：符號、指數與尾數。0.1 在二進位是無限循環小數，只能存近似值，"
+            "所以用 64 位元浮點數計算，0.1 + 0.2 = 0.30000000000000004。",
+            "FP32 有 8 位元指數、23 位元尾數；FP16 只有 5 位元指數、10 位元尾數，能表示的最大值是 65,504，比 2 的 −24 次方還小的數在 FP16 裡會變成 0。",
+            "尾數的位元數決定相鄰兩個數的間距：FP16 在 1 附近的間距是 2 的 −10 次方，約 0.000977；在 2,048 到 4,096 之間，間距是 2，所以 2,048 + 1 在 FP16 裡仍是 2,048。",
+            "例子：權重是 1，這一步的更新量是 0.0001。FP16 在 1 附近只有 1 和約 1.000977 兩個數可選，1.0001 會被捨入回 1，這次更新就消失了；"
+            "FP32 在 1 附近的間距約 0.00000012，更新得以保留。",
+            "Micikevicius 等人（ICLR 2018）的混合精度訓練：前向與反向傳播用 FP16，另外保留一份 FP32 的主權重來累加更新；"
+            "他們指出，權重比更新量大 2,048 倍以上時，FP16 的更新就會變成 0。",
+            "同一篇論文也用損失縮放（loss scaling）：先把損失乘上一個倍數，讓很小的梯度在 FP16 裡不會變成 0，更新權重前再除回來。",
+            "BF16（bfloat16）有 8 位元指數、7 位元尾數：表示範圍和 FP32 一樣，但精度較低。",
+            "省下的記憶體：70 億個參數用 FP32 存要 28 GB，用 FP16 或 BF16 只要 14 GB；GPU 做 FP16 運算通常也比 FP32 快。",
+        ],
+        "reference": {"href": "https://arxiv.org/abs/1710.03740",
+                      "zh-Hant": "Micikevicius 等人｜Mixed Precision Training（ICLR 2018）",
+                      "en": "Micikevicius et al.: Mixed Precision Training (ICLR 2018)"},
+        "terms": ["mixed precision training", "low-precision training", "floating-point precision"],
+        "experience": None,
+        "topics": ["numerics", "training"],
+        "categories": ["scientific-computing", "fundamentals"],
+        "illustration": {
+            "zh-Hant": {"alt": "上方三條位元長條：FP32 是 1 位元符號、8 位元指數、23 位元尾數；FP16 是 1、5、10，最大值 65,504；BF16 是 1、8、7，範圍和 FP32 一樣。下方是 1 附近的數線：FP16 只有 1 和約 1.000977 兩個數，權重 1 加上更新量 0.0001 得到的 1.0001 被捨入回 1，更新消失；FP32 的間距約 0.00000012，更新得以保留。",
+                        "caption": "權重 1 加上 0.0001，在 FP16 裡捨入回 1，在 FP32 裡才保留下來。"},
+            "en": {"alt": "Three bit bars: FP32 has 1 sign bit, 8 exponent bits and 23 fraction bits; FP16 has 1, 5 and 10, with a largest value of 65,504; BF16 has 1, 8 and 7, with the same range as FP32. Below, a number line near 1: FP16 holds only 1 and about 1.000977, so a weight of 1 plus an update of 0.0001, 1.0001, rounds back to 1 and the update is lost; FP32's spacing of about 0.00000012 keeps it.",
+                   "caption": "A weight of 1 plus 0.0001 rounds back to 1 in FP16 but keeps the update in FP32."},
+        },
+    },
+    {
+        "key": "fft",
+        "name": {"zh-Hant": "快速傅立葉轉換（FFT）", "en": "The fast Fourier transform (FFT)"},
+        "questions": ["傅立葉轉換把一段訊號變成什麼？", "FFT 為什麼比直接計算快那麼多？哪些地方用得到它？"],
+        "facts": [
+            "傅立葉轉換把訊號拆成不同頻率的正弦波，看出每個頻率有多強；例如一段聲音裡，低音與高音各占多少。",
+            "離散的傅立葉轉換把 N 個取樣轉成 N 個頻率成分。照定義直接算，每個頻率都要和 N 個取樣相乘再相加，共約 N × N 次運算。",
+            "FFT 把長度 N 的轉換拆成偶數位置與奇數位置兩個長度 N/2 的轉換，再一路拆下去；N 是 2 的次方時共拆 log₂N 層，每層約 N 次運算，總共約 N × log₂N 次。",
+            "例子：N = 1,024 時，直接計算約 1,024 × 1,024 = 1,048,576 次運算，FFT 約 1,024 × 10 = 10,240 次，少了約 100 倍（1,048,576 ÷ 10,240 = 102.4）；"
+            "N = 1,048,576 時，差距擴大到約 5 萬倍。",
+            "Cooley 與 Tukey 在 1965 年發表這個演算法，讓 FFT 廣為流行；後來 Heideman、Johnson 與 Burrus（1984）發現，高斯在 1805 年左右計算小行星軌道時就用過類似的方法，只是沒有發表。",
+            "卷積定理：兩個訊號的卷積，等於它們的頻譜逐點相乘再轉回來。所以很長的濾波或卷積，常先做 FFT、相乘，再做反轉換。",
+            "應用：音訊的頻譜分析與等化器、影像濾波、MRI 從量測到的資料重建影像。FNet（Lee-Thorp 等人，NAACL 2022）把 Transformer 編碼器的自注意力層換成傅立葉轉換，"
+            "在 GLUE 上達到 BERT 92% 到 97% 的準確率，輸入長度 512 時在 GPU 上訓練快 80%。",
+        ],
+        "reference": {"href": "https://en.wikipedia.org/wiki/Fast_Fourier_transform",
+                      "zh-Hant": "Wikipedia｜Fast Fourier transform（快速傅立葉轉換）",
+                      "en": "Wikipedia: Fast Fourier transform"},
+        "terms": ["fast Fourier transform"],
+        "experience": None,
+        "topics": ["signals"],
+        "categories": ["scientific-computing"],
+        "illustration": {
+            "zh-Hant": {"alt": "左邊一段由兩個頻率疊成的波形，經傅立葉轉換變成頻譜上的兩根長條。右邊比較 N = 1,024 時的運算量：直接計算 1,024 × 1,024 = 1,048,576 次是一條長長條，FFT 的 1,024 × 10 = 10,240 次只有一小段，少了約 100 倍；下方示意 FFT 把 1,024 個取樣一層層對半拆，共 10 層。",
+                        "caption": "N = 1,024 時，FFT 的運算量只有直接計算的約百分之一。"},
+            "en": {"alt": "On the left, a wave made of two frequencies becomes two bars in a spectrum after a Fourier transform. On the right, the work for N = 1,024: computing directly takes 1,024 × 1,024 = 1,048,576 operations, a long bar, while the FFT takes 1,024 × 10 = 10,240, a sliver about 100 times shorter. Below, the FFT halves 1,024 samples level by level, 10 levels in all.",
+                   "caption": "For N = 1,024, the FFT does about a hundredth of the work of computing directly."},
+        },
+    },
+    {
+        "key": "newton-method",
+        "name": {"zh-Hant": "牛頓法：沿著切線逼近答案", "en": "Newton's method: closing in along tangents"},
+        "questions": ["牛頓法怎麼用切線找方程式的根？為什麼收斂得那麼快？", "牛頓法什麼時候會失敗？訓練神經網路為什麼很少直接用它？"],
+        "facts": [
+            "牛頓法找 f(x) = 0 的根：在目前的 x 畫 f 的切線，取切線和 x 軸的交點當下一個 x，也就是 x ← x − f(x) ÷ f′(x)。",
+            "求 √2 就是解 x² − 2 = 0，公式化簡成 x ← (x + 2 ÷ x) ÷ 2，正是自古用來開平方根的 Heron 法。",
+            "例子：從 x = 1 出發，依序得到 1.5、1.416667、1.4142157、1.41421356237，而 √2 = 1.41421356237…。"
+            "誤差從 0.086、0.0025、0.0000021 降到約 0.0000000000016；正確的有效位數依序是 1、3、6、12 位，大約每步翻倍。",
+            "對照二分法：每步把範圍減半，從寬度 1 的範圍出發，要把誤差縮到 10 的 −12 次方以下，大約要 40 步；牛頓法從 1 出發只要 4 步。",
+            "失敗的情況：起點離根太遠，或切線接近水平（f′(x) 接近 0）時，可能發散或來回打轉。例如 f(x) = x³ − 2x + 2 從 x = 0 出發，會在 0 與 1 之間無限循環。",
+            "用在最佳化時，牛頓法找的是 f′(x) = 0，要用到二階導數：在 f(x) = x² 上從 x = 10 出發，一步就到最低點 0；學習率 0.1 的梯度下降則每步只把 x 乘上 0.8。",
+            "代價：n 個參數的 Hessian（二階導數矩陣）有 n × n 個數值。100 萬個參數就有 1 兆個，用 FP32 存要 4 TB，"
+            "所以訓練大型神經網路多用梯度下降，或只近似二階資訊的方法（例如 L-BFGS）。",
+        ],
+        "reference": {"href": "https://en.wikipedia.org/wiki/Newton%27s_method",
+                      "zh-Hant": "Wikipedia｜Newton's method（牛頓法）",
+                      "en": "Wikipedia: Newton's method"},
+        "terms": ["Newton's method", "Newton method", "second-order optimization"],
+        "experience": None,
+        "topics": ["optimization"],
+        "categories": ["scientific-computing"],
+        "illustration": {
+            "zh-Hant": {"alt": "f(x) = x² − 2 的曲線：從 x = 1 畫切線，交 x 軸於 1.5；再從 1.5 畫切線，交於約 1.4167，很快靠近 √2。右邊列出每一步：1、1.5、1.416667、1.4142157、1.41421356237，正確的位數以藍色標出，依序是 1、3、6、12 位，大約每步翻倍；二分法要約 40 步才有同樣的精度。",
+                        "caption": "從 x = 1 出發，牛頓法 4 步就算出 √2 的前 12 位。"},
+            "en": {"alt": "The curve f(x) = x² − 2: a tangent at x = 1 meets the x-axis at 1.5, and a tangent there meets it at about 1.4167, already close to √2. At right, the steps 1, 1.5, 1.416667, 1.4142157 and 1.41421356237, with the correct digits in blue: 1, 3, 6 and 12 of them, roughly doubling each step, while bisection needs about 40 steps for the same precision.",
+                   "caption": "From x = 1, Newton's method finds the first 12 digits of √2 in 4 steps."},
         },
     },
 ]

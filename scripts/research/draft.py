@@ -49,7 +49,7 @@ RECENCY = (("ti", 183), ("abs", 31))
 CLASSICS = {paper["href"] for concept in CONCEPTS for paper in concept.get("classics", ())}
 # Concepts tried in turn when arXiv has no unsent preprint on the next one.
 ATTEMPTS = 5
-# A concept waits this many days after one in its category, or one related to it, was written.
+# A concept waits this many days after one in its main category, or one related to it, was written.
 WEEK = 7
 # Each concept is written once: the review email says how many are left once they are this few.
 FEW_LEFT = 7
@@ -107,7 +107,8 @@ def topics(concept):
 
 
 def category(concept):
-    return {concept["category"]}
+    """A concept's main category, the first of its categories: the others do not change when it is written."""
+    return {concept["categories"][0]}
 
 
 def last_written(written, names):
@@ -126,7 +127,7 @@ def unwritten(written):
 
 
 def concept_order(written, tested=None):
-    """The unwritten concepts, best first. Those whose category was written in the past week come last,
+    """The unwritten concepts, best first. Those whose main category was written in the past week come last,
     and before them those that share a topic with a concept written in the past week. Otherwise the
     category written longest ago, or never, comes first, and within it the concepts in their listed order.
     tested: for a test email, the day each concept was last tested; those come after the untested
@@ -139,7 +140,7 @@ def concept_order(written, tested=None):
     recent = (TODAY - timedelta(days=WEEK - 1)).isoformat()
 
     def order(concept):
-        filed = categories.get(concept["category"], "")
+        filed = categories.get(concept["categories"][0], "")
         topic = max((related.get(name, "") for name in topics(concept)), default="")
         return filed >= recent, topic >= recent, tested.get(concept["key"], ""), filed
     return sorted(unwritten(written), key=order)
@@ -214,7 +215,7 @@ def select_source(used, written, skip=(), tested=None):
         paper.update(concept=concept["key"], comments=[])
         add_discussion(paper)
         last = (tested or {}).get(concept["key"])
-        print(f"Chose {concept['key']} (filed under {concept['category']}{f', last tested {last}' if last else ''}), "
+        print(f"Chose {concept['key']} (filed under {', '.join(concept['categories'])}{f', last tested {last}' if last else ''}), "
               f"supplemented by {paper['url']} ({paper['date'] if paper['kind'] == 'recent' else 'classic, ' + paper['venue']})"
               + (f" and {len(paper['comments'])} reader comments." if paper["comments"] else "."))
         return paper

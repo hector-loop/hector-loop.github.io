@@ -23,6 +23,7 @@ window.fieldnotesChapterLabels["zh-Hant"] = {
   notebook: "照片與影片", photo: "照片", enlarge: "放大照片", play: "播放影片",
   externalVideo: "在 YouTube 觀看", video: "YouTube 影片", resource: "查看相關資料",
   readMore: "閱讀更多", readLess: "收合", share: "分享這篇文章", shareRecord: "分享這則紀錄", copied: "已複製連結",
+  categories: "分類",
 };
 
 window.fieldnotesChapters["zh-Hant"] = {

@@ -15,6 +15,7 @@ window.fieldnotesChapterLabels = {
     share: "Share this article",
     shareRecord: "Share this entry",
     copied: "Link copied",
+    categories: "Categories",
   },
 };
 

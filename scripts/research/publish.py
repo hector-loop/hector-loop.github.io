@@ -25,7 +25,8 @@ PODCAST_CAPTIONS = {"zh-Hant": "Podcast｜NotebookLM 依本文與延伸閱讀生
 
 ROOT = Path(__file__).resolve().parents[2]
 FILENAME = "ai-explorations.js"
-# The site lists the articles by category (ai-categories.js), each category on its own tab.
+# The site lists the articles by category (ai-categories.js), each category on its own tab: an article is
+# listed on the tab of each of its categories.
 CATEGORIES_FILE = "ai-categories.js"
 PREFIX = '"use strict";\n\nwindow.fieldnotesAIArticles = '
 SUFFIX = '''
@@ -127,7 +128,7 @@ def retire_podcasts(records, day):
 
 def store_approved(dist, approved, day=None):
     """approved: (article, figures, podcasts, concept) for each approved review; podcasts is {locale: m4a bytes} or {},
-    and concept, the review's concept key, files the article under its category."""
+    and concept, the review's concept key, files the article under its categories."""
     archive = dist / FILENAME
     records = records_from(archive.read_text()) if archive.exists() else {locale: [] for locale in LOCALES}
     known = bilingual_ids(records)
@@ -139,9 +140,9 @@ def store_approved(dist, approved, day=None):
         identifier = "ai-" + published
         if identifier in known:
             continue
-        category = filed(concept)
-        if not category:
-            category = FALLBACK
+        categories = filed(concept)
+        if not categories:
+            categories = [FALLBACK]
             print(f"{published}: the review names no known concept, so the article is filed under {FALLBACK}.")
         if podcasts and set(podcasts) != set(LOCALES):
             raise ValueError("An article publishes both podcasts or neither")
@@ -161,7 +162,7 @@ def store_approved(dist, approved, day=None):
                 (dist / audio).write_bytes(podcasts[locale])
                 blocks.insert(0, {"type": "audio", "src": audio, "caption": PODCAST_CAPTIONS[locale]})
             by_id[locale][identifier] = {
-                "id": identifier, "period": published, "title": copy["title"], "category": category,
+                "id": identifier, "period": published, "title": copy["title"], "categories": categories,
                 "blocks": blocks, "links": copy["sources"],
             }
         known.add(identifier)

@@ -456,14 +456,40 @@
     })), group.title, idBase, onSelect);
   }
 
-  // One article of "Exploring with AI": title, date, body (folded after group.collapseLines lines), share link.
-  function aiArticle(record, group, labels) {
+  // The categories an article carries, its main one first. Older archives name one "category".
+  function filedUnder(record) {
+    return record.categories || (record.category ? [record.category] : []);
+  }
+
+  // One article of "Exploring with AI": title, then its date beside a tag for each of its categories,
+  // body (folded after group.collapseLines lines), share link. An article is listed on the tab of each
+  // of its categories; the copy on its main category's tab keeps its id, so a link to the article opens
+  // that tab, and the others get the category in theirs. Each tag links to its category's tab.
+  function aiArticle(record, group, labels, categories, slug, tab) {
     const article = element("article", "ai-article");
-    article.id = "record-" + record.id;
+    const filed = filedUnder(record);
+    article.id = "record-" + record.id + (tab === filed[0] ? "" : "-in-" + tab);
     article.append(element("h3", "tabs-title", record.title));
-    if (record.period) article.append(element("p", "record-period tabs-period", record.period));
+    const meta = element("div", "ai-meta tabs-period");
+    if (record.period) meta.append(element("p", "record-period", record.period));
+    const tags = element("ul", "ai-tags");
+    tags.setAttribute("aria-label", labels.categories);
+    for (const key of filed) {
+      const category = categories.find(item => item.key === key);
+      if (!category) continue;
+      const tag = element("a", "ai-tag", category.label);
+      tag.href = "#chapter/" + slug + "/ai-category-" + key;
+      tag.dataset.category = key;
+      const item = element("li");
+      item.append(tag);
+      tags.append(item);
+    }
+    if (tags.childElementCount) meta.append(tags);
+    if (meta.childElementCount) article.append(meta);
     const body = element("div", "read-more-content");
     recordExtras(body, record, labels);
+    // The podcast loads ahead only once, on the main category's tab.
+    if (tab !== filed[0]) for (const player of body.querySelectorAll("audio")) player.preload = "none";
     article.append(group.collapseLines > 0 ? readMore(body, group.collapseLines, labels, article.id + "-more") : body);
     const share = shareLink(record, labels);
     if (share) article.append(share);
@@ -471,18 +497,33 @@
   }
 
   // "Exploring with AI" by category: group.categories (ai-categories.js) lists the categories, each a
-  // tab that lists the articles filed under it, newest first. A category shows once an article is
-  // filed under it, and the newest article's tab opens first. A tab opens directly at
-  // #chapter/<chapter>/ai-category-<key>, and an article at #chapter/<chapter>/<its id>.
-  function categoryTabs(group, idBase, labels, locale, onSelect) {
-    const entries = group.categories.filter(category => group.records.some(record => record.category === category.key)).map(category => {
+  // tab that lists the articles carrying it, newest first. A category shows once an article carries
+  // it, and the main category of the newest article opens first. A tab opens directly at
+  // #chapter/<chapter>/ai-category-<key>, and an article at #chapter/<chapter>/<its id>, on the tab
+  // of its main category. A tag opens its category's tab in place.
+  function categoryTabs(group, idBase, labels, locale, onSelect, slug) {
+    const categories = group.categories.map(category => ({ key: category.key, label: category[locale] || category.en }));
+    const entries = categories.filter(category => group.records.some(record => filedUnder(record).includes(category.key))).map(category => {
       const panel = element("div", "tabs-panel ai-category");
       panel.id = "record-ai-category-" + category.key;
-      for (const record of group.records) if (record.category === category.key) panel.append(aiArticle(record, group, labels));
-      return { id: "ai-category-" + category.key, label: category[locale] || category.en, panel };
+      for (const record of group.records) {
+        if (filedUnder(record).includes(category.key)) panel.append(aiArticle(record, group, labels, categories, slug, category.key));
+      }
+      return { id: "ai-category-" + category.key, label: category.label, panel };
     });
-    const newest = entries.findIndex(entry => entry.id === "ai-category-" + group.records[0]?.category);
-    return tabSet(entries, group.title, idBase, onSelect, Math.max(newest, 0));
+    const newest = entries.findIndex(entry => entry.id === "ai-category-" + filedUnder(group.records[0] || {})[0]);
+    const tabs = tabSet(entries, group.title, idBase, onSelect, Math.max(newest, 0));
+    tabs.addEventListener("click", event => {
+      const tag = event.target.closest(".ai-tag");
+      const tab = tag && tabs.querySelector('[role="tab"][aria-controls="record-ai-category-' + tag.dataset.category + '"]');
+      // A click with a modifier key opens the tab's address as usual, e.g. in a new browser tab.
+      if (!tab || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      tab.click();
+      (tabs.closest(".chapter-group--tabs") || tabs).scrollIntoView({ block: "start" });
+      tab.focus({ preventScroll: true });
+    });
+    return tabs;
   }
 
   // Tabs from entries: { id, label, panel }. The tab at index initial opens first.
@@ -675,7 +716,7 @@
         block.classList.add("chapter-group--tabs");
         const onSelect = group.linkTabs && onRecordSelect;
         block.append(group.categories
-          ? categoryTabs(group, slug + "-" + groupIndex, labels, locale, onSelect)
+          ? categoryTabs(group, slug + "-" + groupIndex, labels, locale, onSelect, slug)
           : recordTabs(group, slug + "-" + groupIndex, labels, onSelect));
       } else if (group.records.length && timeline) {
         block.classList.add("chapter-group--timeline");

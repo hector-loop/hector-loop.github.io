@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .fp-bits{font-size:22px;font-weight:600;fill:var(--ink)}
+    .fp-light{fill:#fff}
+    .fp-tick{font-size:22px;fill:var(--ink)}
+    .fp-lost{font-size:22px;font-weight:600;fill:#c43d29}
+    .fp-kept{font-size:22px;font-weight:600;fill:var(--blue)}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+    <marker id="back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c43d29"/></marker>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <text class="eyebrow en" x="60" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="60" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Floating-point precision</text>
+  <text class="title zh" x="58" y="134">浮點數精度</text>
+
+  <!-- Sign, exponent and fraction bits -->
+  <text class="label" x="60" y="211">FP32</text>
+  <rect x="170" y="184" width="20" height="36" fill="var(--coral)"/>
+  <rect x="190" y="184" width="160" height="36" fill="var(--amber)"/>
+  <text class="fp-bits" x="270.0" y="210" text-anchor="middle">8</text>
+  <rect x="350" y="184" width="460" height="36" fill="var(--blue)"/>
+  <text class="fp-bits fp-light" x="580.0" y="210" text-anchor="middle">23</text>
+  <path d="M170 184h640v36h-640z" fill="none" stroke="#fff" stroke-width="2"/>
+  <text class="label" x="60" y="261">FP16</text>
+  <rect x="170" y="234" width="20" height="36" fill="var(--coral)"/>
+  <rect x="190" y="234" width="100" height="36" fill="var(--amber)"/>
+  <text class="fp-bits" x="240.0" y="260" text-anchor="middle">5</text>
+  <rect x="290" y="234" width="200" height="36" fill="var(--blue)"/>
+  <text class="fp-bits fp-light" x="390.0" y="260" text-anchor="middle">10</text>
+  <path d="M170 234h320v36h-320z" fill="none" stroke="#fff" stroke-width="2"/>
+  <text class="note en" x="510" y="260">max 65,504</text>
+  <text class="note zh" x="510" y="260">最大值 65,504</text>
+  <text class="label" x="60" y="311">BF16</text>
+  <rect x="170" y="284" width="20" height="36" fill="var(--coral)"/>
+  <rect x="190" y="284" width="160" height="36" fill="var(--amber)"/>
+  <text class="fp-bits" x="270.0" y="310" text-anchor="middle">8</text>
+  <rect x="350" y="284" width="140" height="36" fill="var(--blue)"/>
+  <text class="fp-bits fp-light" x="420.0" y="310" text-anchor="middle">7</text>
+  <path d="M170 284h320v36h-320z" fill="none" stroke="#fff" stroke-width="2"/>
+  <text class="note en" x="510" y="310">same range as FP32</text>
+  <text class="note zh" x="510" y="310">範圍和 FP32 一樣</text>
+  <rect x="850" y="186" width="20" height="20" rx="4" fill="var(--coral)"/>
+  <text class="note en" x="882" y="204">sign</text>
+  <text class="note zh" x="882" y="204">符號</text>
+  <rect x="850" y="220" width="20" height="20" rx="4" fill="var(--amber)"/>
+  <text class="note en" x="882" y="238">exponent bits</text>
+  <text class="note zh" x="882" y="238">指數位元</text>
+  <rect x="850" y="254" width="20" height="20" rx="4" fill="var(--blue)"/>
+  <text class="note en" x="882" y="272">fraction bits</text>
+  <text class="note zh" x="882" y="272">尾數位元</text>
+
+  <!-- A weight of 1 plus an update of 0.0001 -->
+  <text class="label en" x="60" y="380">Weight 1 + update 0.0001 = 1.0001?</text>
+  <text class="label zh" x="60" y="380">權重 1 加上更新量 0.0001 = 1.0001？</text>
+  <text class="label" x="60" y="454">FP16</text>
+  <path d="M170 446H1090" stroke="var(--muted)" stroke-width="3"/>
+  <path d="M170 428V464M1090 428V464" stroke="var(--ink)" stroke-width="4"/>
+  <text class="fp-tick" x="170" y="492" text-anchor="middle">1</text>
+  <text class="fp-tick" x="1090" y="492" text-anchor="middle">≈ 1.000977</text>
+  <path d="M264.2 432C254.2 404 186 404 176 424" fill="none" stroke="#c43d29" stroke-width="2.5" marker-end="url(#back)"/>
+  <circle cx="264.2" cy="446" r="8" fill="#fff" stroke="#c43d29" stroke-width="3"/>
+  <text class="fp-lost" x="284.2" y="438">1.0001</text>
+  <text class="fp-lost en" x="284.20799999999997" y="476">rounds back to 1: the update is lost</text>
+  <text class="fp-lost zh" x="284.20799999999997" y="476">捨入回 1：更新消失了</text>
+  <text class="label" x="60" y="542">FP32</text>
+  <path d="M170 526V540M175 526V540M180 526V540M185 526V540M190 526V540M195 526V540M200 526V540M205 526V540M210 526V540M215 526V540M220 526V540M225 526V540M230 526V540M235 526V540M240 526V540M245 526V540M250 526V540M255 526V540M260 526V540M265 526V540M270 526V540M275 526V540M280 526V540M285 526V540M290 526V540M295 526V540M300 526V540M305 526V540M310 526V540M315 526V540M320 526V540M325 526V540M330 526V540M335 526V540M340 526V540M345 526V540M350 526V540M355 526V540M360 526V540M365 526V540M370 526V540M375 526V540M380 526V540M385 526V540M390 526V540M395 526V540M400 526V540M405 526V540M410 526V540M415 526V540M420 526V540M425 526V540M430 526V540M435 526V540M440 526V540M445 526V540M450 526V540M455 526V540M460 526V540M465 526V540M470 526V540M475 526V540M480 526V540M485 526V540M490 526V540M495 526V540M500 526V540M505 526V540M510 526V540M515 526V540M520 526V540M525 526V540M530 526V540M535 526V540M540 526V540M545 526V540M550 526V540M555 526V540M560 526V540M565 526V540M570 526V540M575 526V540M580 526V540M585 526V540M590 526V540M595 526V540M600 526V540M605 526V540M610 526V540M615 526V540M620 526V540M625 526V540M630 526V540M635 526V540M640 526V540M645 526V540M650 526V540M655 526V540M660 526V540M665 526V540M670 526V540M675 526V540M680 526V540M685 526V540M690 526V540M695 526V540M700 526V540M705 526V540M710 526V540M715 526V540M720 526V540M725 526V540M730 526V540M735 526V540M740 526V540M745 526V540M750 526V540M755 526V540M760 526V540M765 526V540M770 526V540M775 526V540M780 526V540M785 526V540M790 526V540M795 526V540M800 526V540M805 526V540M810 526V540M815 526V540M820 526V540M825 526V540M830 526V540M835 526V540M840 526V540M845 526V540M850 526V540M855 526V540M860 526V540M865 526V540M870 526V540M875 526V540M880 526V540M885 526V540M890 526V540M895 526V540M900 526V540M905 526V540M910 526V540M915 526V540M920 526V540M925 526V540M930 526V540M935 526V540M940 526V540M945 526V540M950 526V540M955 526V540M960 526V540M965 526V540M970 526V540M975 526V540M980 526V540M985 526V540M990 526V540M995 526V540M1000 526V540M1005 526V540M1010 526V540M1015 526V540M1020 526V540M1025 526V540M1030 526V540M1035 526V540M1040 526V540M1045 526V540M1050 526V540M1055 526V540M1060 526V540M1065 526V540M1070 526V540M1075 526V540M1080 526V540M1085 526V540M1090 526V540" stroke="var(--sky)" stroke-width="1.4"/>
+  <path d="M170 533H1090" stroke="var(--muted)" stroke-width="2"/>
+  <circle cx="264.2" cy="533" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/>
+  <text class="fp-kept en" x="284.20799999999997" y="566">spacing ≈ 0.00000012: the update is kept</text>
+  <text class="fp-kept zh" x="284.20799999999997" y="566">間距約 0.00000012：更新保留下來</text>
+
+  <text class="site" x="60" y="600">hector-loop.github.io</text>
+</svg>

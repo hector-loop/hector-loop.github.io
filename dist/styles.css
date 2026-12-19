@@ -260,6 +260,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .ai-article{scroll-margin-top:1.5rem}
 .ai-article:focus-visible{outline:3px solid #4873dd;outline-offset:6px}
 .ai-article+.ai-article{margin-top:2.6rem;padding-top:2.4rem;border-top:1px solid var(--rule)}
+/* Under the title: the date, then a tag for each category, which opens that category's tab */
+.ai-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.ai-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.ai-tag{display:block;padding:.1rem .65rem;border:1px solid #c9d3ea;border-radius:999px;background:#f3f6fd;color:var(--blue);font-size:.8rem;font-weight:600;line-height:1.6;text-decoration:none;transition:background .15s}
+.ai-tag:hover{background:#e4eaf8}
+.ai-tag:focus-visible{outline-offset:2px}
 /* A long body (group.collapseLines) cut after its first lines, fading out above "Read more" */
 .read-more--closed .read-more-clip{position:relative;max-height:var(--read-more-height);overflow:clip}
 .read-more--closed .read-more-clip::after{content:"";position:absolute;inset:auto 0 0;height:var(--read-more-fade,3.4em);background:linear-gradient(#f9f8f200,var(--paper));pointer-events:none}
