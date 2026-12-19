@@ -3,6 +3,48 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-19",
+      "period": "2026-12-19",
+      "title": "慢動作多出來的畫面，是怎麼來的？",
+      "category": "applications",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-19-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-19.png",
+          "alt": "一段足球射門的底片：兩端是原始畫面，中間沿著虛線光流箭頭補出 3 張新畫面，球一格格飛向球門。下方寫著每秒 30 格、每兩格補 3 格，約成為每秒 120 格，以每秒 30 格播放就是 4 倍慢動作。",
+          "caption": "沿著光流在每兩格之間補出 3 格，每秒 30 格變成約 120 格，就是 4 倍慢動作。"
+        },
+        {
+          "type": "text",
+          "text": "當你看到慢動作影片裡多出的畫面，其實是電腦在兩張畫之間「插」出的新畫面。這些畫面不是真的存在，而是用數學方式猜出來的——就像在兩個點之間畫一條路，路的樣子，就是新畫面。"
+        },
+        {
+          "type": "text",
+          "text": "影格插補是把兩張相鄰畫面之間補上中間畫面，讓影片看起來更慢。最簡單的方法是直接混合兩張畫，但會出現兩個殘影。光流技術則能計算每個畫素移動的方向與距離，把畫素「搬」到正確位置，再合成新畫面，讓畫面更自然。"
+        },
+        {
+          "type": "text",
+          "text": "假設影片每秒 30 格，兩格之間補 3 格，總共變成每秒 120 格。當以每秒 30 格播放時，視覺上就變成 4 倍慢動作。若移動距離大或物體被遮擋，光流難以準確對齊，就會出現錯位或殘影，這時特別要注意畫面品質。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Jiang 等人｜Super SloMo（CVPR 2018）",
+          "href": "https://arxiv.org/abs/1712.00080"
+        },
+        {
+          "label": "經典電腦視覺論文｜Determining Optical Flow（Horn 與 Schunck，Artificial Intelligence 1981）",
+          "href": "https://doi.org/10.1016/0004-3702(81)90024-2"
+        }
+      ],
+      "share": "ai/2026-12-19/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-18",
       "period": "2026-12-18",
       "title": "為什麼電子這麼多，還能算得出來？",
@@ -296,6 +338,48 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-19",
+      "period": "2026-12-19",
+      "title": "What Creates the Extra Frames in Slow Motion?",
+      "category": "applications",
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-19-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-19-en.png",
+          "alt": "A film strip of a soccer shot flying into the goal: two original frames at the ends and three new frames in between, with the ball placed along a dashed optical-flow arrow. Below, 30 fps plus 3 frames in each gap gives about 120 fps, which played back at 30 fps is 4× slow motion.",
+          "caption": "Three frames synthesized along the optical flow turn 30 fps into about 120 fps, or 4× slow motion."
+        },
+        {
+          "type": "text",
+          "text": "The extra frames in slow motion are mathematically generated, not real. Computers 'interpolate' frames between two shots—like drawing a path between two points—making motion appear smoother and slower."
+        },
+        {
+          "type": "text",
+          "text": "Frame interpolation adds middle frames between adjacent ones to slow down motion. Simple blending causes double images. Optical flow calculates pixel movement, relocating each pixel to its correct spot before combining, creating more natural results."
+        },
+        {
+          "type": "text",
+          "text": "If a 30-frame-per-second video inserts 3 frames between each pair, it becomes 120 frames per second. Playing it at 30 fps gives a 4x slow motion effect. Large movements or occlusions cause optical flow errors, leading to misalignment or ghosting—quality drops then."
+        }
+      ],
+      "links": [
+        {
+          "label": "Jiang et al.: Super SloMo (CVPR 2018)",
+          "href": "https://arxiv.org/abs/1712.00080"
+        },
+        {
+          "label": "Classic computer vision paper: Determining Optical Flow (Horn and Schunck, Artificial Intelligence 1981)",
+          "href": "https://doi.org/10.1016/0004-3702(81)90024-2"
+        }
+      ],
+      "share": "ai/2026-12-19/en/"
+    },
     {
       "id": "ai-2026-12-18",
       "period": "2026-12-18",
