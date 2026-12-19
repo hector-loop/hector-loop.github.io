@@ -171,7 +171,10 @@
     const [slug, recordId] = hash.startsWith("chapter/") ? hash.slice(8).split("/") : [];
     if (slug && Object.hasOwn(themes, slug)) {
       main.className = "chapter-page shell";
+      let opening = false;
       main.replaceChildren(window.renderChapter(slug, locale, ui, url.searchParams.get("media"), id => {
+        // Opening the tab of a linked article keeps the article's address.
+        if (opening) return;
         const hash = "#chapter/" + slug + "/" + id;
         if (location.hash !== hash) {
           history.replaceState(history.state, "", hash);
@@ -185,18 +188,23 @@
       document.querySelector('meta[name="description"]').content = themes[slug].intro;
       const selection = main.querySelector(".chapter-notebook")?.dataset.selection;
       const record = recordId && document.getElementById("record-" + recordId);
-      // A record in tabs is a tab panel: open its tab first.
-      const tabbed = record?.getAttribute("role") === "tabpanel";
-      if (tabbed) main.querySelector('[role="tab"][aria-controls="' + record.id + '"]')?.click();
+      // A record in tabs is a tab panel, or an article in one (Exploring with AI): open its tab first.
+      const panel = record?.closest('[role="tabpanel"]');
+      const tabbed = record === panel;
+      opening = true;
+      if (panel) main.querySelector('[role="tab"][aria-controls="' + panel.id + '"]')?.click();
+      opening = false;
       // On a timeline, scroll to the whole entry so a year shown above the card stays in view;
-      // in tabs, to the whole group so its heading and tab list stay in view.
-      const target = record?.closest(".timeline-item, .chapter-group--tabs") || record || (selection && selection !== "photo" && document.getElementById("media-" + selection));
+      // in tabs, to the whole group so its heading and tab list stay in view, unless the article is
+      // further down its tab.
+      const lower = panel && !tabbed && record !== panel.firstElementChild;
+      const target = (lower ? record : record?.closest(".timeline-item, .chapter-group--tabs")) || record || (selection && selection !== "photo" && document.getElementById("media-" + selection));
       if (target) target.scrollIntoView({block: "start"});
       else window.scrollTo(0, 0);
       if (record) {
         if (!tabbed) {
           record.tabIndex = -1;
-          record.classList.add("record-card--target");
+          if (!panel) record.classList.add("record-card--target");
         }
         record.focus({preventScroll:true});
       } else if (!initial) main.querySelector("h1").focus({preventScroll:true});

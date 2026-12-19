@@ -9,6 +9,7 @@ from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
 from article import LOCALES, check_article, reviewed_content, reviewed_podcasts
+from categories import FALLBACK, filed
 from mailbox_review import (explicit_approval, full_message, newest_reviews, originals, reply_shape, review_headers,
                             sent_mail)
 
@@ -24,6 +25,8 @@ PODCAST_CAPTIONS = {"zh-Hant": "Podcast｜NotebookLM 依本文與延伸閱讀生
 
 ROOT = Path(__file__).resolve().parents[2]
 FILENAME = "ai-explorations.js"
+# The site lists the articles by category (ai-categories.js), each category on its own tab.
+CATEGORIES_FILE = "ai-categories.js"
 PREFIX = '"use strict";\n\nwindow.fieldnotesAIArticles = '
 SUFFIX = '''
 ;
@@ -31,6 +34,7 @@ SUFFIX = '''
 for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI"]]) {
   window.fieldnotesChapters[locale]["education-research"].groups.unshift({
     title, fields: {}, linkTabs: true, collapseLines: 3, records: window.fieldnotesAIArticles[locale],
+    categories: window.fieldnotesAICategories,
   });
 }
 '''
@@ -122,18 +126,23 @@ def retire_podcasts(records, day):
 
 
 def store_approved(dist, approved, day=None):
-    """approved: (article, figures, podcasts) for each approved review; podcasts is {locale: m4a bytes} or {}."""
+    """approved: (article, figures, podcasts, concept) for each approved review; podcasts is {locale: m4a bytes} or {},
+    and concept, the review's concept key, files the article under its category, with its tags."""
     archive = dist / FILENAME
     records = records_from(archive.read_text()) if archive.exists() else {locale: [] for locale in LOCALES}
     known = bilingual_ids(records)
     by_id = {locale: {r["id"]: r for r in records[locale]} for locale in LOCALES}
     added = set()
-    for article, figures, podcasts in approved:
+    for article, figures, podcasts, concept in approved:
         check_article(article, figures)
         published = article["date"]
         identifier = "ai-" + published
         if identifier in known:
             continue
+        found = filed(concept)
+        if not found:
+            print(f"{published}: the review names no known concept, so the article is filed under {FALLBACK}.")
+        category, tags = found or (FALLBACK, [])
         if podcasts and set(podcasts) != set(LOCALES):
             raise ValueError("An article publishes both podcasts or neither")
         for locale in LOCALES:
@@ -152,7 +161,7 @@ def store_approved(dist, approved, day=None):
                 (dist / audio).write_bytes(podcasts[locale])
                 blocks.insert(0, {"type": "audio", "src": audio, "caption": PODCAST_CAPTIONS[locale]})
             by_id[locale][identifier] = {
-                "id": identifier, "tab": published, "period": published, "title": copy["title"],
+                "id": identifier, "period": published, "title": copy["title"], "category": category, "tags": tags,
                 "blocks": blocks, "links": copy["sources"],
             }
         known.add(identifier)
@@ -164,12 +173,14 @@ def store_approved(dist, approved, day=None):
         archive.write_text(PREFIX + json.dumps(records, ensure_ascii=False, indent=2) + SUFFIX)
         index = dist / "index.html"
         html = index.read_text()
-        script = f'<script defer src="{FILENAME}"></script>'
-        if script not in html:
-            anchor = '<script defer src="app.js"></script>'
-            if html.count(anchor) != 1:
-                raise ValueError("Could not locate the site's chapter entry point")
-            index.write_text(html.replace(anchor, script + "\n  " + anchor))
+        # The articles load before app.js, and the categories before the articles.
+        for name, before in ((FILENAME, "app.js"), (CATEGORIES_FILE, FILENAME)):
+            script, anchor = (f'<script defer src="{src}"></script>' for src in (name, before))
+            if script not in html:
+                if html.count(anchor) != 1:
+                    raise ValueError("Could not locate the site's chapter entry point")
+                html = html.replace(anchor, script + "\n  " + anchor)
+        index.write_text(html)
     return added
 
 
@@ -222,7 +233,7 @@ def main():
                 continue
             podcasts = reviewed_podcasts(review, day)
             print(f"{day}: approved; publishing both editions" + (" with their podcasts." if podcasts else "."))
-            approved.append((article, figures, podcasts))
+            approved.append((article, figures, podcasts, str(review["X-HL-Concept"] or "").strip() or None))
             queued.add(day)
     changed = store_approved(dist, approved)
     existing |= changed

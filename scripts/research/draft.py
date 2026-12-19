@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from article import make_message, reviewed_content, reviewed_podcasts
-from concepts import CONCEPTS, EXPERIENCE, PAST_TOPICS
+from concepts import CONCEPTS, EXPERIENCE
 from mailbox_review import (credentials, deliver_to_inbox, inbox_report, originals, review_headers,
                             review_state, sent_mail, test_history)
 from podcast import ARTICLE, saved
@@ -49,8 +49,10 @@ RECENCY = (("ti", 183), ("abs", 31))
 CLASSICS = {paper["href"] for concept in CONCEPTS for paper in concept.get("classics", ())}
 # Concepts tried in turn when arXiv has no unsent preprint on the next one.
 ATTEMPTS = 5
-# A concept waits this many days after a related one was written.
+# A concept waits this many days after one in its category, or one related to it, was written.
 WEEK = 7
+# Each concept is written once: the review email says how many are left once they are this few.
+FEW_LEFT = 7
 # The page shows the illustration and the opening paragraph, at most three lines on a desktop page;
 # "Read more" opens the other two. Lengths: (shortest, longest) of each field, Chinese counted in
 # full-width characters (half for Latin letters, digits and spaces), English in characters.
@@ -104,30 +106,43 @@ def topics(concept):
     return {concept["key"], *concept["topics"]}
 
 
-def last_related(written):
-    """The day each topic was last written, from the concepts' last reviews and the reviews before concepts were recorded."""
+def category(concept):
+    return {concept["category"]}
+
+
+def last_written(written, names):
+    """The day each name was last written, from the concepts' last reviews; names(concept) is its topics or its category."""
     days = {}
     for concept in CONCEPTS:
         day = written.get(concept["key"])
-        for topic in topics(concept) if day else ():
-            days[topic] = max(day, days.get(topic, day))
-    for day, past in PAST_TOPICS.items():
-        for topic in past:
-            days[topic] = max(day, days.get(topic, day))
+        for name in names(concept) if day else ():
+            days[name] = max(day, days.get(name, day))
     return days
 
 
-def concept_order(written):
-    """Concepts unrelated to anything written in the past week come first: those never written, in
-    their listed order, then the one written longest ago. Concepts related to a recent article follow,
-    the one whose related article is oldest first."""
-    days = last_related(written)
+def unwritten(written):
+    """The concepts no review has written, in their listed order: each concept is written once."""
+    return [concept for concept in CONCEPTS if concept["key"] not in written]
+
+
+def concept_order(written, tested=None):
+    """The unwritten concepts, best first. Those whose category was written in the past week come last,
+    and before them those that share a topic with a concept written in the past week. Otherwise the
+    category written longest ago, or never, comes first, and within it the concepts in their listed order.
+    tested: for a test email, the day each concept was last tested; those come after the untested
+    ones, and their categories and topics count as written."""
+    tested = tested or {}
+    history = dict(written)
+    for key, day in tested.items():
+        history[key] = max(day, history.get(key, day))
+    categories, related = last_written(history, category), last_written(history, topics)
     recent = (TODAY - timedelta(days=WEEK - 1)).isoformat()
 
     def order(concept):
-        related = max((days.get(topic, "") for topic in topics(concept)), default="")
-        return (True, related) if related >= recent else (False, written.get(concept["key"], ""))
-    return sorted(CONCEPTS, key=order)
+        filed = categories.get(concept["category"], "")
+        topic = max((related.get(name, "") for name in topics(concept)), default="")
+        return filed >= recent, topic >= recent, tested.get(concept["key"], ""), filed
+    return sorted(unwritten(written), key=order)
 
 
 def recent_research(concept, used):
@@ -184,20 +199,22 @@ def add_discussion(paper):
         paper.update(comments=forum.notes[:3], forum_url=forum_url)
 
 
-def select_source(used, written, skip=()):
+def select_source(used, written, skip=(), tested=None):
     """The next concept, other than those in skip, with a paper no review has cited. Recent preprints and
     classic computer vision papers take turns: the kind cited less often so far is tried first, and the
     other when the concept has none of that kind left."""
     finders = (classic_paper, recent_research) if len(used & CLASSICS) < len(used - CLASSICS) else (recent_research, classic_paper)
-    for concept in [c for c in concept_order(written) if c["key"] not in skip][:ATTEMPTS]:
+    if not unwritten(written):
+        raise RuntimeError("Every concept in concepts.py has been written: add new concepts to write more articles")
+    for concept in [c for c in concept_order(written, tested) if c["key"] not in skip][:ATTEMPTS]:
         paper = next(filter(None, (find(concept, used) for find in finders)), None)
         if not paper:
             print(f"No recent preprint or classic paper on {concept['key']} is unsent; trying the next concept.")
             continue
         paper.update(concept=concept["key"], comments=[])
         add_discussion(paper)
-        last = written.get(concept["key"])
-        print(f"Chose {concept['key']} ({f'last written {last}' if last else 'not written before'}), "
+        last = (tested or {}).get(concept["key"])
+        print(f"Chose {concept['key']} (filed under {concept['category']}{f', last tested {last}' if last else ''}), "
               f"supplemented by {paper['url']} ({paper['date'] if paper['kind'] == 'recent' else 'classic, ' + paper['venue']})"
               + (f" and {len(paper['comments'])} reader comments." if paper["comments"] else "."))
         return paper
@@ -207,21 +224,22 @@ def select_source(used, written, skip=()):
 def prepare_selection():
     if os.environ.get("REVIEW_DAY") == "yesterday":
         print(f"Drafting the late review of {TODAY}.")
+    tested = {}
     with sent_mail() as mail:
         sent_today, used, written = review_state(mail, TODAY.isoformat())
         if os.environ.get("TEST") == "true":
             # Tests never count as reviews, but a new test should not repeat an earlier test's paper or concept.
-            tested, concepts = test_history(review_headers(mail))
-            used |= tested
-            for key, day in concepts.items():
-                written[key] = max(day, written.get(key, day))
+            papers, tested = test_history(review_headers(mail))
+            used |= papers
     if sent_today:
         print("The owner's Sent folder already contains today's bilingual review.")
         if os.environ.get("PREVIEW") != "true":
             return
-    paper = select_source(used, written)
+    left = len(unwritten(written))
+    print(f"{left} concept(s) in concepts.py have not been written.")
+    paper = select_source(used, written, tested=tested)
     # The write step has no mail access, so it gets what it needs to choose the next concept itself.
-    selection = {"paper": paper, "used": sorted(used), "written": written}
+    selection = {"paper": paper, "used": sorted(used), "written": written, "tested": tested}
     (TMP / "hl-research-source.json").write_text(json.dumps(selection, ensure_ascii=False))
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print("ready=true", file=out)
@@ -417,9 +435,9 @@ def write():
             if len(failed) == WRITTEN_CONCEPTS:
                 raise
             print(f"{error} on {paper['concept']}; it stays unwritten, and the next concept takes its turn.")
-            paper = select_source(set(selection["used"]), selection["written"], skip=failed)
-    contents = make_message(article, figures, test=os.environ.get("TEST") == "true",
-                            paper=paper["url"], concept=paper["concept"]).as_bytes()
+            paper = select_source(set(selection["used"]), selection["written"], skip=failed, tested=selection.get("tested"))
+    contents = make_message(article, figures, test=os.environ.get("TEST") == "true", paper=paper["url"],
+                            concept=paper["concept"], left=concepts_left(selection)).as_bytes()
     saved, pictures = reviewed_content(BytesParser(policy=policy.default).parsebytes(contents), article["date"])
     if saved != article or pictures != figures:
         raise ValueError("Review email did not preserve both editions and both images")
@@ -429,6 +447,12 @@ def write():
     print("Chinese and English text, sources and both illustrations verified in the review email.")
 
 
+def concepts_left(selection):
+    """How many concepts are left after this article, for the review email to say once they are few, or None."""
+    left = len(unwritten(selection["written"])) - 1 if selection else None
+    return left if left is not None and left <= FEW_LEFT else None
+
+
 def with_podcasts(message):
     """The review email again, with both podcasts that podcast.py made attached, or a note that there are none."""
     from email import policy
@@ -436,8 +460,11 @@ def with_podcasts(message):
     day = json.loads(ARTICLE.read_text())["date"]
     article, figures = reviewed_content(message, day)
     audio = saved()
+    source = TMP / "hl-research-source.json"
+    selection = json.loads(source.read_text()) if source.exists() else None
     rebuilt = make_message(article, figures, test=os.environ.get("TEST") == "true", paper=str(message["X-HL-Paper"]).strip(),
-                           concept=str(message["X-HL-Concept"] or "").strip() or None, audio=audio, audio_missing=not audio)
+                           concept=str(message["X-HL-Concept"] or "").strip() or None, left=concepts_left(selection),
+                           audio=audio, audio_missing=not audio)
     parsed = BytesParser(policy=policy.default).parsebytes(rebuilt.as_bytes())
     if (reviewed_content(parsed, day) != (article, figures)
             or reviewed_podcasts(parsed, day) != {locale: data for locale, (data, _) in (audio or {}).items()}):

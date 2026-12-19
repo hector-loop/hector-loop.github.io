@@ -6,6 +6,8 @@ from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
+from categories import filed, label
+
 OWNER = "hectormao1025@gmail.com"
 SENDER_NAME = "Hector’s Loop"
 LOCALES = ("zh-Hant", "en")
@@ -57,8 +59,24 @@ def edition_parts(locale, copy):
     return plain, html
 
 
-def make_message(article, figures, test=False, paper=None, concept=None, revision=None, audio=None, audio_missing=False):
-    """The review email. audio: {locale: (m4a bytes, seconds)} for both editions; audio_missing says NotebookLM made none."""
+def filing(concept, left=None):
+    """Where the article will be filed and what it tags, and, once few concepts are left, how many."""
+    found = filed(concept) if concept else None
+    note = ""
+    if found:
+        category, tags = found
+        note = f"這篇會歸在「{label(category)}」" + (f"，標籤：{'、'.join(label(tag) for tag in tags)}" if tags else "") + "。"
+    if left == 0:
+        note += "這是 concepts.py 最後一個還沒寫過的概念；補充新的概念之前，不會再寄審稿信。"
+    elif left is not None:
+        note += f"concepts.py 還沒寫過的概念只剩 {left} 個；用完之後，要補充新的概念才會再寄審稿信。"
+    return note
+
+
+def make_message(article, figures, test=False, paper=None, concept=None, revision=None, audio=None, audio_missing=False,
+                 left=None):
+    """The review email. audio: {locale: (m4a bytes, seconds)} for both editions; audio_missing says NotebookLM made none;
+    left: how many unwritten concepts are left after this one, said when they are few."""
     check_article(article, figures)
     if audio and set(audio) != set(LOCALES):
         raise ValueError("A review email carries both podcasts or neither")
@@ -86,6 +104,7 @@ def make_message(article, figures, test=False, paper=None, concept=None, revisio
         greeting += f"兩集 podcast 在附件：{listing}。"
     elif audio_missing:
         greeting += "這次沒有 podcast：NotebookLM 沒有順利做出兩集，同意發佈後只刊登文字。"
+    greeting += filing(concept, left)
     sections = [edition_parts(locale, editions[locale]) for locale in LOCALES]
     msg = EmailMessage()
     msg["From"] = f"{SENDER_NAME} <{OWNER}>"
