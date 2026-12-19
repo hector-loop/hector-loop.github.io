@@ -13,6 +13,7 @@ window.fieldnotesChapterLabels = {
     readMore: "Read more",
     readLess: "Show less",
     share: "Share this article",
+    shareRecord: "Share this entry",
     copied: "Link copied",
   },
 };
@@ -33,7 +34,9 @@ window.fieldnotesChapterLabels = {
 // hide the line under the title, showEssay: false to hide its essay, and
 // showRecords: false to hide its records section (headings and empty notes
 // included). The content stays here either way. coverNotes adds paragraphs under the cover
-// photo, like notes on a media item.
+// photo, like notes on a media item. shareRecords: true gives each record with an id a
+// "Share this entry" link to its share page, <chapter>/<id>/<language>/, which
+// node scripts/share-pages.mjs writes; in a gallery, that address opens the record.
 window.fieldnotesChapters = {
   en: {
     "education-research": {
@@ -232,11 +235,15 @@ window.fieldnotesChapters = {
       recordsTitle: "Service & involvement",
       empty: "Personal volunteering and community partnership details are being prepared.",
       layout: "gallery", // square photo tiles; each opens the whole record
+      shareRecords: true, // each record with an id has a share page (scripts/share-pages.mjs)
       fields: { initiative: "Initiative", organization: "Community partner", role: "Role", period: "Dates", contribution: "Contribution", reflection: "Reflection" },
       // Newest first. Copy a record to add another; leave out any field you don't need.
-      // Every record follows one shape: period, title, organization, summary,
-      // initiative and role, then a film or photos, then one link.
+      // Every record follows one shape: id, period, title, organization, summary,
+      // initiative and role, then a film or photos, then one link. The id (the same
+      // in both languages) gives the record its address and share page:
+      // after adding or editing a record, run node scripts/share-pages.mjs.
       records: [{
+        id: "icrt-radio",
         title: "Mom, I’m on the radio!",
         organization: "Taiwan Foundation for Rare Disorders",
         period: "Dec 2, 2026",
@@ -250,6 +257,7 @@ window.fieldnotesChapters = {
           caption: "Listen to the ICRT segment",
         }],
       }, {
+        id: "night-market-exhibition",
         title: "Let’s Go to the Night Market: TFRD 2026 Creative Arts Exhibition",
         organization: "Taiwan Foundation for Rare Disorders",
         period: "Oct 17, 2026",
@@ -263,6 +271,7 @@ window.fieldnotesChapters = {
         }],
         links: [{ href: "https://www.tfrd.org.tw/tfrd/news/content/id/3804", label: "Read the exhibition notice on TFRD’s site (in Chinese)" }],
       }, {
+        id: "welfare-center-video",
         title: "TFRD Welfare Center English introduction",
         organization: "Taiwan Foundation for Rare Disorders",
         period: "Dec 2025",
@@ -276,6 +285,7 @@ window.fieldnotesChapters = {
         }],
         links: [{ href: "https://www.youtube.com/watch?v=eRb6HS6_7lc&t=428s", label: "Watch on YouTube (my part starts at 7:08)" }],
       }, {
+        id: "nana-dreamland",
         title: "Firefly Story Island I (2): Nana’s Dreamland",
         organization: "Taiwan Foundation for Rare Disorders",
         period: "Oct 2024",

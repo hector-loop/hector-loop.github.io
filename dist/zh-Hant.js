@@ -22,7 +22,7 @@ window.fieldnotesChapterLabels["zh-Hant"] = {
   back: "返回主題索引",
   notebook: "照片與影片", photo: "照片", enlarge: "放大照片", play: "播放影片",
   externalVideo: "在 YouTube 觀看", video: "YouTube 影片", resource: "查看相關資料",
-  readMore: "閱讀更多", readLess: "收合", share: "分享這篇文章", copied: "已複製連結",
+  readMore: "閱讀更多", readLess: "收合", share: "分享這篇文章", shareRecord: "分享這則紀錄", copied: "已複製連結",
 };
 
 window.fieldnotesChapters["zh-Hant"] = {
@@ -201,10 +201,13 @@ window.fieldnotesChapters["zh-Hant"] = {
     ],
     recordsTitle: "服務參與", empty: "志願服務經歷與社區合作紀錄待補。",
     layout: "gallery", // 方形照片格，點開才是完整內容
+    shareRecords: true, // 有 id 的每一筆都有分享頁（scripts/share-pages.mjs）
     fields: { initiative: "服務計畫", organization: "社區合作夥伴", role: "擔任角色", period: "服務期間", contribution: "服務內容", reflection: "心得與反思" },
     // 新的放最前面。要新增一筆就複製一筆修改；用不到的欄位可以省略。
-    // 每一筆的格式都一樣：時間、標題、單位、說明、服務計畫與角色，接著影片或照片，最後一個連結。
+    // 每一筆的格式都一樣：id、時間、標題、單位、說明、服務計畫與角色，接著影片或照片，最後一個連結。
+    // id 兩種語言要相同，是這一筆的網址與分享頁；新增或修改後執行 node scripts/share-pages.mjs。
     records: [{
+      id: "icrt-radio",
       title: "媽！我上廣播了！",
       organization: "罕見疾病基金會",
       period: "2026 年 12 月 2 日",
@@ -218,6 +221,7 @@ window.fieldnotesChapters["zh-Hant"] = {
         caption: "收聽 ICRT 節目錄音",
       }],
     }, {
+      id: "night-market-exhibition",
       title: "相揪迺夜市：2026 罕見疾病文創成果展",
       organization: "罕見疾病基金會",
       period: "2026 年 10 月 17 日",
@@ -231,6 +235,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       }],
       links: [{ href: "https://www.tfrd.org.tw/tfrd/news/content/id/3804", label: "到罕病基金會網站看展覽公告" }],
     }, {
+      id: "welfare-center-video",
       title: "罕見家園英文簡介",
       organization: "罕見疾病基金會",
       period: "2025 年 12 月",
@@ -244,6 +249,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       }],
       links: [{ href: "https://www.youtube.com/watch?v=eRb6HS6_7lc&t=428s", label: "到 YouTube 觀看（我的段落從 7:08 開始）" }],
     }, {
+      id: "nana-dreamland",
       title: "《螢火蟲故事島 I》第 2 冊：Nana’s Dreamland 英文版",
       organization: "罕見疾病基金會",
       period: "2024 年 10 月",

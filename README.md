@@ -19,6 +19,16 @@ Then open http://localhost:8000.
 - English interface text: `dist/content.js`
 - Styles: `dist/styles.css`
 
+## Share Volunteering entries
+
+Each Volunteering entry has an `id`, the same in both languages. When you open an entry, the address changes to `#chapter/volunteering/<id>`. The entry has a “Share this entry” (分享這則紀錄) button. On a phone, the button opens the share sheet. On a computer, it copies the link. The link points to the entry's share page at `volunteering/<id>/<language>/`. Link previews there show the entry's title, summary and photo, or the poster for a video. Opening the page shows the entry on the site. After adding or editing an entry, run:
+
+```sh
+node scripts/share-pages.mjs
+```
+
+The script writes the share pages and removes pages for entries that no longer exist. Commit the pages with the change. Run `node scripts/share-pages.mjs --check` to confirm the pages are up to date.
+
 ## Publish
 
 Pushing to `main` deploys `dist/` to GitHub Pages through `.github/workflows/pages.yml`.

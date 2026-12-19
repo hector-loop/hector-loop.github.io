@@ -270,7 +270,8 @@
   }
 
   // Every record, in a list or on a timeline, is the same card: period, title
-  // (or role), organization, summary, points, other fields, then blocks and links.
+  // (or role), organization, summary, points, other fields, then blocks, links
+  // and its share link (record.share, labeled labels.shareRecord).
   // A record with an id can be opened directly at #chapter/<chapter>/<id>.
   // Options: side (chapter.recordMedia "side") puts the text and links in a
   // column on the left and the photos and videos in a narrower one on the
@@ -298,6 +299,8 @@
       text.append(details);
     }
     recordExtras(text, record, labels, aside, links, enlarge);
+    const share = shareLink(record, labels, labels.shareRecord);
+    if (share) links.append(share);
     if (side) {
       card.append(text);
       if (aside.childElementCount) {
@@ -369,16 +372,17 @@
   }
 
   // A record with a share page (record.share, such as "ai/2026-12-13/en/") gets
-  // a link to it. A click opens the device's share sheet, or else copies the
-  // address; the link itself works too, for a right click or without script.
+  // a link to it, labeled text (default labels.share). A click opens the device's
+  // share sheet, or else copies the address; the link itself works too, for a
+  // right click or without script.
   const shareIcon = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4m-7.6 6.8 7.6 4.4"/></svg>';
-  function shareLink(record, labels) {
+  function shareLink(record, labels, text = labels.share) {
     const url = safeURL(record.share);
     if (!url) return null;
     const link = element("a", "share-link");
     link.href = url;
     link.innerHTML = shareIcon;
-    const label = element("span", "", labels.share);
+    const label = element("span", "", text);
     label.setAttribute("aria-live", "polite");
     link.append(label);
     let reset;
@@ -391,7 +395,7 @@
       }
       label.textContent = labels.copied;
       clearTimeout(reset);
-      reset = setTimeout(() => { label.textContent = labels.share; }, 2500);
+      reset = setTimeout(() => { label.textContent = text; }, 2500);
     }
     link.addEventListener("click", async event => {
       const data = { title: record.title, url };
@@ -582,7 +586,7 @@
   // One tile of a gallery (chapter.layout "gallery"): the record's first photo
   // (or video poster, marked ▶) as a square, with its title and the start of its summary
   // along the bottom edge. A click builds the whole record, photo beside text,
-  // and hands it to app.js in a "record-open" event to show in the viewer.
+  // and hands it to app.js in a "record-open" event ({ card, id }) to show in the viewer.
   // An image block's position (CSS object-position, e.g. "70% 40%") picks
   // which part of the photo the square keeps.
   function galleryTile(record, group, labels) {
@@ -614,8 +618,8 @@
     if (record.summary) text.append(element("span", "gallery-summary", record.summary));
     tile.append(text);
     tile.addEventListener("click", () => {
-      const detail = recordCard(record, group.fields, labels, "record-detail", { side: true, enlarge: false, anchor: false });
-      tile.dispatchEvent(new CustomEvent("record-open", { bubbles: true, detail }));
+      const card = recordCard(record, group.fields, labels, "record-detail", { side: true, enlarge: false, anchor: false });
+      tile.dispatchEvent(new CustomEvent("record-open", { bubbles: true, detail: { card, id: record.id } }));
     });
     item.append(tile);
     return item;
@@ -659,7 +663,11 @@
       body.classList.add("chapter-body--solo");
     }
     const records = element("section", "chapter-records");
-    const groups = chapter.groups || [{ title: chapter.recordsTitle, empty: chapter.empty, fields: chapter.fields, records: chapter.records }];
+    // chapter.shareRecords: each record with an id has a share page at <chapter>/<id>/<locale>/,
+    // written by scripts/share-pages.mjs.
+    const shared = group => !chapter.shareRecords ? group : { ...group, records: group.records.map(record =>
+      record.id ? { ...record, share: slug + "/" + record.id + "/" + locale + "/" } : record) };
+    const groups = (chapter.groups || [{ title: chapter.recordsTitle, empty: chapter.empty, fields: chapter.fields, records: chapter.records }]).map(shared);
     groups.forEach((group, groupIndex) => {
       const block = element("div", "chapter-group");
       block.append(element("h2", "chapter-subheading", group.title));

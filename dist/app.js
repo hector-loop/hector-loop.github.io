@@ -91,16 +91,35 @@
     viewer.querySelector("button").onclick = () => viewer.close();
     viewer.showModal();
   }
+  // Changes the address without a new history entry or a hashchange.
+  function setHash(hash) {
+    if (location.hash === hash) return;
+    history.replaceState(history.state, "", hash);
+    refreshEditionLinks();
+  }
+  // While a gallery record with an id is open, the address points to it (#chapter/<slug>/<id>),
+  // the address its share page opens; closing it returns to the chapter's address.
+  let recordHash = null;
   viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
-  viewer.addEventListener("close", () => viewer.replaceChildren());
+  viewer.addEventListener("close", () => {
+    // The close event comes later: by then a link may have opened the viewer again.
+    if (viewer.open) return;
+    viewer.replaceChildren();
+    if (recordHash && location.hash === recordHash) setHash(recordHash.slice(0, recordHash.lastIndexOf("/")));
+    recordHash = null;
+  });
   // A gallery tile (chapters.js) opens its whole record in the viewer.
   main.addEventListener("record-open", event => {
+    const { card, id } = event.detail;
     viewer.innerHTML = '<div class="viewer-inner viewer-record"><button class="icon-button viewer-close" aria-label="' + esc(ui.close) + '">' + icon("close") + '</button></div>';
-    const title = event.detail.querySelector(".record-title");
+    const title = card.querySelector(".record-title");
     if (title) title.id = "viewer-title";
-    viewer.firstChild.append(event.detail);
+    viewer.firstChild.append(card);
     viewer.querySelector("button").onclick = () => viewer.close();
     viewer.showModal();
+    const chapter = location.hash.match(/^#chapter\/[\w-]+/);
+    recordHash = id && chapter ? chapter[0] + "/" + id : null;
+    if (recordHash) setHash(recordHash);
   });
 
   function renderCards() {
@@ -174,12 +193,7 @@
       let opening = false;
       main.replaceChildren(window.renderChapter(slug, locale, ui, url.searchParams.get("media"), id => {
         // Opening the tab of a linked article keeps the article's address.
-        if (opening) return;
-        const hash = "#chapter/" + slug + "/" + id;
-        if (location.hash !== hash) {
-          history.replaceState(history.state, "", hash);
-          refreshEditionLinks();
-        }
+        if (!opening) setHash("#chapter/" + slug + "/" + id);
       }));
       syncMediaSelection();
       atHome = false;
@@ -201,7 +215,12 @@
       const target = (lower ? record : record?.closest(".timeline-item, .chapter-group--tabs")) || record || (selection && selection !== "photo" && document.getElementById("media-" + selection));
       if (target) target.scrollIntoView({block: "start"});
       else window.scrollTo(0, 0);
-      if (record) {
+      // A gallery record opens in the viewer, which returns focus to its tile when it closes.
+      const tile = record?.classList.contains("gallery-item") && record.querySelector(".gallery-tile");
+      if (tile) {
+        tile.focus({preventScroll:true});
+        tile.click();
+      } else if (record) {
         if (!tabbed) {
           record.tabIndex = -1;
           if (!panel) record.classList.add("record-card--target");
