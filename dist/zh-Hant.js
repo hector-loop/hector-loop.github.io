@@ -207,7 +207,8 @@ window.fieldnotesChapters["zh-Hant"] = {
     records: [{
       title: "媽！我上廣播了！",
       organization: "罕見疾病基金會",
-      summary: "帶著老婆一起為「罕見疾病基金會」來上 ICRT，一個從小哀嚎學習的英文的電台，今天竟然來個處女秀🤣，實在太榮幸啦！",
+      period: "2026 年 12 月 2 日",
+      summary: "帶著老婆一起為「罕見疾病基金會」來上 ICRT，一個從小哀嚎學習英文的電台，今天竟然來個處女秀🤣，實在太榮幸啦！",
       blocks: [{
         type: "image", src: "media/icrt-photo.jpg",
         alt: "ICRT 錄音室裡，紅色的 ON AIR 燈號和橘色的 ICRT FM 看板下，一位戴耳機、穿卡其色外套的來賓對著麥克風說話。右邊戴耳機、穿灰色連帽外套的主持人坐在橘色麥克風前，旁邊的螢幕顯示著聲波；畫面左邊有人雙手交握抵著下巴，笑著聆聽。",

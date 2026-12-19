@@ -239,6 +239,7 @@ window.fieldnotesChapters = {
       records: [{
         title: "Mom, I’m on the radio!",
         organization: "Taiwan Foundation for Rare Disorders",
+        period: "Dec 2, 2026",
         summary: "My wife and I went on ICRT for the Taiwan Foundation for Rare Disorders. I grew up groaning my way through English with this station, and today I made my on-air debut 🤣. What an honor!",
         blocks: [{
           type: "image", src: "media/icrt-photo.jpg",
