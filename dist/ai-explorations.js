@@ -315,7 +315,7 @@ window.fieldnotesAIArticles = {
         },
         {
           "type": "text",
-          "text": "A water molecule has 10 electrons—directly solving would require 30 spatial variables. Benzene has than 126. If each electron moves randomly, how do we handle it? The answer: we don’t track position. We track electron density."
+          "text": "A water molecule has 10 electrons—directly solving would require 30 spatial variables. Benzene would need 126. If each electron moves randomly, how do we handle it? The answer: we don’t track position. We track electron density."
         },
         {
           "type": "text",
