@@ -9,7 +9,7 @@ window.fieldnotesEditions["zh-Hant"] = {
   intro: "這裡記下我的學習與工作及與社群夥伴一起參與的活動，也收著日常生活裡想留下的片刻。",
   browse: "瀏覽主題", photoTitle: "傍晚的海岸",
   photoAlt: "傍晚的海邊，一棵椰子樹襯著粉色的雲和淡藍的天空，樹後是平靜的海面，前景是一片低矮的灌木。",
-  enlarge: "放大海岸照片", latestArticle: "與 AI 的探索", close: "關閉",
+  enlarge: "放大海岸照片", close: "關閉",
   collectionTitle: "主題索引", layout: "主題顯示方式", grid: "以格狀顯示", list: "以清單顯示",
   restart: "回到首頁",
   contacts: [

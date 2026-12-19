@@ -129,15 +129,17 @@
     document.querySelectorAll("[data-layout]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.layout === layout)));
   }
 
-  // The print on the home page's graph paper: the newest article of "Exploring with AI"
-  // (ai-explorations.js lists them newest first), linking to it in its chapter, so each
-  // published article replaces the last. The coastal photograph stands in when there is none.
+  // The print on the home page's graph paper: one record, chosen here by its chapter and id
+  // (the same in both languages). It shows the record's first photo, its chapter, date and
+  // title, and opens the record. New articles of "Exploring with AI" do not change it.
+  // The coastal photograph stands in when the record or its photo is missing.
+  const homeRecord = { chapter: "volunteering", id: "icrt-radio" };
   function heroPrint() {
-    const articles = window.fieldnotesAIArticles?.[locale] || [];
-    const article = articles[0];
-    const figure = article?.blocks?.find(block => block.type === "image");
-    if (figure && Object.hasOwn(themes, "education-research")) {
-      return '<a class="hero-print hero-article" href="#chapter/education-research/' + esc(article.id) + '"><span class="tape" aria-hidden="true"></span><img src="' + esc(figure.src) + '" fetchpriority="high" width="1600" height="840" alt=""><span class="hero-article-caption"><span class="hero-article-text"><span class="hero-article-label">' + esc(ui.latestArticle) + ' · ' + esc(article.period) + '</span><span class="hero-article-title">' + esc(article.title) + '</span></span>' + icon("arrow") + '</span></a>';
+    const chapter = Object.hasOwn(themes, homeRecord.chapter) ? themes[homeRecord.chapter] : null;
+    const record = chapter?.records?.find(item => item.id === homeRecord.id);
+    const photo = record?.blocks?.find(block => block.type === "image");
+    if (photo) {
+      return '<a class="hero-print hero-record" href="#chapter/' + esc(homeRecord.chapter) + '/' + esc(record.id) + '"><span class="tape" aria-hidden="true"></span><img src="' + esc(photo.src) + '" fetchpriority="high" alt=""><span class="hero-record-caption"><span class="hero-record-text"><span class="hero-record-label">' + esc(chapter.title) + (record.period ? ' · ' + esc(record.period) : '') + '</span><span class="hero-record-title">' + esc(record.title) + '</span></span>' + icon("arrow") + '</span></a>';
     }
     return '<figure class="hero-print"><span class="tape" aria-hidden="true"></span><button data-enlarge class="hero-photo" aria-label="' + esc(ui.enlarge) + '"><img src="media/evening-sea.jpg" fetchpriority="high" width="2000" height="1500" alt="' + esc(ui.photoAlt) + '"></button><figcaption><span>' + icon("camera") + esc(ui.photoTitle) + '</span><button class="expand-photo" data-enlarge aria-label="' + esc(ui.enlarge) + '">' + icon("expand") + '</button></figcaption></figure>';
   }

@@ -68,17 +68,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .expand-photo{padding:.4rem;border:0;color:#66695e;display:grid;place-items:center;background:transparent}
 .expand-photo .icon{width:.95rem;height:.95rem}
 .expand-photo:hover{color:var(--blue)}
-/* The newest AI article as the hero print (app.js heroPrint): its illustration, then label, title and an arrow */
-.hero-article{display:block;color:inherit;text-decoration:none}
-.hero-article img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;background:var(--paper)}
-.hero-article-caption{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem .5rem .85rem}
-.hero-article-text{display:grid;gap:.3rem;min-width:0}
-.hero-article-label{font-family:"DM Sans",Arial,sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.13em;line-height:1.3;text-transform:uppercase;color:var(--blue)}
-.hero-article-title{font-family:var(--serif);font-size:1.5rem;line-height:1.15;color:#30342c;transition:color .18s}
-.hero-article-caption>.icon{flex:none;width:1.15rem;height:1.15rem;color:#66695e;transition:transform .18s,color .18s}
-.hero-article:hover .hero-article-title,.hero-article:hover .hero-article-caption>.icon{color:var(--blue)}
-.hero-article:hover .hero-article-caption>.icon{transform:translateX(3px)}
-.hero-article:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+/* The record shown as the hero print (app.js heroPrint): its photo, then label, title and an arrow */
+.hero-record{display:block;color:inherit;text-decoration:none}
+.hero-record img{display:block;width:100%;height:auto;aspect-ratio:1.79;object-fit:cover;object-position:50% 40%;background:var(--paper)}
+.hero-record-caption{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem .5rem .85rem}
+.hero-record-text{display:grid;gap:.3rem;min-width:0}
+.hero-record-label{font-family:"DM Sans",Arial,sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.13em;line-height:1.3;text-transform:uppercase;color:var(--blue)}
+.hero-record-title{font-family:var(--serif);font-size:1.5rem;line-height:1.15;color:#30342c;transition:color .18s}
+.hero-record-caption>.icon{flex:none;width:1.15rem;height:1.15rem;color:#66695e;transition:transform .18s,color .18s}
+.hero-record:hover .hero-record-title,.hero-record:hover .hero-record-caption>.icon{color:var(--blue)}
+.hero-record:hover .hero-record-caption>.icon{transform:translateX(3px)}
+.hero-record:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .framed{border-block:1px solid var(--rule);background:#f3f3eb}
 .collection{padding-block:clamp(2.6rem,3.45vw,3.65rem) clamp(2.8rem,4.25vw,4.6rem)}
 .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.55rem}
@@ -290,7 +290,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
   .hero h1{font-size:clamp(5rem,14vw,6rem);margin:0 0 1.1rem}
   .intro{max-width:29rem}
   .photo-mount{margin:0 .9rem .4rem}
-  .hero-photo img{aspect-ratio:1.9}
+  .hero-photo img,.hero-record img{aspect-ratio:1.9}
   .chapter-body,.chapter-header{display:block}
   .chapter-notebook,.chapter-records{margin-top:2rem}
   .chapter-title{font-size:4rem}
@@ -335,9 +335,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
   .hero-print{padding:.45rem .45rem 0}
   .hero-print figcaption{min-height:2.45rem;padding:.25rem .25rem}
   .hero-print figcaption span{font-size:1.08rem;gap:.43rem}
-  .hero-article-caption{padding:.6rem .25rem .65rem;gap:.7rem}
-  .hero-article-label{font-size:.66rem}
-  .hero-article-title{font-size:1.25rem}
+  .hero-record-caption{padding:.6rem .25rem .65rem;gap:.7rem}
+  .hero-record-label{font-size:.66rem}
+  .hero-record-title{font-size:1.25rem}
   .tape{height:1.2rem;top:-.5rem}
   .theme-cards.grid{gap:.85rem}
   .theme-card h3{font-size:1.55rem;line-height:1.07}
@@ -375,8 +375,8 @@ html:lang(zh-Hant){
 :lang(zh-Hant) .hero h1{font-size:clamp(3.15rem,6.7vw,5.8rem);line-height:1.17;letter-spacing:.015em}
 :lang(zh-Hant) .hero h1 em,:lang(zh-Hant) .hero-print figcaption span{font-style:normal;letter-spacing:inherit}
 :lang(zh-Hant) .hero-print figcaption span{font-size:1.08rem}
-:lang(zh-Hant) .hero-article-label{font-family:inherit;letter-spacing:.09em;font-size:.8rem}
-:lang(zh-Hant) .hero-article-title{font-size:1.2rem;line-height:1.45;letter-spacing:.02em}
+:lang(zh-Hant) .hero-record-label{font-family:inherit;letter-spacing:.09em;font-size:.8rem}
+:lang(zh-Hant) .hero-record-title{font-size:1.2rem;line-height:1.45;letter-spacing:.02em}
 :lang(zh-Hant) .chapter-title{font-size:clamp(2.8rem,5.3vw,4.8rem);line-height:1.2;letter-spacing:.015em}
 :lang(zh-Hant) .section-heading h2{font-size:clamp(2rem,3.4vw,3.25rem);line-height:1.22;letter-spacing:.015em}
 :lang(zh-Hant) .chapter-subheading{font-size:clamp(1.65rem,2.6vw,2.5rem);line-height:1.35;letter-spacing:0}

@@ -29,6 +29,10 @@ node scripts/share-pages.mjs
 
 The script writes the share pages and removes pages for entries that no longer exist. Commit the pages with the change. Run `node scripts/share-pages.mjs --check` to confirm the pages are up to date.
 
+## Home page card
+
+The card beside the title on the home page shows one entry: its first photo, its chapter, its date and its title. Clicking the card opens the entry. To choose the entry, set `homeRecord` in `dist/app.js` to the entry's chapter and `id`. It is now the ICRT radio entry in Volunteering. New articles in 與 AI 的探索 do not change the card. If the entry or its photo is missing, the home page shows the coastal photograph.
+
 ## Publish
 
 Pushing to `main` deploys `dist/` to GitHub Pages through `.github/workflows/pages.yml`.
@@ -40,7 +44,7 @@ In the repository's Settings → Pages, set Source to "GitHub Actions" once.
 
 撰寫方向寫在 [`scripts/research/writing_guide.md`](scripts/research/writing_guide.md)（撰寫文章注意事項），撰稿模型會原文讀入；要調整文章方向，改這個檔案即可。新增概念時，在 `concepts.py` 寫下要回答的問題、查證過的重點與數字例子、一份基礎參考資料、找近期預印本的關鍵字、電腦視覺概念的經典論文（`classics`，標題、作者、會議或期刊與連結都要查證）、相關主題、類別，以及插圖的替代文字與圖說；插圖畫在 `scripts/research/illustrations/src/<概念>.svg`（中英文字寫在同一個檔案），再執行 `node scripts/research/illustrations/render.mjs <概念>` 產生兩種語言的 PNG 並一起 commit。11:37 的備援排程只在當天還沒寄出中英文審稿信時補寄；只有中文的舊格式信不算。寄出後會確認審稿信以未讀狀態出現在收件匣。
 
-直接回覆原信，只寫「同意發佈」，即可一併核准同封信內的中英文版本。每小時第 23 分的排程會在 Hector 的寄件備份中核對回覆與原稿，將兩版刊登在「學歷與研究」最上方的「與 AI 的探索」。這一區依類別分頁：左側列出有文章的類別，每頁由新到舊列出歸在這個類別的文章，日期寫在標題下方。審稿信會寫出文章將歸在哪個類別，核准後依審稿信記下的概念歸類。打開這一區時，先顯示最新一篇文章所在的類別。首頁右側的卡片會顯示最新刊登的一篇（插圖、標題與日期），點開即到那篇文章；刊登新文章後首頁就跟著換，不需另外更新。沒有文章或文章資料載入失敗時，首頁改回顯示海岸照片。Gmail 自動折行的引用標頭、手機預設簽名，以及「-- 」之後的簽名檔都不影響判斷；回覆裡有其他文字就不會刊登。Actions 紀錄會寫出每封回覆的判斷，只記錄版面結構，不含內容。切換網站語言會開啟同一篇文章的另一個版本。每篇文章下方有「分享這篇文章」：在手機上開啟分享選單，在電腦上複製連結。連結指向 `ai/<日期>/<語言>/` 的分享頁，社群預覽會顯示這篇文章的標題、內文與插圖，點開後再轉到網站上的文章。
+直接回覆原信，只寫「同意發佈」，即可一併核准同封信內的中英文版本。每小時第 23 分的排程會在 Hector 的寄件備份中核對回覆與原稿，將兩版刊登在「學歷與研究」最上方的「與 AI 的探索」。這一區依類別分頁：左側列出有文章的類別，每頁由新到舊列出歸在這個類別的文章，日期寫在標題下方。審稿信會寫出文章將歸在哪個類別，核准後依審稿信記下的概念歸類。打開這一區時，先顯示最新一篇文章所在的類別。刊登的文章不會出現在首頁，首頁的卡片見上方〈Home page card〉。Gmail 自動折行的引用標頭、手機預設簽名，以及「-- 」之後的簽名檔都不影響判斷；回覆裡有其他文字就不會刊登。Actions 紀錄會寫出每封回覆的判斷，只記錄版面結構，不含內容。切換網站語言會開啟同一篇文章的另一個版本。每篇文章下方有「分享這篇文章」：在手機上開啟分享選單，在電腦上複製連結。連結指向 `ai/<日期>/<語言>/` 的分享頁，社群預覽會顯示這篇文章的標題、內文與插圖，點開後再轉到網站上的文章。
 
 每篇文章另有中英文各一集 podcast。撰稿後，`scripts/research/podcast.py` 用 NotebookLM（專用的 Google 帳號，登入資料在 `NOTEBOOKLM_MASTER_TOKEN_JSON` secret）以該語言的文章和延伸閱讀的每個連結為來源，做一集簡短的深入對談（deep dive）；指示要以文章的概念為主，論文只當背景。兩集壓縮成 32 kbps 單聲道後附在審稿信裡，回覆「同意發佈」就連同 podcast 一起刊登，播放器在文章最上方。NotebookLM 一天只能做三集，所以只有審稿信、修訂稿和要求 podcast 的測試信會做；任一集做不出來時，審稿信照常寄出並註明這次沒有 podcast，刊登時只有文字。每集做完就刪掉它的 NotebookLM 筆記本。音檔不進 git：核准後上傳到 repository 的「podcasts」release，部署時才放進網站。網站只播放 60 天內的 podcast，較舊的文章只留文字；release 仍保留所有音檔。
 
