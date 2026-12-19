@@ -452,9 +452,8 @@
     })), group.title, idBase, onSelect);
   }
 
-  // One article of "Exploring with AI": title, date, body (folded after group.collapseLines lines),
-  // share link, then links to the categories it tags.
-  function aiArticle(record, group, labels, names, categoryHref) {
+  // One article of "Exploring with AI": title, date, body (folded after group.collapseLines lines), share link.
+  function aiArticle(record, group, labels) {
     const article = element("article", "ai-article");
     article.id = "record-" + record.id;
     article.append(element("h3", "tabs-title", record.title));
@@ -464,86 +463,34 @@
     article.append(group.collapseLines > 0 ? readMore(body, group.collapseLines, labels, article.id + "-more") : body);
     const share = shareLink(record, labels);
     if (share) article.append(share);
-    const tags = (record.tags || []).filter(key => Object.hasOwn(names, key) && key !== record.category);
-    if (tags.length) {
-      const line = element("p", "ai-tags");
-      line.append(element("span", "ai-tags-label", labels.tags));
-      for (const key of tags) {
-        const link = element("a", "ai-tag", names[key]);
-        link.href = categoryHref(key);
-        line.append(link);
-      }
-      article.append(line);
-    }
     return article;
   }
 
-  // "Exploring with AI" by category: group.categories (ai-categories.js) lists groups of categories
-  // that follow the site's chapters, each category a tab. A tab lists the articles filed under it,
-  // newest first, then links to articles filed elsewhere that tag it. A category shows once an article
-  // is filed or tagged under it, and the newest article's tab opens first. A tab opens directly at
+  // "Exploring with AI" by category: group.categories (ai-categories.js) lists the categories, each a
+  // tab that lists the articles filed under it, newest first. A category shows once an article is
+  // filed under it, and the newest article's tab opens first. A tab opens directly at
   // #chapter/<chapter>/ai-category-<key>, and an article at #chapter/<chapter>/<its id>.
-  function categoryTabs(group, slug, idBase, labels, locale, onSelect) {
-    const records = group.records;
-    const names = {};
-    for (const set of group.categories) for (const category of set.categories) names[category.key] = category[locale] || category.en;
-    const shown = new Set(records.flatMap(record => [record.category, ...(record.tags || [])]));
-    const categoryHref = key => "#chapter/" + slug + "/ai-category-" + key;
-    const entries = [];
-    group.categories.forEach((set, setIndex) => {
-      set.categories.filter(category => shown.has(category.key)).forEach((category, index) => {
-        const id = "ai-category-" + category.key;
-        const panel = element("div", "tabs-panel ai-category");
-        panel.id = "record-" + id;
-        for (const record of records) {
-          if (record.category === category.key) panel.append(aiArticle(record, group, labels, names, categoryHref));
-        }
-        const elsewhere = records.filter(record => record.category !== category.key && (record.tags || []).includes(category.key));
-        if (elsewhere.length) {
-          const related = element("section", "ai-related");
-          related.append(element("h3", "ai-related-title", labels.related));
-          const list = element("ul", "ai-related-list");
-          for (const record of elsewhere) {
-            const item = element("li");
-            const link = element("a", "", record.title);
-            link.href = "#chapter/" + slug + "/" + record.id;
-            item.append(link, " ", element("span", "ai-related-date", record.period));
-            list.append(item);
-          }
-          related.append(list);
-          panel.append(related);
-        }
-        entries.push({ id, label: names[category.key], panel, set: setIndex, heading: index === 0 && set.title ? set.title[locale] || set.title.en : null });
-      });
+  function categoryTabs(group, idBase, labels, locale, onSelect) {
+    const entries = group.categories.filter(category => group.records.some(record => record.category === category.key)).map(category => {
+      const panel = element("div", "tabs-panel ai-category");
+      panel.id = "record-ai-category-" + category.key;
+      for (const record of group.records) if (record.category === category.key) panel.append(aiArticle(record, group, labels));
+      return { id: "ai-category-" + category.key, label: category[locale] || category.en, panel };
     });
-    const newest = entries.findIndex(entry => entry.id === "ai-category-" + records[0]?.category);
+    const newest = entries.findIndex(entry => entry.id === "ai-category-" + group.records[0]?.category);
     return tabSet(entries, group.title, idBase, onSelect, Math.max(newest, 0));
   }
 
-  // Tabs from entries: { id, label, panel }, with optional set (entries of one set sit together, a
-  // little apart from the set before) and heading (a set's title, shown above its first tab). The
-  // tab at index initial opens first.
+  // Tabs from entries: { id, label, panel }. The tab at index initial opens first.
   function tabSet(entries, title, idBase, onSelect, initial = 0) {
     const wrap = element("div", "tabs");
     const list = element("div", "tabs-list");
     const panels = element("div", "tabs-panels");
     list.setAttribute("role", "tablist");
     list.setAttribute("aria-label", title);
-    let heading = null;
     const tabs = entries.map((entry, index) => {
       const tab = element("button", "tabs-tab", entry.label);
       const panel = entry.panel;
-      if (index > 0 && entry.set !== entries[index - 1].set && !entry.heading) tab.classList.add("tabs-tab--apart");
-      if (entry.heading) {
-        // The set's title is read with each of its tabs, not as an item of the tab list.
-        heading = element("span", "tabs-heading", entry.heading);
-        heading.id = idBase + "-heading-" + index;
-        heading.setAttribute("aria-hidden", "true");
-        list.append(heading);
-      } else if (index > 0 && entry.set !== entries[index - 1].set) {
-        heading = null;
-      }
-      if (heading) tab.setAttribute("aria-describedby", heading.id);
       tab.type = "button";
       tab.id = idBase + "-tab-" + index;
       tab.setAttribute("role", "tab");
@@ -720,7 +667,7 @@
         block.classList.add("chapter-group--tabs");
         const onSelect = group.linkTabs && onRecordSelect;
         block.append(group.categories
-          ? categoryTabs(group, slug, slug + "-" + groupIndex, labels, locale, onSelect)
+          ? categoryTabs(group, slug + "-" + groupIndex, labels, locale, onSelect)
           : recordTabs(group, slug + "-" + groupIndex, labels, onSelect));
       } else if (group.records.length && timeline) {
         block.classList.add("chapter-group--timeline");

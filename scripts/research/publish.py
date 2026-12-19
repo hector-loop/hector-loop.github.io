@@ -127,7 +127,7 @@ def retire_podcasts(records, day):
 
 def store_approved(dist, approved, day=None):
     """approved: (article, figures, podcasts, concept) for each approved review; podcasts is {locale: m4a bytes} or {},
-    and concept, the review's concept key, files the article under its category, with its tags."""
+    and concept, the review's concept key, files the article under its category."""
     archive = dist / FILENAME
     records = records_from(archive.read_text()) if archive.exists() else {locale: [] for locale in LOCALES}
     known = bilingual_ids(records)
@@ -139,10 +139,10 @@ def store_approved(dist, approved, day=None):
         identifier = "ai-" + published
         if identifier in known:
             continue
-        found = filed(concept)
-        if not found:
+        category = filed(concept)
+        if not category:
+            category = FALLBACK
             print(f"{published}: the review names no known concept, so the article is filed under {FALLBACK}.")
-        category, tags = found or (FALLBACK, [])
         if podcasts and set(podcasts) != set(LOCALES):
             raise ValueError("An article publishes both podcasts or neither")
         for locale in LOCALES:
@@ -161,7 +161,7 @@ def store_approved(dist, approved, day=None):
                 (dist / audio).write_bytes(podcasts[locale])
                 blocks.insert(0, {"type": "audio", "src": audio, "caption": PODCAST_CAPTIONS[locale]})
             by_id[locale][identifier] = {
-                "id": identifier, "period": published, "title": copy["title"], "category": category, "tags": tags,
+                "id": identifier, "period": published, "title": copy["title"], "category": category,
                 "blocks": blocks, "links": copy["sources"],
             }
         known.add(identifier)

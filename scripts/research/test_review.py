@@ -101,9 +101,9 @@ class ReviewTests(unittest.TestCase):
             for locale, copy in a["editions"].items():
                 record, = records[locale]
                 self.assertEqual(record["title"], copy["title"])
-                # The article is filed under its concept's category, with its tags.
-                self.assertEqual((record["category"], record["tags"]), ("igs", ["nogle"]))
-                self.assertNotIn("tab", record)
+                # The article is filed under its concept's category.
+                self.assertEqual(record["category"], "others")
+                self.assertFalse({"tab", "tags"} & set(record))
                 # The illustration comes first, so it shows above the opening lines before "Read more".
                 figure, *paragraphs = record["blocks"]
                 self.assertEqual([p["text"] for p in paragraphs], copy["paragraphs"])
@@ -123,14 +123,14 @@ class ReviewTests(unittest.TestCase):
             archive.write_text(PREFIX + json.dumps(records["zh-Hant"]) + "\n;\n")
             self.assertFalse(bilingual_ids(records_from(archive.read_text())))
             self.assertTrue(store_approved(root, [(a, pngs, {}, "time-integration")]))
-            # A review that names no known concept is filed under AI fundamentals.
+            # A review that names no known concept is filed under others.
             newer = dict(a, date="2020-01-03")
             self.assertEqual(store_approved(root, [(newer, pngs, {}, None)]), {"ai-2020-01-03"})
             self.assertIn(".groups.unshift(", archive.read_text())
             self.assertIn("categories: window.fieldnotesAICategories", archive.read_text())
             for records in records_from(archive.read_text()).values():
                 self.assertEqual([r["id"] for r in records], ["ai-2020-01-03", "ai-2020-01-02"])
-                self.assertEqual((records[0]["category"], records[0]["tags"]), (categories.FALLBACK, []))
+                self.assertEqual(records[0]["category"], categories.FALLBACK)
 
     def test_legacy_mail_is_readable_but_is_not_a_bilingual_approval(self):
         legacy = EmailMessage()
@@ -235,7 +235,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(self.order({}, draft.date(2027, 1, 10)), keys)
         # A written concept never comes up again. Categories never written come first, in the concepts' listed order.
         order = self.order({"precision-recall": "2026-12-01"}, draft.date(2027, 1, 10))
-        fundamentals = [c["key"] for c in draft.CONCEPTS if c["category"] == "ai-fundamentals"]
+        fundamentals = [c["key"] for c in draft.CONCEPTS if c["category"] == "fundamentals"]
         self.assertNotIn("precision-recall", order)
         self.assertEqual(order, [k for k in keys if k not in fundamentals] + fundamentals[1:])
         # Once every concept is written, the run says so instead of writing one again.
@@ -245,20 +245,24 @@ class ReviewTests(unittest.TestCase):
             self.choose({}, written=written)
 
     def test_a_category_written_in_the_past_week_waits(self):
-        # Four days after IoU and NMS (ITRI), the other ITRI concept comes last; before it, the concepts that
-        # share a topic with IoU and NMS (detection, overlap), whatever their category.
+        # Four days after IoU and NMS (an AI application), the other applications come last, those that share a
+        # topic with it (overlap) after the rest; before them, the other concepts that share one (detection).
         order = self.order({"iou-nms": "2026-12-14"}, draft.date(2026, 12, 18))
-        self.assertEqual(order[-3:], ["average-precision", "dice-segmentation", "error-rate"])
+        applications = [c["key"] for c in draft.CONCEPTS if c["category"] == "applications" and c["key"] != "iou-nms"]
+        applications.append(applications.pop(applications.index("dice-segmentation")))
+        self.assertEqual(order[-len(applications):], applications)
+        self.assertEqual(order[-len(applications) - 1], "average-precision")
         self.assertEqual(order[0], "precision-recall")
-        # Seven days after, the ITRI concept no longer waits, but categories never written still come first.
+        # The category written longest ago, or never, comes first: here others, then the fundamentals.
+        written = {"precision-recall": "2026-12-15", "iou-nms": "2026-12-16"}
+        self.assertEqual(self.order(written, draft.date(2026, 12, 17))[:2], ["density-functional-theory", "time-integration"])
+        # When every category was written in the past week, the one written longest ago comes first.
+        written["density-functional-theory"] = "2026-12-17"
+        order = self.order(written, draft.date(2026, 12, 18))
+        self.assertEqual(draft.CONCEPTS[[c["key"] for c in draft.CONCEPTS].index(order[0])]["category"], "fundamentals")
+        # Seven days after, IoU and NMS no longer hold back its category or its topics.
         order = self.order({"iou-nms": "2026-12-14"}, draft.date(2026, 12, 21))
-        self.assertEqual(order[:2], ["precision-recall", "average-precision"])
-        self.assertEqual(order[-1], "error-rate")
-        # When every category left was written in the past week, one of them is written anyway.
-        keys = [c["key"] for c in draft.CONCEPTS]
-        written = {key: "2026-12-01" for key in keys if key not in ("roc-pr", "calibration")}
-        written["precision-recall"] = "2026-12-20"
-        self.assertEqual(self.order(written, draft.date(2026, 12, 21)), ["roc-pr", "calibration"])
+        self.assertEqual(order[:3], ["precision-recall", "average-precision", "roc-pr"])
 
     def test_the_articles_spread_over_the_categories_until_every_concept_is_written(self):
         written, picks = {}, []
@@ -282,7 +286,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("precision-recall", order)
         self.assertNotIn("iou-nms", order)
         self.assertEqual(order[-1], "precision-recall")
-        self.assertEqual(order[0], "frame-interpolation")
+        self.assertEqual(order[0], "density-functional-theory")
 
     def test_a_recent_preprint_supplements_the_concept(self):
         first, second = (c["key"] for c in draft.CONCEPTS[:2])
@@ -367,11 +371,7 @@ class ReviewTests(unittest.TestCase):
                 self.assertTrue(reference["zh-Hant"].strip() and reference["en"].strip())
                 self.assertTrue(concept["experience"] is None or concept["experience"] in draft.EXPERIENCE)
                 self.assertTrue(concept["topics"] and all(isinstance(t, str) and t for t in concept["topics"]))
-                # Filed under a category of the site, tagging others.
                 self.assertIn(concept["category"], categories.CATEGORIES)
-                tags = concept.get("tags", [])
-                self.assertTrue(set(tags) <= set(categories.CATEGORIES) and concept["category"] not in tags)
-                self.assertEqual(len(tags), len(set(tags)))
                 self.assertTrue((draft.ILLUSTRATIONS / "src" / f"{concept['key']}.svg").exists())
                 for classic in concept.get("classics", ()):
                     href = urlsplit(classic["href"])
@@ -391,34 +391,24 @@ class ReviewTests(unittest.TestCase):
                           "AP 與 mAP", "experience 是空字串時"):
             self.assertIn(direction, guide)
 
-    def test_categories_follow_the_site_in_both_languages(self):
+    def test_categories_in_both_languages(self):
         found = categories.CATEGORIES
-        self.assertEqual(list(found)[:3], ["physics-msc", "mechanical-engineering-bsc", "english-in-the-us"])
-        self.assertEqual(list(found)[-2:], ["ai-fundamentals", "ai-applications"])
+        self.assertEqual(list(found), ["fundamentals", "applications", "others"])
         self.assertIn(categories.FALLBACK, found)
-        for key, category in found.items():
-            with self.subTest(category=key):
-                self.assertRegex(key, r"^[a-z0-9]+(-[a-z0-9]+)*$")
-                self.assertTrue(category["zh-Hant"].strip() and category["en"].strip())
-                self.assertTrue(category["group"] is None or all(category["group"][locale].strip() for locale in ("zh-Hant", "en")))
-        self.assertEqual(categories.label("simplylive"), "職務與專案 › SimplyLive")
-        self.assertEqual(categories.label("volunteering"), "志願服務")
-        self.assertEqual(categories.label("itri", "en"), "Roles & projects › ITRI")
-        # Every published article is filed under a known category, the same in both editions.
+        self.assertEqual([categories.label(key) for key in found], ["AI 基礎", "AI 應用", "其他"])
+        self.assertEqual([categories.label(key, "en") for key in found], ["AI fundamentals", "AI applications", "Others"])
+        # Every category has concepts, and every published article is filed under one, the same in both editions.
+        self.assertEqual({c["category"] for c in draft.CONCEPTS}, set(found))
         archive = records_from((Path(categories.SOURCE).parent / FILENAME).read_text())
-        filed = {locale: {r["id"]: (r["category"], r["tags"]) for r in records} for locale, records in archive.items()}
+        filed = {locale: {r["id"]: r["category"] for r in records} for locale, records in archive.items()}
         self.assertEqual(filed["zh-Hant"], filed["en"])
-        for identifier, (category, tags) in filed["en"].items():
-            with self.subTest(article=identifier):
-                self.assertIn(category, found)
-                self.assertTrue(set(tags) <= set(found) and category not in tags)
+        self.assertTrue(set(filed["en"].values()) <= set(found))
 
     def test_the_review_says_where_the_article_goes_and_when_concepts_run_low(self):
         def plain(**options):
             sent = BytesParser(policy=policy.default).parsebytes(make_message(self.article, self.figures, **options).as_bytes())
             return sent.get_body(preferencelist=("plain",)).get_content()
-        self.assertIn("這篇會歸在「學位與學程 › 物理學碩士」，標籤：精選著作 › PBE0-2、精選著作 › ωB97X-D3。",
-                      plain(concept="density-functional-theory"))
+        self.assertIn("這篇會歸在「其他」。", plain(concept="density-functional-theory"))
         self.assertIn("這篇會歸在「AI 基礎」。", plain(concept="pca"))
         self.assertNotIn("這篇會歸在", plain(concept="retired-concept"))
         self.assertNotIn("概念只剩", plain(concept="pca"))

@@ -60,12 +60,9 @@ def edition_parts(locale, copy):
 
 
 def filing(concept, left=None):
-    """Where the article will be filed and what it tags, and, once few concepts are left, how many."""
-    found = filed(concept) if concept else None
-    note = ""
-    if found:
-        category, tags = found
-        note = f"這篇會歸在「{label(category)}」" + (f"，標籤：{'、'.join(label(tag) for tag in tags)}" if tags else "") + "。"
+    """Where the article will be filed, and, once few concepts are left, how many."""
+    category = filed(concept) if concept else None
+    note = f"這篇會歸在「{label(category)}」。" if category else ""
     if left == 0:
         note += "這是 concepts.py 最後一個還沒寫過的概念；補充新的概念之前，不會再寄審稿信。"
     elif left is not None:

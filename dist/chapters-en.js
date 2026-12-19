@@ -14,8 +14,6 @@ window.fieldnotesChapterLabels = {
     readLess: "Show less",
     share: "Share this article",
     copied: "Link copied",
-    tags: "Tags",
-    related: "Related articles",
   },
 };
 
