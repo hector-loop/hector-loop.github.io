@@ -257,8 +257,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .tabs-period{margin-top:.3rem}
 .tabs-panel .chapter-resource{margin:1rem 1rem 0 0}
 /* Exploring with AI: the articles by category on the left, one open article on the right */
-.ai-toc{display:flex;flex-direction:column;gap:1.5rem}
-.ai-toc-heading{margin:0 0 .45rem;font-family:inherit;font-size:.83rem;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.ai-toc{display:flex;flex-direction:column;gap:.5rem}
+/* A category opens and closes from its name */
+.ai-toc-heading{font-family:inherit;font-size:.83rem;font-weight:700;letter-spacing:.04em}
+.ai-toc-toggle{display:flex;align-items:center;gap:.6rem;width:100%;min-height:2.5rem;padding:.3rem 0;border:0;background:transparent;color:var(--ink);text-align:left;font-weight:inherit;letter-spacing:inherit;transition:color .15s}
+.ai-toc-toggle:hover{color:var(--blue)}
+.ai-toc-toggle::before{content:"";flex:none;width:.4rem;height:.4rem;margin-left:.15rem;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .15s}
+.ai-toc-toggle[aria-expanded="true"]::before{transform:translateY(-.1rem) rotate(45deg)}
+.ai-toc-count{font-weight:400;color:var(--muted)}
+.ai-toc-body{margin:.2rem 0 1rem}
 .ai-toc-list{margin:0;padding:0;list-style:none;border-left:2px solid var(--rule)}
 .ai-toc-link{display:block;margin-left:-2px;padding:.5rem 1rem;border-left:2px solid transparent;color:var(--muted);font-size:.95rem;line-height:1.35;text-decoration:none;transition:color .15s,background .15s}
 .ai-toc-link:hover{color:var(--blue)}
