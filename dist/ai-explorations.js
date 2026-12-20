@@ -3,6 +3,50 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-20",
+      "period": "2026-12-20",
+      "title": "一句話，怎麼看懂所有字？",
+      "categories": [
+        "fundamentals"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-20-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-20.png",
+          "alt": "句子「小貓坐在墊子上，因為牠累了」，從「牠」拉出弧線連到每個詞，最粗的一條連到「小貓」。下方是公式：權重 = softmax(Q·K ÷ √d)，再用權重對 V 加權平均；旁邊兩個方格顯示長度變 2 倍，注意力矩陣變 4 倍。",
+          "caption": "「牠」參考句中每個詞，最關注「小貓」；長度變 2 倍，注意力矩陣就變 4 倍。"
+        },
+        {
+          "type": "text",
+          "text": "你讀一句話時，腦中是怎麼同時記得每個字的？比如「貓追鴨」，你不會只看最後一個字，而是會把每個字都對照起來。自注意力，就是讓每個字直接「看」其他字，再決定哪個更重要。"
+        },
+        {
+          "type": "text",
+          "text": "自注意力讓每個位置（像一個字）產生三個向量：查詢（Q）、鍵（取K）、值（V）。它會計算每個字與其他字的關聯，用數學方式決定權重，再把這些權重套在值上，加總出最相關的資訊。這樣每個字都能直接參考整個句子，不靠順序一個一個看。"
+        },
+        {
+          "type": "text",
+          "text": "一個4個詞的句子，注意力要算4×4=16個權重；句子變成8個詞，就要算8×8=64個權重，是原本的4倍。當句子長度變2倍時，計算量就變成4倍，這在長句子或影片內容分析時特別要注意。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vaswani 等人｜Attention Is All You Need（2017）",
+          "href": "https://arxiv.org/abs/1706.03762"
+        },
+        {
+          "label": "最新研究｜Injecting Flashback-Style Spatio-Temporal Signals into Self-Attention for POI Recommendation（arXiv 預印本，2026-12-17）",
+          "href": "https://arxiv.org/abs/2612.28530"
+        }
+      ],
+      "share": "ai/2026-12-20/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-19",
       "period": "2026-12-19",
       "title": "慢動作多出來的畫面，是怎麼來的？",
@@ -357,6 +401,50 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-20",
+      "period": "2026-12-20",
+      "title": "One sentence, how to understand all characters?",
+      "categories": [
+        "fundamentals"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-20-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-20-en.png",
+          "alt": "The sentence “The cat sat on the mat because it was tired” with arcs from “it” to every other word; the thickest arc goes to “cat”. Below, the formula weights = softmax(Q·K ÷ √d), then a weighted average of V, and two grids showing that doubling the length makes the attention matrix 4× larger.",
+          "caption": "“It” attends to every word, most of all to “cat”; doubling the length makes the attention matrix 4× larger."
+        },
+        {
+          "type": "text",
+          "text": "When you read 'cat chases duck', your brain doesn't just remember the last word. Each character 'sees' all others, and self-attention lets them decide what's most important."
+        },
+        {
+          "type": "text",
+          "text": "Self-attention creates three vectors per position: query (Q), key (K), and value (V). It computes relationships between each word and all others, assigns weights mathematically, then combines the values with those weights to produce the most relevant output. Each word directly accesses the whole sentence, not one by one."
+        },
+        {
+          "type": "text",
+          "text": "A 4-word sentence needs 4×4=16 weights; 8 words require 8×8=64 weights—four times more. When sentence length doubles, computation grows fourfold. This matters greatly in long sentences or video content analysis."
+        }
+      ],
+      "links": [
+        {
+          "label": "Vaswani et al.: Attention Is All You Need (2017)",
+          "href": "https://arxiv.org/abs/1706.03762"
+        },
+        {
+          "label": "Recent research: Injecting Flashback-Style Spatio-Temporal Signals into Self-Attention for POI Recommendation (arXiv preprint, 2026-12-17)",
+          "href": "https://arxiv.org/abs/2612.28530"
+        }
+      ],
+      "share": "ai/2026-12-20/en/"
+    },
     {
       "id": "ai-2026-12-19",
       "period": "2026-12-19",
