@@ -256,11 +256,29 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .tabs-where{color:var(--blue)}
 .tabs-period{margin-top:.3rem}
 .tabs-panel .chapter-resource{margin:1rem 1rem 0 0}
-/* Exploring with AI: a category's articles, newest first */
+/* Exploring with AI: the articles by category on the left, one open article on the right */
+.ai-toc{display:flex;flex-direction:column;gap:1.5rem}
+.ai-toc-heading{margin:0 0 .45rem;font-family:inherit;font-size:.83rem;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.ai-toc-list{margin:0;padding:0;list-style:none;border-left:2px solid var(--rule)}
+.ai-toc-link{display:block;margin-left:-2px;padding:.5rem 1rem;border-left:2px solid transparent;color:var(--muted);font-size:.95rem;line-height:1.35;text-decoration:none;transition:color .15s,background .15s}
+.ai-toc-link:hover{color:var(--blue)}
+.ai-toc-link[aria-current="true"]{border-left-color:var(--blue);background:#edf1fa;color:var(--blue)}
+.ai-toc-link[aria-current="true"] .ai-toc-title{font-weight:600}
+.ai-toc-link:focus-visible{outline-offset:-3px}
+.ai-toc-date{font-size:.76rem;white-space:nowrap;color:var(--muted)}
+.ai-toc-more{margin:.3rem 0 0 1rem;padding:.3rem 0;border:0;background:transparent;color:var(--blue);font-size:.85rem;font-weight:600;text-underline-offset:.2rem}
+.ai-toc-more:hover{text-decoration:underline}
+/* A tag brings its category into view and marks it for a moment */
+.ai-toc-category--target .ai-toc-list{animation:ai-toc-target 2.4s ease-out}
+@keyframes ai-toc-target{0%,40%{border-left-color:var(--blue)}}
+/* On narrow screens a drop-down list, grouped by category, stands in for the list */
+.ai-picker{display:none}
+.ai-picker-label{display:block;margin-bottom:.35rem;font-size:.83rem;font-weight:600;color:var(--muted)}
+.ai-picker-select{width:100%;padding:.6rem .75rem;border:1px solid #c9d3ea;border-radius:6px;background:#fffef9;color:var(--ink);font:inherit;font-size:1rem}
+.ai-picker-select:focus-visible{outline:3px solid #4873dd;outline-offset:2px}
 .ai-article{scroll-margin-top:1.5rem}
 .ai-article:focus-visible{outline:3px solid #4873dd;outline-offset:6px}
-.ai-article+.ai-article{margin-top:2.6rem;padding-top:2.4rem;border-top:1px solid var(--rule)}
-/* Under the title: the date, then a tag for each category, which opens that category's tab */
+/* Under the title: the date, then a tag for each category, which brings it into view in the list */
 .ai-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
 .ai-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
 .ai-tag{display:block;padding:.1rem .65rem;border:1px solid #c9d3ea;border-radius:999px;background:#f3f6fd;color:var(--blue);font-size:.8rem;font-weight:600;line-height:1.6;text-decoration:none;transition:background .15s}
@@ -326,6 +344,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
   .tabs-scroll--back::before{transform:rotate(135deg)}
   .tabs-scroll[hidden]{display:none}
   .tabs-title{font-size:1.3rem}
+  .ai-toc{display:none}
+  .ai-picker{display:block}
 }
 @media (max-width:515px){
   .shell{width:calc(100% - 2.6rem)}

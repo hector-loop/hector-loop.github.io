@@ -1,8 +1,8 @@
 """The categories of "Exploring with AI", read from dist/ai-categories.js, which the site loads too.
 
-Each concept carries one or more categories (concepts.py "categories"): its article is listed on each of
-their tabs, with a tag for each under its title. The first is its main category: it decides when the concept
-is written, and a link to the article opens its tab.
+Each concept carries one or more categories (concepts.py "categories"): its article is listed under each
+of them in the site's list of articles, with a tag for each under its title. The first is its main category:
+it decides when the concept is written.
 """
 import json
 from pathlib import Path
@@ -16,7 +16,7 @@ FALLBACK = "fundamentals"
 
 
 def read(path=SOURCE):
-    """{key: {"zh-Hant": label, "en": label}}, in the order of the site's tabs."""
+    """{key: {"zh-Hant": label, "en": label}}, in the order of the site's list of articles."""
     script = path.read_text()
     categories, _ = json.JSONDecoder().raw_decode(script, script.index(ASSIGNMENT) + len(ASSIGNMENT))
     return {category["key"]: category for category in categories}

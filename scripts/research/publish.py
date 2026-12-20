@@ -25,8 +25,8 @@ PODCAST_CAPTIONS = {"zh-Hant": "Podcast｜NotebookLM 依本文與延伸閱讀生
 
 ROOT = Path(__file__).resolve().parents[2]
 FILENAME = "ai-explorations.js"
-# The site lists the articles by category (ai-categories.js), each category on its own tab: an article is
-# listed on the tab of each of its categories.
+# The site lists the articles by category (ai-categories.js) beside the one open article: an article is
+# listed under each of its categories.
 CATEGORIES_FILE = "ai-categories.js"
 PREFIX = '"use strict";\n\nwindow.fieldnotesAIArticles = '
 SUFFIX = '''

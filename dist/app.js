@@ -203,18 +203,22 @@
       document.title = themes[slug].title + " — " + ui.brand;
       document.querySelector('meta[name="description"]').content = themes[slug].intro;
       const selection = main.querySelector(".chapter-notebook")?.dataset.selection;
-      const record = recordId && document.getElementById("record-" + recordId);
-      // A record in tabs is a tab panel, or an article in one (Exploring with AI): open its tab first.
-      const panel = record?.closest('[role="tabpanel"]');
-      const tabbed = record === panel;
+      let record = recordId && document.getElementById("record-" + recordId);
+      // A record in tabs is a tab panel: open its tab first. An article of Exploring with AI, or a
+      // category in its list, is opened by that list (chapters.js), which names the article it shows.
+      const tabbed = record?.getAttribute("role") === "tabpanel";
       opening = true;
-      if (panel) main.querySelector('[role="tab"][aria-controls="' + panel.id + '"]')?.click();
+      if (tabbed) main.querySelector('[role="tab"][aria-controls="' + record.id + '"]')?.click();
+      else if (record) {
+        const reveal = new CustomEvent("record-reveal", { bubbles: true, detail: {} });
+        record.dispatchEvent(reveal);
+        record = reveal.detail.record || record;
+      }
       opening = false;
       // On a timeline, scroll to the whole entry so a year shown above the card stays in view;
-      // in tabs, to the whole group so its heading and tab list stay in view, unless the article is
-      // further down its tab.
-      const lower = panel && !tabbed && record !== panel.firstElementChild;
-      const target = (lower ? record : record?.closest(".timeline-item, .chapter-group--tabs")) || record || (selection && selection !== "photo" && document.getElementById("media-" + selection));
+      // in tabs, to the whole group so its heading and list stay in view.
+      const inTabs = record?.closest(".chapter-group--tabs");
+      const target = record?.closest(".timeline-item") || inTabs || record || (selection && selection !== "photo" && document.getElementById("media-" + selection));
       if (target) target.scrollIntoView({block: "start"});
       else window.scrollTo(0, 0);
       // A gallery record opens in the viewer, which returns focus to its tile when it closes.
@@ -225,7 +229,7 @@
       } else if (record) {
         if (!tabbed) {
           record.tabIndex = -1;
-          if (!panel) record.classList.add("record-card--target");
+          if (!inTabs) record.classList.add("record-card--target");
         }
         record.focus({preventScroll:true});
       } else if (!initial) main.querySelector("h1").focus({preventScroll:true});
