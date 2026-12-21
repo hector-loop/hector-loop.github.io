@@ -3,6 +3,50 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-21",
+      "period": "2026-12-21",
+      "title": "亂數能算出圓周率嗎？",
+      "categories": [
+        "scientific-computing"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-21-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-21.png",
+          "alt": "邊長 1 的正方形裡隨機撒點，落在四分之一圓內的點是藍色，圓外是紅色。旁邊寫著：撒 10,000 個點、7,850 個落在圓內，π ≈ 4 × 7,850 ÷ 10,000 = 3.14。下方的長條比較誤差：10,000 個點約 0.016，1,000,000 個點約 0.0016，點數變 100 倍，誤差只縮小成 1/10，而且與維度無關。",
+          "caption": "撒 10,000 個點估出 π ≈ 3.14；點數變 100 倍，誤差才縮小成 1/10。"
+        },
+        {
+          "type": "text",
+          "text": "在 1×1 的正方形裡亂撒點，有幾點會落在四分之一圓內？這不是猜，而是用數學算出 π 的秘密。點越多，結果越準，甚至能算出高維空間裡的積分。"
+        },
+        {
+          "type": "text",
+          "text": "蒙地卡羅方法就是用大量亂數點來估算一個數值。比如在正方形裡撒點，落在四分之一圓內的點數比例，乘以 4，就接近 π。點越多，結果越穩定，誤差會慢慢變小，就像慢動作重播一樣，一點一點清晰。"
+        },
+        {
+          "type": "text",
+          "text": "假設撒了 10,000 個點，有 7,850 個落在圓內，計算 π ≈ 4 × 7,850 ÷ 再除以 10,000，結果是 3.14。如果點數變成 1,000,000 個，誤差會從 0.016 縮到 0.0016，只縮小成 1/10。這表示要更準確，點數必須增加 100 倍，高維度問題尤其需要這種方法。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia｜Monte Carlo integration（蒙地卡羅積分）",
+          "href": "https://en.wikipedia.org/wiki/Monte_Carlo_integration"
+        },
+        {
+          "label": "最新研究｜Quantitative Analysis of ESG Micro-Investment Strategies Using Monte Carlo Simulation（arXiv 預印本，2026-12-15）",
+          "href": "https://arxiv.org/abs/2612.25560"
+        }
+      ],
+      "share": "ai/2026-12-21/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-20",
       "period": "2026-12-20",
       "title": "一句話，怎麼看懂所有字？",
@@ -401,6 +445,50 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-21",
+      "period": "2026-12-21",
+      "title": "Can Random Numbers Calculate Pi?",
+      "categories": [
+        "scientific-computing"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-21-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-21-en.png",
+          "alt": "Random points fill a unit square: blue inside a quarter circle of radius 1, coral outside. Beside it: of 10,000 points, 7,850 land inside, so π ≈ 4 × 7,850 ÷ 10,000 = 3.14. Bars below compare the error: about 0.016 with 10,000 points and about 0.0016 with 1,000,000, so 100 times the points cut the error to 1/10, whatever the number of dimensions.",
+          "caption": "10,000 random points estimate π ≈ 3.14; 100 times the points cut the error only to 1/10."
+        },
+        {
+          "type": "text",
+          "text": "Throw random points into a 1×1 square. How many land inside a quarter circle? It's not guesswork—math shows this reveals π. More points mean better accuracy, even in high dimensions."
+        },
+        {
+          "type": "text",
+          "text": "Monte Carlo methods use random points to estimate values. In a square, the ratio of points inside a quarter circle, multiplied by 4, approximates π. More points mean smaller error, like slow-mo playback—clearer, step by step."
+        },
+        {
+          "type": "text",
+          "text": "With 10,000 points, 7,850 land inside. π ≈ 4 × 7,850 ÷ 10,000 = 3.14. With 1 million points, error drops from 0.016 to 0.0016—just 1/10. Accuracy grows 100x, making it vital for high-dimensional problems."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia: Monte Carlo integration",
+          "href": "https://en.wikipedia.org/wiki/Monte_Carlo_integration"
+        },
+        {
+          "label": "Recent research: Quantitative Analysis of ESG Micro-Investment Strategies Using Monte Carlo Simulation (arXiv preprint, 2026-12-15)",
+          "href": "https://arxiv.org/abs/2612.25560"
+        }
+      ],
+      "share": "ai/2026-12-21/en/"
+    },
     {
       "id": "ai-2026-12-20",
       "period": "2026-12-20",
