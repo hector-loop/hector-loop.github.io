@@ -6,7 +6,7 @@ from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
-from categories import filed, label
+from categories import filed, label, tag_label
 
 OWNER = "hectormao1025@gmail.com"
 SENDER_NAME = "Hector’s Loop"
@@ -60,9 +60,12 @@ def edition_parts(locale, copy):
 
 
 def filing(concept, left=None):
-    """Where the article will be filed (each of its categories, a tag on the site), and, once few concepts are left, how many."""
-    categories = filed(concept) if concept else None
-    note = f"這篇會歸在{'、'.join(f'「{label(key)}」' for key in categories)}。" if categories else ""
+    """Where the article will be filed (its category, and its tags if any), and, once few concepts are left, how many."""
+    where = filed(concept) if concept else None
+    note = ""
+    if where:
+        tags = "、".join(f"「{tag_label(key)}」" for key in where["tags"])
+        note = f"這篇會歸在「{label(where['category'])}」" + (f"，標籤是{tags}" if tags else "") + "。"
     if left == 0:
         note += "這是 concepts.py 最後一個還沒寫過的概念；補充新的概念之前，不會再寄審稿信。"
     elif left is not None:

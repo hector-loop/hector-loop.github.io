@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .word{font-size:28px;font-weight:600;fill:var(--ink)}
+    .average{stroke:var(--coral);stroke-width:3;stroke-dasharray:10 8;stroke-linecap:round}
+    .option{fill:#fff;stroke:var(--blue);stroke-width:3}
+    .mark{font-family:"Instrument Serif",serif;font-size:44px;fill:var(--blue)}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <text class="eyebrow en" x="60" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="60" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Perplexity</text>
+  <text class="title zh" x="58" y="134">困惑度（perplexity）</text>
+  <text class="note en" x="60" y="190">Each correct token’s probability p, and its surprise in bits: −log₂ p</text>
+  <text class="note zh" x="60" y="190">模型給每個正確 token 的機率 p，與它的意外程度：以 2 為底的負對數</text>
+
+  <!-- Three tokens: probability, then surprise in bits -->
+  <rect x="95" y="216" width="150" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3"/>
+  <text class="word en" x="170" y="254" text-anchor="middle">The</text>
+  <text class="word zh" x="170" y="254" text-anchor="middle">小貓</text>
+  <text class="label" x="170" y="316" text-anchor="middle" fill="var(--blue)">p = 0.5</text>
+  <rect x="130" y="438" width="80" height="32" rx="6" fill="var(--sky)"/>
+  <text class="label en" x="170" y="426" text-anchor="middle">1 bit</text>
+  <text class="label zh" x="170" y="426" text-anchor="middle">1 位元</text>
+  <rect x="325" y="216" width="150" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3"/>
+  <text class="word en" x="400" y="254" text-anchor="middle">cat</text>
+  <text class="word zh" x="400" y="254" text-anchor="middle">坐在</text>
+  <text class="label" x="400" y="316" text-anchor="middle" fill="var(--blue)">p = 0.25</text>
+  <rect x="360" y="406" width="80" height="64" rx="6" fill="var(--sky)"/>
+  <text class="label en" x="400" y="394" text-anchor="middle">2 bits</text>
+  <text class="label zh" x="400" y="394" text-anchor="middle">2 位元</text>
+  <rect x="555" y="216" width="150" height="56" rx="10" fill="#fff" stroke="var(--rule)" stroke-width="3"/>
+  <text class="word en" x="630" y="254" text-anchor="middle">sat</text>
+  <text class="word zh" x="630" y="254" text-anchor="middle">墊子上</text>
+  <text class="label" x="630" y="316" text-anchor="middle" fill="var(--blue)">p = 0.125</text>
+  <rect x="590" y="374" width="80" height="96" rx="6" fill="var(--sky)"/>
+  <text class="label en" x="630" y="362" text-anchor="middle">3 bits</text>
+  <text class="label zh" x="630" y="362" text-anchor="middle">3 位元</text>
+  <path d="M70 470H730" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/>
+  <path class="average" d="M240 406H714"/>
+  <text class="note en" x="400" y="516" text-anchor="middle" style="fill:#b83a28">average: (1 + 2 + 3) ÷ 3 = 2 bits</text>
+  <text class="note zh" x="400" y="516" text-anchor="middle" style="fill:#b83a28">平均：(1 + 2 + 3) ÷ 3 = 2 位元</text>
+
+  <!-- Perplexity -->
+  <rect x="790" y="176" width="350" height="366" rx="14" fill="var(--mist)"/>
+  <text class="label en" x="818" y="222" fill="var(--blue)">Perplexity</text>
+  <text class="label zh" x="818" y="222" fill="var(--blue)">困惑度</text>
+  <text class="big" x="816" y="318" style="fill:var(--blue)">2<tspan dy="-40" font-size="54">2</tspan><tspan dy="40"> = 4</tspan></text>
+  <rect class="option" x="818" y="350" width="62" height="74" rx="10"/><text class="mark" x="849" y="401" text-anchor="middle">?</text>
+  <rect class="option" x="896" y="350" width="62" height="74" rx="10"/><text class="mark" x="927" y="401" text-anchor="middle">?</text>
+  <rect class="option" x="974" y="350" width="62" height="74" rx="10"/><text class="mark" x="1005" y="401" text-anchor="middle">?</text>
+  <rect class="option" x="1052" y="350" width="62" height="74" rx="10"/><text class="mark" x="1083" y="401" text-anchor="middle">?</text>
+  <text class="note en" x="818" y="472">Like guessing among 4 equally</text>
+  <text class="note en" x="818" y="500">likely options at each step</text>
+  <text class="note zh" x="818" y="472">像每一步在 4 個同樣可能的</text>
+  <text class="note zh" x="818" y="500">選項裡猜一個</text>
+
+  <text class="site" x="1140" y="600" text-anchor="end">hector-loop.github.io</text>
+</svg>

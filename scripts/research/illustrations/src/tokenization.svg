@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <style>
+    .word{font-size:28px;font-weight:600;fill:var(--ink)}
+    .chip{fill:#fff;stroke:var(--rule);stroke-width:3}
+    .merged{fill:var(--blue);stroke:var(--blue);stroke-width:3}
+    .letter{font-size:26px;font-weight:600;fill:var(--ink)}
+    .letter.white{fill:#fff}
+    .count{font-size:24px;fill:var(--muted)}
+    .step{font-size:18px;font-weight:700;fill:#fff}
+    .arrow{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <text class="eyebrow en" x="60" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="60" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Tokens and byte-pair encoding</text>
+  <text class="title zh" x="58" y="134">Token 與 BPE 斷詞</text>
+
+  <!-- The corpus: each word and how often it appears -->
+  <rect x="60" y="180" width="250" height="330" rx="14" fill="var(--mist)"/>
+  <text class="label en" x="88" y="224" fill="var(--blue)">Corpus</text>
+  <text class="label zh" x="88" y="224" fill="var(--blue)">語料</text>
+  <text class="word" x="92" y="282">hug</text><text class="count" x="282" y="282" text-anchor="end">× 10</text>
+  <text class="word" x="92" y="328">pug</text><text class="count" x="282" y="328" text-anchor="end">× 5</text>
+  <text class="word" x="92" y="374">pun</text><text class="count" x="282" y="374" text-anchor="end">× 12</text>
+  <text class="word" x="92" y="420">bun</text><text class="count" x="282" y="420" text-anchor="end">× 4</text>
+  <text class="word" x="92" y="466">hugs</text><text class="count" x="282" y="466" text-anchor="end">× 5</text>
+
+  <!-- Three merges, the most frequent adjacent pair first -->
+  <text class="label en" x="352" y="224" fill="var(--blue)">Merge the most frequent pair</text>
+  <text class="label zh" x="352" y="224" fill="var(--blue)">合併最常相鄰的一對</text>
+
+  <circle cx="368" cy="286" r="16" fill="var(--blue)"/><text class="step" x="368" y="292" text-anchor="middle">1</text>
+  <rect class="chip" x="400" y="262" width="44" height="48" rx="10"/><text class="letter" x="422" y="295" text-anchor="middle">u</text>
+  <text class="count" x="460" y="294" text-anchor="middle">+</text>
+  <rect class="chip" x="476" y="262" width="44" height="48" rx="10"/><text class="letter" x="498" y="295" text-anchor="middle">g</text>
+  <path class="arrow" d="M534 286h32m-9-8 9 8-9 8"/>
+  <rect class="merged" x="578" y="262" width="62" height="48" rx="10"/><text class="letter white" x="609" y="295" text-anchor="middle">ug</text>
+  <text class="label en" x="808" y="285" text-anchor="end">20 times</text>
+  <text class="label zh" x="808" y="285" text-anchor="end">相鄰 20 次</text>
+  <text class="note" x="808" y="313" text-anchor="end">10 + 5 + 5</text>
+
+  <circle cx="368" cy="374" r="16" fill="var(--blue)"/><text class="step" x="368" y="380" text-anchor="middle">2</text>
+  <rect class="chip" x="400" y="350" width="44" height="48" rx="10"/><text class="letter" x="422" y="383" text-anchor="middle">u</text>
+  <text class="count" x="460" y="382" text-anchor="middle">+</text>
+  <rect class="chip" x="476" y="350" width="44" height="48" rx="10"/><text class="letter" x="498" y="383" text-anchor="middle">n</text>
+  <path class="arrow" d="M534 374h32m-9-8 9 8-9 8"/>
+  <rect class="merged" x="578" y="350" width="62" height="48" rx="10"/><text class="letter white" x="609" y="383" text-anchor="middle">un</text>
+  <text class="label en" x="808" y="373" text-anchor="end">16 times</text>
+  <text class="label zh" x="808" y="373" text-anchor="end">相鄰 16 次</text>
+  <text class="note" x="808" y="401" text-anchor="end">12 + 4</text>
+
+  <circle cx="368" cy="462" r="16" fill="var(--blue)"/><text class="step" x="368" y="468" text-anchor="middle">3</text>
+  <rect class="chip" x="400" y="438" width="44" height="48" rx="10"/><text class="letter" x="422" y="471" text-anchor="middle">h</text>
+  <text class="count" x="460" y="470" text-anchor="middle">+</text>
+  <rect class="chip" x="476" y="438" width="56" height="48" rx="10"/><text class="letter" x="504" y="471" text-anchor="middle">ug</text>
+  <path class="arrow" d="M544 462h26m-9-8 9 8-9 8"/>
+  <rect class="merged" x="580" y="438" width="72" height="48" rx="10"/><text class="letter white" x="616" y="471" text-anchor="middle">hug</text>
+  <text class="label en" x="808" y="461" text-anchor="end">15 times</text>
+  <text class="label zh" x="808" y="461" text-anchor="end">相鄰 15 次</text>
+  <text class="note" x="808" y="489" text-anchor="end">10 + 5</text>
+
+  <!-- hugs before and after the merges -->
+  <rect x="850" y="180" width="290" height="330" rx="14" fill="var(--mist)"/>
+  <text class="label en" x="874" y="224" fill="var(--blue)">The word “hugs”</text>
+  <text class="label zh" x="874" y="224" fill="var(--blue)">hugs 這個詞</text>
+  <rect class="chip" x="874" y="250" width="48" height="52" rx="10"/><text class="letter" x="898" y="285" text-anchor="middle">h</text>
+  <rect class="chip" x="932" y="250" width="48" height="52" rx="10"/><text class="letter" x="956" y="285" text-anchor="middle">u</text>
+  <rect class="chip" x="990" y="250" width="48" height="52" rx="10"/><text class="letter" x="1014" y="285" text-anchor="middle">g</text>
+  <rect class="chip" x="1048" y="250" width="48" height="52" rx="10"/><text class="letter" x="1072" y="285" text-anchor="middle">s</text>
+  <text class="note en" x="874" y="334">4 characters</text>
+  <text class="note zh" x="874" y="334">4 個字元</text>
+  <path class="arrow" d="M983 350v40m-8-9 8 9 8-9"/>
+  <rect class="merged" x="874" y="404" width="114" height="52" rx="10"/><text class="letter white" x="931" y="439" text-anchor="middle">hug</text>
+  <rect class="merged" x="998" y="404" width="52" height="52" rx="10"/><text class="letter white" x="1024" y="439" text-anchor="middle">s</text>
+  <text class="label en" x="874" y="490" fill="var(--blue)">2 tokens</text>
+  <text class="label zh" x="874" y="490" fill="var(--blue)">2 個 token</text>
+
+  <text class="note en" x="60" y="562">Common words become one token; rare words split into common pieces.</text>
+  <text class="note zh" x="60" y="562">常見的詞變成一個 token，少見的詞拆成幾個常見的片段。</text>
+
+  <text class="site" x="1140" y="600" text-anchor="end">hector-loop.github.io</text>
+</svg>

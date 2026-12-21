@@ -256,9 +256,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .tabs-where{color:var(--blue)}
 .tabs-period{margin-top:.3rem}
 .tabs-panel .chapter-resource{margin:1rem 1rem 0 0}
-/* Exploring with AI: the articles by category on the left, one open article on the right */
+/* Exploring with AI: the articles by category, then by topic tag, on the left; one open article on the right */
 .ai-toc{display:flex;flex-direction:column;gap:.5rem}
-/* A category opens and closes from its name */
+.ai-toc-section{margin:.4rem 0 -.2rem;padding-top:.9rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.76rem;font-weight:600;letter-spacing:.08em}
+/* A category or tag opens and closes from its name */
 .ai-toc-heading{font-family:inherit;font-size:.83rem;font-weight:700;letter-spacing:.04em}
 .ai-toc-toggle{display:flex;align-items:center;gap:.6rem;width:100%;min-height:2.5rem;padding:.3rem 0;border:0;background:transparent;color:var(--ink);text-align:left;font-weight:inherit;letter-spacing:inherit;transition:color .15s}
 .ai-toc-toggle:hover{color:var(--blue)}
@@ -275,21 +276,26 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .ai-toc-date{font-size:.76rem;white-space:nowrap;color:var(--muted)}
 .ai-toc-more{margin:.3rem 0 0 1rem;padding:.3rem 0;border:0;background:transparent;color:var(--blue);font-size:.85rem;font-weight:600;text-underline-offset:.2rem}
 .ai-toc-more:hover{text-decoration:underline}
-/* A tag brings its category into view and marks it for a moment */
+/* A chip brings its category or tag into view and marks it for a moment */
 .ai-toc-category--target .ai-toc-list{animation:ai-toc-target 2.4s ease-out}
 @keyframes ai-toc-target{0%,40%{border-left-color:var(--blue)}}
-/* On narrow screens a drop-down list, grouped by category, stands in for the list */
+/* On narrow screens a drop-down list, grouped by category and topic tag, stands in for the list */
 .ai-picker{display:none}
 .ai-picker-label{display:block;margin-bottom:.35rem;font-size:.83rem;font-weight:600;color:var(--muted)}
 .ai-picker-select{width:100%;padding:.6rem .75rem;border:1px solid #c9d3ea;border-radius:6px;background:#fffef9;color:var(--ink);font:inherit;font-size:1rem}
 .ai-picker-select:focus-visible{outline:3px solid #4873dd;outline-offset:2px}
 .ai-article{scroll-margin-top:1.5rem}
 .ai-article:focus-visible{outline:3px solid #4873dd;outline-offset:6px}
-/* Under the title: the date, then a tag for each category, which brings it into view in the list */
+/* Under the title: the date, then chips: the category and each topic tag, which bring their part of the list
+   into view, and each experience tag, a link to that entry of the site */
 .ai-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
 .ai-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
 .ai-tag{display:block;padding:.1rem .65rem;border:1px solid #c9d3ea;border-radius:999px;background:#f3f6fd;color:var(--blue);font-size:.8rem;font-weight:600;line-height:1.6;text-decoration:none;transition:background .15s}
 .ai-tag:hover{background:#e4eaf8}
+.ai-tag--topic{background:#fff}
+.ai-tag--topic:hover{background:#f3f6fd}
+.ai-tag--experience{border-style:dashed;border-color:#b9bdae;background:transparent;color:var(--muted);font-weight:500}
+.ai-tag--experience:hover{border-color:var(--blue);background:transparent;color:var(--blue)}
 .ai-tag:focus-visible{outline-offset:2px}
 /* A long body (group.collapseLines) cut after its first lines, fading out above "Read more" */
 .read-more--closed .read-more-clip{position:relative;max-height:var(--read-more-height);overflow:clip}

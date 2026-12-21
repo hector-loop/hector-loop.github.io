@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+  </defs>
+  <rect class="paper" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+
+  <!-- Eyebrow and concept name -->
+  <text class="eyebrow en" x="60" y="71">EXPLORING WITH AI</text>
+  <text class="eyebrow zh" x="60" y="72">與 AI 的探索</text>
+  <text class="title en" x="58" y="138">Sampling temperature</text>
+  <text class="title zh" x="58" y="134">語言模型的取樣溫度</text>
+  <text class="note en" x="60" y="196">Words A, B and C have logits 2, 1 and 0: divide each by T, then take the softmax.</text>
+  <text class="note zh" x="60" y="196">A、B、C 三個詞的 logits 是 2、1、0：每個先除以 T，再做 softmax。</text>
+
+  <!-- The probabilities of A, B and C at three temperatures -->
+  <!-- T = 0.5 -->
+  <rect x="60" y="226" width="340" height="334" rx="14" fill="var(--mist)"/>
+  <text class="label" x="86" y="268" fill="var(--blue)">T = 0.5</text>
+  <text class="note en" x="374" y="268" text-anchor="end">sharper</text>
+  <text class="note zh" x="374" y="268" text-anchor="end">更尖銳</text>
+  <text class="formula en" x="86" y="304">logits ÷ T = 4, 2, 0</text>
+  <text class="formula zh" x="86" y="304">logits ÷ T = 4、2、0</text>
+  <path d="M88 506H372" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="106" y="349.4" width="64" height="156.6" rx="6" fill="var(--blue)"/>
+  <text class="label" x="138" y="337.4" text-anchor="middle">0.87</text>
+  <text class="label" x="138" y="540" text-anchor="middle" fill="var(--muted)">A</text>
+  <rect x="198" y="484.4" width="64" height="21.6" rx="6" fill="var(--sky)"/>
+  <text class="label" x="230" y="472.4" text-anchor="middle">0.12</text>
+  <text class="label" x="230" y="540" text-anchor="middle" fill="var(--muted)">B</text>
+  <rect x="290" y="502.4" width="64" height="3.6" rx="6" fill="#b9a3e0"/>
+  <text class="label" x="322" y="490.4" text-anchor="middle">0.02</text>
+  <text class="label" x="322" y="540" text-anchor="middle" fill="var(--muted)">C</text>
+  <!-- T = 1 -->
+  <rect x="430" y="226" width="340" height="334" rx="14" fill="var(--mist)"/>
+  <text class="label" x="456" y="268" fill="var(--blue)">T = 1</text>
+  <text class="note en" x="744" y="268" text-anchor="end">original</text>
+  <text class="note zh" x="744" y="268" text-anchor="end">原本的機率</text>
+  <text class="formula en" x="456" y="304">logits ÷ T = 2, 1, 0</text>
+  <text class="formula zh" x="456" y="304">logits ÷ T = 2、1、0</text>
+  <path d="M458 506H742" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="476" y="385.4" width="64" height="120.6" rx="6" fill="var(--blue)"/>
+  <text class="label" x="508" y="373.4" text-anchor="middle">0.67</text>
+  <text class="label" x="508" y="540" text-anchor="middle" fill="var(--muted)">A</text>
+  <rect x="568" y="462.8" width="64" height="43.2" rx="6" fill="var(--sky)"/>
+  <text class="label" x="600" y="450.8" text-anchor="middle">0.24</text>
+  <text class="label" x="600" y="540" text-anchor="middle" fill="var(--muted)">B</text>
+  <rect x="660" y="489.8" width="64" height="16.2" rx="6" fill="#b9a3e0"/>
+  <text class="label" x="692" y="477.8" text-anchor="middle">0.09</text>
+  <text class="label" x="692" y="540" text-anchor="middle" fill="var(--muted)">C</text>
+  <!-- T = 2 -->
+  <rect x="800" y="226" width="340" height="334" rx="14" fill="var(--mist)"/>
+  <text class="label" x="826" y="268" fill="var(--blue)">T = 2</text>
+  <text class="note en" x="1114" y="268" text-anchor="end">flatter</text>
+  <text class="note zh" x="1114" y="268" text-anchor="end">更平坦</text>
+  <text class="formula en" x="826" y="304">logits ÷ T = 1, 0.5, 0</text>
+  <text class="formula zh" x="826" y="304">logits ÷ T = 1、0.5、0</text>
+  <path d="M828 506H1112" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="846" y="414.2" width="64" height="91.8" rx="6" fill="var(--blue)"/>
+  <text class="label" x="878" y="402.2" text-anchor="middle">0.51</text>
+  <text class="label" x="878" y="540" text-anchor="middle" fill="var(--muted)">A</text>
+  <rect x="938" y="450.2" width="64" height="55.8" rx="6" fill="var(--sky)"/>
+  <text class="label" x="970" y="438.2" text-anchor="middle">0.31</text>
+  <text class="label" x="970" y="540" text-anchor="middle" fill="var(--muted)">B</text>
+  <rect x="1030" y="471.8" width="64" height="34.2" rx="6" fill="#b9a3e0"/>
+  <text class="label" x="1062" y="459.8" text-anchor="middle">0.19</text>
+  <text class="label" x="1062" y="540" text-anchor="middle" fill="var(--muted)">C</text>
+
+  <text class="site" x="1140" y="600" text-anchor="end">hector-loop.github.io</text>
+</svg>

@@ -15,7 +15,9 @@ window.fieldnotesChapterLabels = {
     share: "Share this article",
     shareRecord: "Share this entry",
     copied: "Link copied",
-    categories: "Categories",
+    tags: "Category and tags",
+    tagLists: "Tags",
+    experienceTag: "Experience: {name}",
     articles: "Articles",
     chooseArticle: "Choose an article",
     allArticles: "All {n} articles",
@@ -105,6 +107,7 @@ window.fieldnotesChapters = {
         empty: "Personal publication details and links are being prepared.",
         fields: { authors: "Authors", venue: "Journal or conference", year: "Year", publicationType: "Publication type", doi: "DOI" },
         records: [{
+          id: "q-chem-5", // the Q-Chem tag of Exploring with AI links here: #chapter/education-research/q-chem-5
           tab: "Q-Chem 5 · 2021",
           title: "Software for the frontiers of quantum chemistry: An overview of developments in the Q-Chem 5 package",
           year: "2021",
@@ -167,7 +170,9 @@ window.fieldnotesChapters = {
       layout: "timeline",
       fields: { role: "Role", organization: "Organization", period: "Dates", location: "Location", team: "Team", contribution: "Contribution", outcome: "Outcome", languages: "Programming languages" },
       // Newest first.
+      // Exploring with AI tags articles with the eslite, SimplyLive, ITRI, Nogle and IGS entries: #chapter/work/<id>.
       records: [{
+        id: "eslite",
         title: "Senior AI Engineer",
         organization: "eslite",
         period: "Nov 2023 – present",
@@ -178,6 +183,7 @@ window.fieldnotesChapters = {
         ],
         languages: "Python",
       }, {
+        id: "simplylive",
         title: "Senior AI Engineer",
         organization: "SimplyLive",
         period: "Aug 2019 – Nov 2023",
@@ -189,6 +195,7 @@ window.fieldnotesChapters = {
         languages: "Python, C++",
         links: [{ href: "https://www.sportsvideo.org/2020/09/25/simplylive-releases-ai-powered-e-slomo-slow-motion-solution/", label: "Read about the e-Slomo launch" }],
       }, {
+        id: "itri",
         title: "Deep Learning Engineer",
         organization: "Industrial Technology Research Institute (ITRI)",
         period: "Dec 2018 – Aug 2019",

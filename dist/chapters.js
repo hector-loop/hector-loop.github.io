@@ -456,15 +456,12 @@
     })), group.title, idBase, onSelect);
   }
 
-  // The categories an article carries, its main one first. Older archives name one "category".
-  function filedUnder(record) {
-    return record.categories || (record.category ? [record.category] : []);
-  }
-
-  // One article of "Exploring with AI": title, then its date beside a tag for each of its categories,
-  // body (folded after group.collapseLines lines), share link. It starts hidden: aiBrowser shows one
-  // article at a time. Each tag links to its category (#chapter/<chapter>/ai-category-<key>).
-  function aiArticle(record, group, labels, categories, slug) {
+  // One article of "Exploring with AI": title, then its date beside its chips, body (folded after
+  // group.collapseLines lines), share link. It starts hidden: aiBrowser shows one article at a time.
+  // The chips: its category (#chapter/<chapter>/ai-category-<key>), then each of its tags: a topic tag
+  // (#chapter/<chapter>/ai-tag-<key>), or an experience tag, which links to that entry of the site
+  // (#chapter/<tag.record>). The category and topic tags carry the key of their list (data-list).
+  function aiArticle(record, group, labels, named, slug) {
     const article = element("article", "ai-article");
     article.id = "record-" + record.id;
     article.dataset.id = record.id;
@@ -472,19 +469,24 @@
     article.append(element("h3", "tabs-title", record.title));
     const meta = element("div", "ai-meta tabs-period");
     if (record.period) meta.append(element("p", "record-period", record.period));
-    const tags = element("ul", "ai-tags");
-    tags.setAttribute("aria-label", labels.categories);
-    for (const key of filedUnder(record)) {
-      const category = categories.find(item => item.key === key);
-      if (!category) continue;
-      const tag = element("a", "ai-tag", category.label);
-      tag.href = "#chapter/" + slug + "/ai-category-" + key;
-      tag.dataset.category = key;
+    const chips = element("ul", "ai-tags");
+    chips.setAttribute("aria-label", labels.tags);
+    const chip = (text, href, kind, list) => {
+      const link = element("a", "ai-tag ai-tag--" + kind, text);
+      link.href = href;
+      if (list) link.dataset.list = list;
       const item = element("li");
-      item.append(tag);
-      tags.append(item);
+      item.append(link);
+      chips.append(item);
+    };
+    const category = named.get("category:" + record.category);
+    if (category) chip(category.label, "#chapter/" + slug + "/" + category.address, "category", category.list);
+    for (const key of record.tags || []) {
+      const tag = named.get("tag:" + key);
+      if (tag?.record) chip(labels.experienceTag.replace("{name}", tag.label), "#chapter/" + tag.record, "experience");
+      else if (tag) chip("#" + tag.label, "#chapter/" + slug + "/" + tag.address, "topic", tag.list);
     }
-    if (tags.childElementCount) meta.append(tags);
+    if (chips.childElementCount) meta.append(chips);
     if (meta.childElementCount) article.append(meta);
     const body = element("div", "read-more-content");
     recordExtras(body, record, labels);
@@ -496,23 +498,39 @@
     return article;
   }
 
-  // "Exploring with AI": a list of the articles by category beside the one open article, the newest
-  // at first. group.categories (ai-categories.js) gives the categories in order; a category shows
-  // once an article carries it. Each category opens and closes from its name, which gives its number
-  // of articles; at first only the category of the open article is open, and the reader opens and
-  // closes the others, several at once if they like. An open category lists its articles newest
-  // first, title and date, the newest aiShown of them until "All n articles" shows the rest. An
-  // article with several categories is listed under each, and all its entries are marked while it is
-  // open. On narrow screens a drop-down list, grouped by category, takes the list's place.
-  // An article opens directly at #chapter/<chapter>/<its id>, its main category open; a category, at
-  // #chapter/<chapter>/ai-category-<key>, opens with its newest article (app.js sends "record-reveal").
-  // A tag under an article's title opens its category and brings it into view in the list, or where
-  // the drop-down list stands in for it, opens the category's newest article.
+  // "Exploring with AI": a list of the articles beside the one open article, the newest at first.
+  // The list has a part for each category (group.categories, ai-categories.js), in order, then under
+  // "Tags" one for each topic tag (group.tags); a part shows once an article is in it. Each part opens
+  // and closes from its name, which gives its number of articles; at first only the category of the open
+  // article is open, and the reader opens and closes the others, several at once if they like. An open
+  // part lists its articles newest first, title and date, the newest aiShown of them until "All n
+  // articles" shows the rest. An article with a topic tag is listed under its category and under the
+  // tag, and all its entries are marked while it is open. On narrow screens a drop-down list, grouped
+  // the same way, takes the list's place.
+  // An article opens directly at #chapter/<chapter>/<its id>, its category open; a category, at
+  // #chapter/<chapter>/ai-category-<key> (or the key of a category it replaced), and a topic tag, at
+  // #chapter/<chapter>/ai-tag-<key>, open with their newest article (app.js sends "record-reveal").
+  // A chip under an article's title opens its part and brings it into view in the list, or where the
+  // drop-down list stands in for it, opens the part's newest article.
   const aiShown = 5;
   function aiBrowser(group, idBase, labels, locale, onSelect, slug) {
     const records = group.records.filter(record => record.id);
-    const categories = group.categories.map(category => ({ key: category.key, label: category[locale] || category.en }))
-      .filter(category => records.some(record => filedUnder(record).includes(category.key)));
+    const name = item => item[locale] || item.en;
+    // Every category and tag by "category:<key>" or "tag:<key>": its label and, but for an experience
+    // tag, its list key (the same), its address in the chapter and its articles, newest first.
+    const named = new Map();
+    for (const category of group.categories) {
+      const list = "category:" + category.key;
+      named.set(list, { key: category.key, list, label: name(category), address: "ai-category-" + category.key,
+        formerly: category.formerly || [], filed: records.filter(record => record.category === category.key) });
+    }
+    for (const tag of group.tags || []) {
+      const list = "tag:" + tag.key;
+      named.set(list, tag.record ? { key: tag.key, label: name(tag), record: tag.record }
+        : { key: tag.key, list, label: name(tag), heading: "#" + name(tag), address: "ai-tag-" + tag.key, formerly: [],
+            filed: records.filter(record => (record.tags || []).includes(tag.key)) });
+    }
+    const parts = [...named.values()].filter(part => part.filed?.length);
     const wrap = element("div", "tabs ai-browser");
     const nav = element("nav", "ai-toc");
     nav.setAttribute("aria-label", labels.articles);
@@ -523,66 +541,77 @@
     choose.htmlFor = select.id;
     picker.append(choose, select);
     const shown = element("div", "tabs-panel ai-articles");
-    const articles = new Map(records.map(record => [record.id, aiArticle(record, group, labels, categories, slug)]));
+    const articles = new Map(records.map(record => [record.id, aiArticle(record, group, labels, named, slug)]));
     shown.append(...articles.values());
-    // Per category: its block in the list, the button on its name, the part that opens and closes,
+    // Per part: its block in the list, the button on its name, the part that opens and closes,
     // its list, its "All n articles" button (if any) and its articles, newest first.
     const lists = new Map();
-    for (const category of categories) {
-      const filed = records.filter(record => filedUnder(record).includes(category.key));
+    for (const part of parts) {
+      if (part.list.startsWith("tag:") && !nav.querySelector(".ai-toc-section")) {
+        nav.append(element("p", "ai-toc-section", labels.tagLists));
+      }
       const block = element("div", "ai-toc-category");
       const heading = element("h3", "ai-toc-heading");
-      heading.id = "record-ai-category-" + category.key;
-      heading.dataset.category = category.key;
+      heading.id = "record-" + part.address;
+      heading.dataset.list = part.list;
+      // Addresses of the categories this one replaced open it too.
+      for (const key of part.formerly) {
+        const former = element("span");
+        former.id = "record-ai-category-" + key;
+        former.dataset.list = part.list;
+        former.hidden = true;
+        heading.append(former);
+      }
       const toggle = element("button", "ai-toc-toggle");
       toggle.type = "button";
-      toggle.append(element("span", "", category.label), " ", element("span", "ai-toc-count", "(" + filed.length + ")"));
+      toggle.append(element("span", "", part.heading || part.label), " ",
+        element("span", "ai-toc-count", "(" + part.filed.length + ")"));
       heading.append(toggle);
       const body = element("div", "ai-toc-body");
-      body.id = idBase + "-" + category.key;
+      body.id = idBase + "-" + part.address;
       toggle.setAttribute("aria-controls", body.id);
-      toggle.addEventListener("click", () => expand(category.key, toggle.getAttribute("aria-expanded") !== "true"));
+      toggle.addEventListener("click", () => expand(part.list, toggle.getAttribute("aria-expanded") !== "true"));
       const list = element("ul", "ai-toc-list");
       list.id = body.id + "-list";
       list.setAttribute("aria-labelledby", heading.id);
       const options = element("optgroup");
-      options.label = category.label;
-      filed.forEach(record => {
+      options.label = part.heading || part.label;
+      part.filed.forEach(record => {
         const item = element("li");
         const link = element("a", "ai-toc-link");
         link.href = "#chapter/" + slug + "/" + record.id;
         link.dataset.id = record.id;
-        link.dataset.category = category.key;
+        link.dataset.list = part.list;
         link.append(element("span", "ai-toc-title", record.title));
         if (record.period) link.append(" ", element("span", "ai-toc-date", record.period));
         item.append(link);
         list.append(item);
         const option = element("option", "", record.title + (record.period ? " · " + record.period : ""));
         option.value = record.id;
-        option.dataset.category = category.key;
+        option.dataset.list = part.list;
         options.append(option);
       });
       body.append(list);
       let more = null;
-      if (filed.length > aiShown) {
+      if (part.filed.length > aiShown) {
         more = element("button", "ai-toc-more");
         more.type = "button";
         more.setAttribute("aria-controls", list.id);
-        more.addEventListener("click", () => showAll(category.key, more.getAttribute("aria-expanded") !== "true"));
+        more.addEventListener("click", () => showAll(part.list, more.getAttribute("aria-expanded") !== "true"));
         body.append(more);
       }
       block.append(heading, body);
       nav.append(block);
       select.append(options);
-      lists.set(category.key, { block, toggle, body, list, more, filed });
+      lists.set(part.list, { block, toggle, body, list, more, filed: part.filed });
     }
-    // Opens or closes a category.
+    // Opens or closes a part.
     function expand(key, open) {
       const { toggle, body } = lists.get(key);
       toggle.setAttribute("aria-expanded", String(open));
       body.hidden = !open;
     }
-    // Lists all of a category's articles, or only its newest aiShown.
+    // Lists all of a part's articles, or only its newest aiShown.
     function showAll(key, all) {
       const { list, more, filed } = lists.get(key);
       if (!more) return;
@@ -590,7 +619,7 @@
       more.setAttribute("aria-expanded", String(all));
       more.textContent = all ? labels.readLess : labels.allArticles.replace("{n}", filed.length);
     }
-    // Back to the start: every category closed, each listing its newest aiShown.
+    // Back to the start: every part closed, each listing its newest aiShown.
     function reset() {
       for (const key of lists.keys()) {
         expand(key, false);
@@ -598,7 +627,7 @@
       }
     }
     reset();
-    // Its entry in category key, in view: the category open, and all its articles listed if need be.
+    // Its entry in part key, in view: the part open, and all its articles listed if need be.
     function reveal(id, key) {
       const entry = lists.get(key);
       const link = entry && [...entry.list.querySelectorAll(".ai-toc-link")].find(item => item.dataset.id === id);
@@ -608,11 +637,11 @@
       return link;
     }
 
-    // Opens the article id, chosen under category key (by default its main one), whose category opens.
+    // Opens the article id, chosen in part key (by default its category), which opens.
     function open(id, key, notify = true) {
       const article = articles.get(id);
       if (!article) return null;
-      key = key || filedUnder(records.find(record => record.id === id))[0];
+      key = key || "category:" + records.find(record => record.id === id).category;
       for (const [other, node] of articles) {
         if (other === id || node.hidden) continue;
         node.hidden = true;
@@ -629,7 +658,7 @@
       }
       reveal(id, key);
       const choice = [...select.options].filter(option => option.value === id);
-      const option = choice.find(option => option.dataset.category === key) || choice[0];
+      const option = choice.find(option => option.dataset.list === key) || choice[0];
       if (option) option.selected = true;
       if (notify && onSelect) onSelect(id);
       return article;
@@ -642,23 +671,24 @@
       // A click with a modifier key opens the link's address as usual, e.g. in a new browser tab.
       if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const article = open(link.dataset.id, link.dataset.category);
+      const article = open(link.dataset.id, link.dataset.list);
       // From far down the list, the top of the article may be out of view.
       if (article && article.getBoundingClientRect().top < 0) article.scrollIntoView({ block: "start" });
     });
     select.addEventListener("change", () => {
       const option = select.selectedOptions[0];
-      if (option) open(option.value, option.dataset.category);
+      if (option) open(option.value, option.dataset.list);
     });
+    // An experience tag has no list: its link leaves for the entry it names.
     shown.addEventListener("click", event => {
-      const tag = event.target.closest(".ai-tag");
-      const key = tag?.dataset.category;
+      const chip = event.target.closest(".ai-tag");
+      const key = chip?.dataset.list;
       const entry = key && lists.get(key);
       if (!entry || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (listed()) {
-        // The open article's entry in that category, or else the category's newest.
-        const link = reveal(tag.closest(".ai-article").dataset.id, key) || reveal(entry.filed[0].id, key);
+        // The open article's entry in that part, or else the part's newest.
+        const link = reveal(chip.closest(".ai-article").dataset.id, key) || reveal(entry.filed[0].id, key);
         entry.block.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         entry.block.classList.remove("ai-toc-category--target");
         void entry.block.offsetWidth;
@@ -670,10 +700,10 @@
         select.focus({ preventScroll: true });
       }
     });
-    // From app.js, for an address: an article opens itself; a category, its newest article. Only its
-    // category is open. The article opened goes back in event.detail.record.
+    // From app.js, for an address: an article opens itself; a part, its newest article. Only that
+    // part is open. The article opened goes back in event.detail.record.
     wrap.addEventListener("record-reveal", event => {
-      const key = event.target.dataset.category;
+      const key = event.target.dataset.list;
       const id = event.target.dataset.id || lists.get(key)?.filed[0].id;
       if (!articles.has(id)) return;
       reset();

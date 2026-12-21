@@ -10,13 +10,15 @@ experience only when it is strongly tied to Hector's published work, and then th
 connect the two; otherwise the article stays a basic one. Facts are the writer's only source for
 numbers and formulas: check every example before adding one.
 
-Concepts can come from any theme of the site. Each carries one or more categories of
-dist/ai-categories.js, its main one first: AI fundamentals (metrics, training and models), AI
-applications (tasks such as detection, recognition, translation or generation) and scientific
-computing (simulation and numerical methods). A concept about a metric or method that a task
-leans on carries both AI categories. Each concept is written once. A concept whose main category
-was written in the past week waits, if another can be written, and so does one that shares a topic
-with a concept written in the past week.
+Concepts can come from any theme of the site. Each sits in one category of dist/ai-categories.js,
+by the data it is used on: ML foundations (any data, such as metrics, training and general models),
+computer vision (images and video), language and multimodal (text, or text with images) and
+scientific computing (simulation and numerical methods). Its tags, also from dist/ai-categories.js,
+are threads across the categories: "metrics" for an evaluation metric, "training" for training and
+optimization, and an experience tag for each entry of the site its experience comes from
+(EXPERIENCE_TAGS). Each concept is written once. A concept whose category was written in the past
+week waits, if another can be written, and so does one that shares a topic with a concept written in
+the past week. Topics ("topics") only space out related concepts; readers never see them.
 """
 
 # Hector's public experience, quoted from the site's work and education chapters.
@@ -34,6 +36,11 @@ EXPERIENCE = {
     "qchem": "臺大物理學碩士，專攻計算物理與模擬；以軟體貢獻者的身分，列名量子化學軟體 Q-Chem 第 4 版與第 5 版介紹論文的共同作者。",
     "physics-sim": "鈊象電子遊戲開發工程師（2012–2015）：以 Unity3D 開發客製化物理模擬演算法，應用在運動及賽車遊戲。"
                    "Nogle 軟體工程師（2015–2017）：針對 3D 重建的服裝與配件，最佳化網格對應與物體動態演算法，讓虛擬試衣間更逼真。",
+}
+# The experience tags (dist/ai-categories.js) of a concept with that experience: the entries of the site it comes from.
+EXPERIENCE_TAGS = {
+    "itri-detection": ["itri"], "itri-ocr": ["itri"], "simplylive": ["simplylive"], "eslite-vlm": ["eslite"],
+    "eslite-reid": ["eslite"], "qchem": ["q-chem"], "physics-sim": ["igs", "nogle"],
 }
 
 CONCEPTS = [
@@ -59,7 +66,8 @@ CONCEPTS = [
         "terms": ["precision-recall", "precision and recall"],
         "experience": None,
         "topics": ["pr-metrics"],
-        "categories": ["fundamentals"],
+        "category": "ml-foundations",
+        "tags": ["metrics"],
         "illustration": {
             "zh-Hant": {"alt": "垃圾信過濾器的示意圖：過濾器標出 40 封信，其中 30 封是垃圾信、10 封是正常信，另有 20 封垃圾信沒被標出；precision 是 75%，recall 是 60%。",
                         "caption": "標出的信有多少真的是垃圾信（precision），全部的垃圾信又找回了多少（recall）。"},
@@ -97,7 +105,8 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["pr-metrics", "detection", "ranking"],
-        "categories": ["fundamentals", "applications"],
+        "category": "computer-vision",
+        "tags": ["metrics"],
         "illustration": {
             "zh-Hant": {"alt": "前 5 名結果依序是對、錯、對、錯、對，每找到一個正例時的 precision 分別是 1/1、2/3、3/5；三者平均 (1 + 0.667 + 0.6) ÷ 3，得到 AP ≈ 0.756。mAP 則是對多個類別或查詢的 AP 再取平均。",
                         "caption": "AP 把排序中每找到一個正例時的 precision 取平均。"},
@@ -136,7 +145,8 @@ CONCEPTS = [
         ],
         "experience": "itri-detection",
         "topics": ["detection", "overlap"],
-        "categories": ["fundamentals", "applications"],
+        "category": "computer-vision",
+        "tags": ["metrics", "itri"],
         "illustration": {
             "zh-Hant": {"alt": "藍色預測框與綠色真實框面積都是 100，重疊的橘色區域是 50；IoU = 50 ÷ (100 + 100 − 50) = 50 ÷ 150 ≈ 0.33，門檻是 0.5 時這個預測算錯。右邊是 NMS：在一個寶特瓶上保留信心分數最高的框，刪掉另外兩個與它 IoU 超過門檻（常設在 0.5 左右）的框。",
                         "caption": "兩個重疊框的 IoU，以及 NMS 為每個物件只留下一個框。"},
@@ -164,7 +174,8 @@ CONCEPTS = [
         "terms": ["AUROC", "AUPRC", "ROC curve", "precision-recall curve"],
         "experience": None,
         "topics": ["pr-metrics"],
-        "categories": ["fundamentals"],
+        "category": "ml-foundations",
+        "tags": ["metrics"],
         "illustration": {
             "zh-Hant": {"alt": "10 萬筆交易中有 100 筆詐欺，模型抓到 80 筆，同時誤報 1,000 筆。ROC 曲線看的 FPR = 1,000 ÷ 99,900 ≈ 1.0%，看起來很低；PR 曲線看的 precision 卻只有 80 ÷ 1,080 ≈ 7.4%，平均每 13 到 14 筆警示才 1 筆是真的詐欺。",
                         "caption": "同一個詐欺偵測模型，FPR 看起來很低，precision 卻只有 7.4%。"},
@@ -200,7 +211,8 @@ CONCEPTS = [
         ],
         "experience": "simplylive",
         "topics": ["video", "generation"],
-        "categories": ["applications"],
+        "category": "computer-vision",
+        "tags": ["simplylive"],
         "illustration": {
             "zh-Hant": {"alt": "一段足球射門的底片：兩端是原始畫面，中間沿著虛線光流箭頭補出 3 張新畫面，球一格格飛向球門。下方寫著每秒 30 格、每兩格補 3 格，約成為每秒 120 格，以每秒 30 格播放就是 4 倍慢動作。",
                         "caption": "沿著光流在每兩格之間補出 3 格，每秒 30 格變成約 120 格，就是 4 倍慢動作。"},
@@ -237,7 +249,8 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["training"],
-        "categories": ["fundamentals"],
+        "category": "ml-foundations",
+        "tags": ["training"],
         "illustration": {
             "zh-Hant": {"alt": "誤差對訓練時間的圖：訓練誤差持續下降，驗證誤差先降後升，兩條曲線分岔處標示「開始過擬合」。旁邊三張卡片：訓練集用來學參數，驗證集用來挑模型、調超參數、決定何時停止，測試集只在最後用一次。",
                         "caption": "訓練誤差持續下降、驗證誤差卻回升的地方就是過擬合的開始，三份資料各有分工。"},
@@ -269,7 +282,8 @@ CONCEPTS = [
         ],
         "experience": "eslite-vlm",
         "topics": ["embeddings"],
-        "categories": ["fundamentals", "applications"],
+        "category": "language-multimodal",
+        "tags": ["eslite"],
         "illustration": {
             "zh-Hant": {"alt": "4 × 4 的格子把四張圖片（狗、貓、汽車、樹）和四段文字兩兩比對：對角線上 4 個正確配對打綠勾，其餘 12 個錯誤配對打紅叉。右側寫著正確配對 N 個、相似度拉高；錯誤配對 N² − N 個、相似度壓低；CLIP 用約 4 億組網路圖文訓練。",
                         "caption": "一個批次有 N = 4 組圖文時，對比學習拉高 4 個正確配對的相似度，壓低 12 個錯誤配對的相似度。"},
@@ -301,7 +315,8 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["probability", "training"],
-        "categories": ["fundamentals"],
+        "category": "ml-foundations",
+        "tags": ["training"],
         "illustration": {
             "zh-Hant": {"alt": "softmax 把 logits 轉成總和為 1 的機率，交叉熵損失是正確類別機率 p 的 −ln(p)。曲線標出 p = 0.9 時損失 0.105、p = 0.5 時 0.693、p = 0.01 時 4.61：很有把握卻答錯，懲罰急遽變大。",
                         "caption": "正確類別的機率越低，交叉熵損失 −ln(p) 越急遽變大。"},
@@ -333,7 +348,8 @@ CONCEPTS = [
         ],
         "experience": "itri-ocr",
         "topics": ["text-metrics"],
-        "categories": ["fundamentals", "applications"],
+        "category": "computer-vision",
+        "tags": ["metrics", "itri"],
         "illustration": {
             "zh-Hant": {"alt": "8 個字元的車牌 ABC-1234 被辨識成 A8C-123：B 被替換成 8（S），最後的 4 被刪除（D）。CER = (1 + 1 + 0) ÷ 8 = 25%；旁邊提醒，只錯一個字元時 CER 是 12.5%，這筆辨識卻完全不能用。",
                         "caption": "OCR 讀錯一張車牌，用字元錯誤率計分。"},
@@ -359,7 +375,8 @@ CONCEPTS = [
         "terms": ["gradient descent", "learning rate"],
         "experience": None,
         "topics": ["training"],
-        "categories": ["fundamentals"],
+        "category": "ml-foundations",
+        "tags": ["training"],
         "illustration": {
             "zh-Hant": {"alt": "兩個 f(x) = x² 的山谷。學習率 0.1 時，小球沿坡往下走，x 從 10 → 8 → 6.4 → 5.12（每步 ×0.8），靠近最低點 0；學習率 1.1 時，小球在谷間來回跳，x 從 10 → −12 → 14.4（每步 ×(−1.2)），越跳越遠而發散。下方註記學習率 0.001 時每步只縮小 0.2%，要很多步才收斂。",
                         "caption": "在 f(x) = x² 上，學習率 0.1 穩穩走向最低點，1.1 卻越跳越遠。"},
@@ -387,7 +404,8 @@ CONCEPTS = [
         "terms": ["density functional theory", "exchange-correlation functional"],
         "experience": "qchem",
         "topics": ["physics"],
-        "categories": ["scientific-computing"],
+        "category": "scientific-computing",
+        "tags": ["q-chem"],
         "illustration": {
             "zh-Hant": {"alt": "左邊的多電子波函數 Ψ 需要每個電子的 (x, y, z) 三個座標，共 3N 個變數；箭頭指向右邊的電子密度 ρ(x, y, z)，以包住分子的電子雲表示，不論有多少電子都只有 3 個變數（Hohenberg–Kohn，1964）。下方是 Kohn–Sham 方法（1965）的交換相關泛函，由 LDA、GGA（PBE）到混成泛函（B3LYP）逐級往上，旁邊的獎牌代表 Kohn 的 1998 年諾貝爾化學獎。",
                         "caption": "DFT 用只有三個變數的電子密度，取代 3N 個變數的波函數。"},
@@ -420,7 +438,8 @@ CONCEPTS = [
         ],
         "experience": "eslite-reid",
         "topics": ["ranking", "people"],
-        "categories": ["applications", "fundamentals"],
+        "category": "computer-vision",
+        "tags": ["metrics", "eslite"],
         "illustration": {
             "zh-Hant": {"alt": "查詢影像中的人與依相似度排序的影像庫比對，同一個人的 3 張影像排在第 1、5、10 名。Rank-1 算命中，但這個查詢的 AP = (1/1 + 2/5 + 3/10) ÷ 3 ≈ 0.567。",
                         "caption": "同一個查詢，Rank-1 命中，AP 卻只有約 0.567。"},
@@ -454,7 +473,8 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["transformers", "language"],
-        "categories": ["fundamentals"],
+        "category": "language-multimodal",
+        "tags": [],
         "illustration": {
             "zh-Hant": {"alt": "句子「小貓坐在墊子上，因為牠累了」，從「牠」拉出弧線連到每個詞，最粗的一條連到「小貓」。下方是公式：權重 = softmax(Q·K ÷ √d)，再用權重對 V 加權平均；旁邊兩個方格顯示長度變 2 倍，注意力矩陣變 4 倍。",
                         "caption": "「牠」參考句中每個詞，最關注「小貓」；長度變 2 倍，注意力矩陣就變 4 倍。"},
@@ -483,7 +503,8 @@ CONCEPTS = [
         "terms": ["cloth simulation", "implicit time integration", "physics-based simulation"],
         "experience": "physics-sim",
         "topics": ["physics"],
-        "categories": ["scientific-computing"],
+        "category": "scientific-computing",
+        "tags": ["igs", "nogle"],
         "illustration": {
             "zh-Hant": {"alt": "左邊是由質量 m 與很硬的彈簧 k 組成的布料，旁邊寫著顯式方法能穩定使用的 Δt 約與 √(m/k) 成正比，彈簧越硬 Δt 越小。右邊用同樣的 Δt 模擬同一個彈簧：顯式歐拉法（用目前的受力）振幅越來越大而爆開，半隱式歐拉法（先更新 v，再更新 x）穩定擺動，隱式歐拉法（用下一步的受力）穩定但因數值阻尼逐漸停下。",
                         "caption": "同樣的 Δt 下，顯式歐拉法爆開，半隱式歐拉法穩定擺動，隱式歐拉法穩定但有數值阻尼。"},
@@ -509,7 +530,8 @@ CONCEPTS = [
         "terms": ["calibration error", "confidence calibration", "model calibration"],
         "experience": None,
         "topics": ["pr-metrics", "probability"],
-        "categories": ["fundamentals"],
+        "category": "ml-foundations",
+        "tags": ["metrics"],
         "illustration": {
             "zh-Hant": {"alt": "可靠度圖以虛線對角線代表完美校準；其中一組 100 筆預測的平均信心是 0.9，實際只答對 70 筆（正確率 0.7），差距 0.2。下方註明修正方法：temperature scaling，把 logits 除以 T。",
                         "caption": "平均信心 0.9、實際正確率只有 0.7 的一組預測，校準差距是 0.2。"},
@@ -546,7 +568,8 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["people"],
-        "categories": ["applications"],
+        "category": "computer-vision",
+        "tags": [],
         "illustration": {
             "zh-Hant": {"alt": "聚光燈下一位舉手指向天空的舞者，身上標了 17 個關鍵點：14 個綠點與正確位置相距不到 10 像素，3 個紅點（舉起的手腕、一隻耳朵與一個腳踝）超出門檻。PCK = 14 ÷ 17 ≈ 82.4%。",
                         "caption": "舞者的 17 個關鍵點，其中 14 個落在 10 像素門檻內。"},
@@ -580,7 +603,8 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["overlap", "medical"],
-        "categories": ["applications", "fundamentals"],
+        "category": "computer-vision",
+        "tags": ["metrics"],
         "illustration": {
             "zh-Hant": {"alt": "示意的 MRI 切面上有幾個亮點，其中一個病灶放大成體素格：正確病灶 100 個體素、模型標出 80 個、兩者重疊 60 個。Dice = 2 × 60 ÷ (80 + 100) ≈ 0.667，IoU = 60 ÷ (80 + 100 − 60) = 0.5。",
                         "caption": "逐個體素比對一個病灶，分別算出 Dice 與 IoU。"},
@@ -607,7 +631,8 @@ CONCEPTS = [
         "terms": ["machine translation evaluation", "translation quality", "BLEU"],
         "experience": None,
         "topics": ["text-metrics", "language"],
-        "categories": ["applications", "fundamentals"],
+        "category": "language-multimodal",
+        "tags": ["metrics"],
         "illustration": {
             "zh-Hant": {"alt": "上方是參考譯文「The cat is on the mat.」，下方是由 7 個 the 組成的機器譯文；只有 2 個 the 連到參考譯文裡的 2 個 the，其餘 5 個被劃掉、截斷不計分。單詞精確率是 2 ÷ 7，而不是 7 ÷ 7。",
                         "caption": "BLEU 的截斷：7 個 the 只算 2 個對。"},
@@ -641,7 +666,8 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["generation"],
-        "categories": ["applications"],
+        "category": "computer-vision",
+        "tags": [],
         "illustration": {
             "zh-Hant": {"alt": "五格像素畫從一片彩色純雜訊開始，一步步去掉雜訊，最後變成有房子和山的風景；DDPM 共 T = 1000 步。下方：512 × 512 × 3 的圖片有 786,432 個數值，經自編碼器壓成 Stable Diffusion v1 的 64 × 64 × 4 潛在表示，只有 16,384 個數值，少了 48 倍。",
                         "caption": "圖片從雜訊中一步步浮現；潛在擴散要處理的數值少了 48 倍。"},
@@ -675,7 +701,8 @@ CONCEPTS = [
         ],
         "experience": None,
         "topics": ["embeddings"],
-        "categories": ["fundamentals"],
+        "category": "ml-foundations",
+        "tags": [],
         "illustration": {
             "zh-Hant": {"alt": "兩個特徵的散布圖：藍色長箭頭是第一主成分（特徵值 4），沿著資料延伸；紅色短箭頭是第二主成分（特徵值 1），每個點都投影到第一主成分上。右側寫著 4 ÷ (4 + 1) = 80%，只靠第一主成分就保留 80% 的變異，下方是 4 比 1 的長條，以及沿第一主成分從 2 維降成 1 維的點。",
                         "caption": "特徵值是 4 與 1 時，只留第一主成分就保有 80% 的變異。"},
@@ -706,7 +733,8 @@ CONCEPTS = [
         "terms": ["Monte Carlo integration", "Monte Carlo simulation", "Monte Carlo sampling"],
         "experience": None,
         "topics": ["sampling"],
-        "categories": ["scientific-computing"],
+        "category": "scientific-computing",
+        "tags": [],
         "illustration": {
             "zh-Hant": {"alt": "邊長 1 的正方形裡隨機撒點，落在四分之一圓內的點是藍色，圓外是紅色。旁邊寫著：撒 10,000 個點、7,850 個落在圓內，π ≈ 4 × 7,850 ÷ 10,000 = 3.14。下方的長條比較誤差：10,000 個點約 0.016，1,000,000 個點約 0.0016，點數變 100 倍，誤差只縮小成 1/10，而且與維度無關。",
                         "caption": "撒 10,000 個點估出 π ≈ 3.14；點數變 100 倍，誤差才縮小成 1/10。"},
@@ -737,7 +765,8 @@ CONCEPTS = [
         "terms": ["mixed precision training", "low-precision training", "floating-point precision"],
         "experience": None,
         "topics": ["numerics", "training"],
-        "categories": ["scientific-computing", "fundamentals"],
+        "category": "scientific-computing",
+        "tags": ["training"],
         "illustration": {
             "zh-Hant": {"alt": "上方三條位元長條：FP32 是 1 位元符號、8 位元指數、23 位元尾數；FP16 是 1、5、10，最大值 65,504；BF16 是 1、8、7，範圍和 FP32 一樣。下方是 1 附近的數線：FP16 只有 1 和約 1.000977 兩個數，權重 1 加上更新量 0.0001 得到的 1.0001 被捨入回 1，更新消失；FP32 的間距約 0.00000012，更新得以保留。",
                         "caption": "權重 1 加上 0.0001，在 FP16 裡捨入回 1，在 FP32 裡才保留下來。"},
@@ -766,7 +795,8 @@ CONCEPTS = [
         "terms": ["fast Fourier transform"],
         "experience": None,
         "topics": ["signals"],
-        "categories": ["scientific-computing"],
+        "category": "scientific-computing",
+        "tags": [],
         "illustration": {
             "zh-Hant": {"alt": "左邊一段由兩個頻率疊成的波形，經傅立葉轉換變成頻譜上的兩根長條。右邊比較 N = 1,024 時的運算量：直接計算 1,024 × 1,024 = 1,048,576 次是一條長長條，FFT 的 1,024 × 10 = 10,240 次只有一小段，少了約 100 倍；下方示意 FFT 把 1,024 個取樣一層層對半拆，共 10 層。",
                         "caption": "N = 1,024 時，FFT 的運算量只有直接計算的約百分之一。"},
@@ -795,12 +825,103 @@ CONCEPTS = [
         "terms": ["Newton's method", "Newton method", "second-order optimization"],
         "experience": None,
         "topics": ["optimization"],
-        "categories": ["scientific-computing"],
+        "category": "scientific-computing",
+        "tags": ["training"],
         "illustration": {
             "zh-Hant": {"alt": "f(x) = x² − 2 的曲線：從 x = 1 畫切線，交 x 軸於 1.5；再從 1.5 畫切線，交於約 1.4167，很快靠近 √2。右邊列出每一步：1、1.5、1.416667、1.4142157、1.41421356237，正確的位數以藍色標出，依序是 1、3、6、12 位，大約每步翻倍；二分法要約 40 步才有同樣的精度。",
                         "caption": "從 x = 1 出發，牛頓法 4 步就算出 √2 的前 12 位。"},
             "en": {"alt": "The curve f(x) = x² − 2: a tangent at x = 1 meets the x-axis at 1.5, and a tangent there meets it at about 1.4167, already close to √2. At right, the steps 1, 1.5, 1.416667, 1.4142157 and 1.41421356237, with the correct digits in blue: 1, 3, 6 and 12 of them, roughly doubling each step, while bisection needs about 40 steps for the same precision.",
                    "caption": "From x = 1, Newton's method finds the first 12 digits of √2 in 4 steps."},
+        },
+    },
+    # Language and multimodal: how a language model reads, picks and is scored on text.
+    {
+        "key": "tokenization",
+        "name": {"zh-Hant": "Token 與 BPE 斷詞", "en": "Tokens and byte-pair encoding (BPE)"},
+        "questions": ["語言模型為什麼讀的是 token，而不是一個個字？", "BPE 怎麼從字元一步步合併出詞彙表？"],
+        "facts": [
+            "語言模型不直接讀文字：tokenizer 先把文字切成 token（一個詞、詞的一部分或單一字元），每個 token 對應詞彙表裡的一個編號，模型讀寫的都是這些編號。",
+            "BPE（Byte-Pair Encoding，位元組對編碼）原本是一種壓縮演算法。Sennrich 等人（2016）把它用在機器翻譯：從單一字元開始，"
+            "反覆把語料中最常相鄰出現的一對符號合併成新的符號，直到詞彙表達到設定的大小。",
+            "例子（Hugging Face 課程的例子）：語料裡 hug 出現 10 次、pug 5 次、pun 12 次、bun 4 次、hugs 5 次。u 和 g 相鄰共 20 次（10 + 5 + 5），最多，"
+            "先合併成 ug；接著 u 和 n 相鄰 16 次（12 + 4），合併成 un；再來 h 和 ug 相鄰 15 次（10 + 5），合併成 hug。",
+            "合併三次之後，hugs 從 h、u、g、s 4 個字元，變成 hug 和 s 2 個 token。",
+            "常見的詞會變成一個 token，少見的詞則拆成幾個常見的片段，所以沒看過的新詞也能表示，不會出現詞彙表外的字。",
+            "GPT-2 在位元組（byte）上做 BPE，稱為 byte-level BPE，任何文字都能編碼。以英文為主訓練的 tokenizer 處理中文等其他語言時，同樣的內容常需要更多 token。",
+            "模型能讀的上下文長度與 API 的計費都以 token 計算；同一段文字換一個 tokenizer，token 數就可能不同。",
+        ],
+        "reference": {"href": "https://huggingface.co/learn/llm-course/chapter6/5",
+                      "zh-Hant": "Hugging Face LLM 課程｜Byte-Pair Encoding tokenization",
+                      "en": "Hugging Face LLM Course: Byte-Pair Encoding tokenization"},
+        "terms": ["byte-pair encoding", "tokenizer", "tokenization"],
+        "experience": None,
+        "topics": ["tokens", "language"],
+        "category": "language-multimodal",
+        "tags": [],
+        "illustration": {
+            "zh-Hant": {"alt": "左邊是語料：hug 10 次、pug 5 次、pun 12 次、bun 4 次、hugs 5 次。中間是三次合併：u + g → ug（相鄰 20 次）、u + n → un（16 次）、h + ug → hug（15 次）。右邊的 hugs 從 h、u、g、s 4 個字元，變成 hug 與 s 2 個 token。",
+                        "caption": "BPE 每次合併最常相鄰的一對：三次之後，hugs 只要 2 個 token。"},
+            "en": {"alt": "At left, the corpus: hug 10 times, pug 5, pun 12, bun 4 and hugs 5. In the middle, three merges: u + g → ug (adjacent 20 times), u + n → un (16) and h + ug → hug (15). At right, hugs goes from 4 characters, h, u, g and s, to 2 tokens, hug and s.",
+                   "caption": "BPE merges the most frequent adjacent pair each time: after three merges, hugs takes 2 tokens."},
+        },
+    },
+    {
+        "key": "temperature-sampling",
+        "name": {"zh-Hant": "語言模型的取樣溫度", "en": "Sampling temperature in language models"},
+        "questions": ["語言模型怎麼從機率裡挑出下一個詞？", "溫度調高或調低，輸出會有什麼不同？什麼時候該調？"],
+        "facts": [
+            "語言模型每一步為詞彙表裡每個 token 算出一個分數（logit），經過 softmax 轉成總和為 1 的機率，再依機率挑出下一個 token。",
+            "溫度 T 是在 softmax 之前把每個 logit 除以 T：p_i = e^(z_i ÷ T) ÷ Σ e^(z_j ÷ T)。T = 1 時就是原本的機率。",
+            "T 小於 1 讓分佈更尖銳，高分的 token 更常被選中；T 大於 1 讓分佈更平坦，低分的 token 也有機會；T 趨近 0 時，等於每次都選最高分的 token（貪婪解碼）。",
+            "例子：三個候選詞的 logits 是 2、1、0。T = 1 時機率約 0.67、0.24、0.09；T = 0.5 時 logits 變成 4、2、0，機率約 0.87、0.12、0.02；"
+            "T = 2 時 logits 變成 1、0.5、0，機率約 0.51、0.31、0.19。",
+            "溫度只改變挑選的隨機程度，不改變模型學到的知識。要固定、可重現的答案（例如資料擷取、寫程式）時常用低溫度；"
+            "腦力激盪或創作時可以調高，但太高容易語無倫次。",
+            "溫度常和 top-k（只在機率最高的 k 個 token 裡挑）或 top-p 取樣一起用。top-p 又叫 nucleus sampling（Holtzman 等人，2020），"
+            "只在累積機率超過 p 的最小 token 集合裡挑，避開極不可能的詞。",
+        ],
+        "reference": {"href": "https://huggingface.co/blog/how-to-generate",
+                      "zh-Hant": "Hugging Face 部落格｜How to generate text：語言生成的解碼方法",
+                      "en": "Hugging Face blog: How to generate text, decoding methods for language generation"},
+        "terms": ["sampling temperature", "temperature sampling", "nucleus sampling"],
+        "experience": None,
+        "topics": ["probability", "decoding"],
+        "category": "language-multimodal",
+        "tags": [],
+        "illustration": {
+            "zh-Hant": {"alt": "三個候選詞 A、B、C 的 logits 是 2、1、0，三組長條圖比較不同溫度下的機率：T = 0.5 時是 0.87、0.12、0.02，最尖銳；T = 1 時是 0.67、0.24、0.09；T = 2 時是 0.51、0.31、0.19，最平坦。公式寫著每個 logit 先除以 T，再做 softmax。",
+                        "caption": "同樣的 logits 2、1、0：溫度越低越集中在最高分的詞，越高越平均。"},
+            "en": {"alt": "Three candidate words A, B and C have logits 2, 1 and 0. Three bar charts compare their probabilities: at T = 0.5 they are 0.87, 0.12 and 0.02, the sharpest; at T = 1, 0.67, 0.24 and 0.09; at T = 2, 0.51, 0.31 and 0.19, the flattest. The formula divides each logit by T before the softmax.",
+                   "caption": "The same logits 2, 1 and 0: a lower temperature favors the top word, a higher one evens them out."},
+        },
+    },
+    {
+        "key": "perplexity",
+        "name": {"zh-Hant": "困惑度：語言模型猜得有多準", "en": "Perplexity: how well a language model predicts text"},
+        "questions": ["perplexity 是什麼？怎麼從模型給每個 token 的機率算出來？", "perplexity 越低，就代表模型越好用嗎？"],
+        "facts": [
+            "語言模型逐一預測下一個 token。perplexity（困惑度）衡量模型讀一段真實文字時有多意外：它給每個正確 token 的機率越高，perplexity 越低。",
+            "定義：perplexity 是平均負對數概似（每個正確 token 的機率取負對數後的平均）再取指數，也就是交叉熵損失取指數。"
+            "底數要一致：以 2 為底算出平均位元數，就取 2 的次方。",
+            "例子：模型讀一段 3 個 token 的文字，給正確 token 的機率依序是 0.5、0.25、0.125。以 2 為底的負對數是 1、2、3 位元，平均 2 位元，"
+            "perplexity = 2 的 2 次方 = 4。",
+            "直覺：perplexity 4，相當於模型每一步平均要在 4 個同樣可能的選項裡猜一個；每個 token 都以機率 1 猜中時，perplexity 是最低的 1。",
+            "tokenizer 會直接影響 perplexity：切法不同，token 的數量與難度就不同。比較不同模型時，要注意 tokenizer 與測試資料是否相同。",
+            "限制：perplexity 低代表模型很會預測文字，不保證回答正確、有用或安全；實務上還要搭配任務評測與人工評估。",
+        ],
+        "reference": {"href": "https://huggingface.co/docs/transformers/perplexity",
+                      "zh-Hant": "Hugging Face Transformers 文件｜Perplexity of fixed-length models",
+                      "en": "Hugging Face Transformers documentation: Perplexity of fixed-length models"},
+        "terms": ["perplexity"],
+        "experience": None,
+        "topics": ["text-metrics", "probability"],
+        "category": "language-multimodal",
+        "tags": ["metrics"],
+        "illustration": {
+            "zh-Hant": {"alt": "句子「小貓 坐在 墊子上」的 3 個 token，模型給正確 token 的機率依序是 0.5、0.25、0.125，換成以 2 為底的負對數是 1、2、3 位元，平均 2 位元，perplexity = 2 的 2 次方 = 4。右邊用 4 張一樣的卡片表示：相當於每一步在 4 個同樣可能的選項裡猜一個。",
+                        "caption": "平均每個 token 2 位元的意外，perplexity 就是 4：像每步在 4 個選項裡猜。"},
+            "en": {"alt": "The 3 tokens of “The cat sat”: the model gives the correct tokens probabilities 0.5, 0.25 and 0.125, which are 1, 2 and 3 bits as negative base-2 logs, 2 bits on average, so perplexity = 2 to the power 2 = 4. At right, 4 identical cards: like guessing among 4 equally likely options at each step.",
+                   "caption": "2 bits of surprise per token on average make a perplexity of 4: like guessing among 4 options each step."},
         },
     },
 ]

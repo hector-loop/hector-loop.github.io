@@ -6,9 +6,8 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-21",
       "period": "2026-12-21",
       "title": "亂數能算出圓周率嗎？",
-      "categories": [
-        "scientific-computing"
-      ],
+      "category": "scientific-computing",
+      "tags": [],
       "blocks": [
         {
           "type": "audio",
@@ -50,9 +49,8 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-20",
       "period": "2026-12-20",
       "title": "一句話，怎麼看懂所有字？",
-      "categories": [
-        "fundamentals"
-      ],
+      "category": "language-multimodal",
+      "tags": [],
       "blocks": [
         {
           "type": "audio",
@@ -94,8 +92,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-19",
       "period": "2026-12-19",
       "title": "慢動作多出來的畫面，是怎麼來的？",
-      "categories": [
-        "applications"
+      "category": "computer-vision",
+      "tags": [
+        "simplylive"
       ],
       "blocks": [
         {
@@ -138,8 +137,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-18",
       "period": "2026-12-18",
       "title": "為什麼電子這麼多，還能算得出來？",
-      "categories": [
-        "scientific-computing"
+      "category": "scientific-computing",
+      "tags": [
+        "q-chem"
       ],
       "blocks": [
         {
@@ -182,9 +182,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-17",
       "period": "2026-12-17",
       "title": "車牌辨識錯一個字，還能用嗎？",
-      "categories": [
-        "fundamentals",
-        "applications"
+      "category": "computer-vision",
+      "tags": [
+        "metrics",
+        "itri"
       ],
       "blocks": [
         {
@@ -227,9 +228,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-16",
       "period": "2026-12-16",
       "title": "圖片與文字怎麼「對上」？",
-      "categories": [
-        "fundamentals",
-        "applications"
+      "category": "language-multimodal",
+      "tags": [
+        "eslite"
       ],
       "blocks": [
         {
@@ -276,8 +277,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-15",
       "period": "2026-12-15",
       "title": "模型學會了什麼？學的太細了嗎？",
-      "categories": [
-        "fundamentals"
+      "category": "ml-foundations",
+      "tags": [
+        "training"
       ],
       "blocks": [
         {
@@ -320,9 +322,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-14",
       "period": "2026-12-14",
       "title": "兩個框重疊，算一個還是算兩個？",
-      "categories": [
-        "fundamentals",
-        "applications"
+      "category": "computer-vision",
+      "tags": [
+        "metrics",
+        "itri"
       ],
       "blocks": [
         {
@@ -360,8 +363,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-13",
       "period": "2026-12-13",
       "title": "垃圾信過濾：精確率 vs 召回率",
-      "categories": [
-        "fundamentals"
+      "category": "ml-foundations",
+      "tags": [
+        "metrics"
       ],
       "blocks": [
         {
@@ -399,8 +403,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-12",
       "period": "2026-12-12",
       "title": "把冰球畫面倒著放，AI 還看得懂嗎？",
-      "categories": [
-        "applications"
+      "category": "computer-vision",
+      "tags": [
+        "simplylive"
       ],
       "blocks": [
         {
@@ -449,9 +454,8 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-21",
       "period": "2026-12-21",
       "title": "Can Random Numbers Calculate Pi?",
-      "categories": [
-        "scientific-computing"
-      ],
+      "category": "scientific-computing",
+      "tags": [],
       "blocks": [
         {
           "type": "audio",
@@ -493,9 +497,8 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-20",
       "period": "2026-12-20",
       "title": "One sentence, how to understand all characters?",
-      "categories": [
-        "fundamentals"
-      ],
+      "category": "language-multimodal",
+      "tags": [],
       "blocks": [
         {
           "type": "audio",
@@ -537,8 +540,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-19",
       "period": "2026-12-19",
       "title": "What Creates the Extra Frames in Slow Motion?",
-      "categories": [
-        "applications"
+      "category": "computer-vision",
+      "tags": [
+        "simplylive"
       ],
       "blocks": [
         {
@@ -581,8 +585,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-18",
       "period": "2026-12-18",
       "title": "Why so many electrons, and yet we can calculate them?",
-      "categories": [
-        "scientific-computing"
+      "category": "scientific-computing",
+      "tags": [
+        "q-chem"
       ],
       "blocks": [
         {
@@ -625,9 +630,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-17",
       "period": "2026-12-17",
       "title": "Can a Wrong Character on a License Plate Still Make It Valid?",
-      "categories": [
-        "fundamentals",
-        "applications"
+      "category": "computer-vision",
+      "tags": [
+        "metrics",
+        "itri"
       ],
       "blocks": [
         {
@@ -670,9 +676,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-16",
       "period": "2026-12-16",
       "title": "How Do Images and Text 'Match'?",
-      "categories": [
-        "fundamentals",
-        "applications"
+      "category": "language-multimodal",
+      "tags": [
+        "eslite"
       ],
       "blocks": [
         {
@@ -719,8 +725,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-15",
       "period": "2026-12-15",
       "title": "What Did the Model Learn? Too Much Detail?",
-      "categories": [
-        "fundamentals"
+      "category": "ml-foundations",
+      "tags": [
+        "training"
       ],
       "blocks": [
         {
@@ -763,9 +770,10 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-14",
       "period": "2026-12-14",
       "title": "Two boxes overlap—count as one or two?",
-      "categories": [
-        "fundamentals",
-        "applications"
+      "category": "computer-vision",
+      "tags": [
+        "metrics",
+        "itri"
       ],
       "blocks": [
         {
@@ -803,8 +811,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-13",
       "period": "2026-12-13",
       "title": "Spam Filtering: Precision vs Recall",
-      "categories": [
-        "fundamentals"
+      "category": "ml-foundations",
+      "tags": [
+        "metrics"
       ],
       "blocks": [
         {
@@ -842,8 +851,9 @@ window.fieldnotesAIArticles = {
       "id": "ai-2026-12-12",
       "period": "2026-12-12",
       "title": "Can AI follow a hockey replay in reverse?",
-      "categories": [
-        "applications"
+      "category": "computer-vision",
+      "tags": [
+        "simplylive"
       ],
       "blocks": [
         {
@@ -893,6 +903,6 @@ window.fieldnotesAIArticles = {
 for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI"]]) {
   window.fieldnotesChapters[locale]["education-research"].groups.unshift({
     title, fields: {}, linkTabs: true, collapseLines: 3, records: window.fieldnotesAIArticles[locale],
-    categories: window.fieldnotesAICategories,
+    categories: window.fieldnotesAICategories, tags: window.fieldnotesAITags,
   });
 }

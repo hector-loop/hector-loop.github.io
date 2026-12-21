@@ -25,8 +25,7 @@ PODCAST_CAPTIONS = {"zh-Hant": "Podcast｜NotebookLM 依本文與延伸閱讀生
 
 ROOT = Path(__file__).resolve().parents[2]
 FILENAME = "ai-explorations.js"
-# The site lists the articles by category (ai-categories.js) beside the one open article: an article is
-# listed under each of its categories.
+# The site lists the articles by category, then by topic tag (ai-categories.js), beside the one open article.
 CATEGORIES_FILE = "ai-categories.js"
 PREFIX = '"use strict";\n\nwindow.fieldnotesAIArticles = '
 SUFFIX = '''
@@ -35,7 +34,7 @@ SUFFIX = '''
 for (const [locale, title] of [["zh-Hant", "與 AI 的探索"], ["en", "Exploring with AI"]]) {
   window.fieldnotesChapters[locale]["education-research"].groups.unshift({
     title, fields: {}, linkTabs: true, collapseLines: 3, records: window.fieldnotesAIArticles[locale],
-    categories: window.fieldnotesAICategories,
+    categories: window.fieldnotesAICategories, tags: window.fieldnotesAITags,
   });
 }
 '''
@@ -128,7 +127,7 @@ def retire_podcasts(records, day):
 
 def store_approved(dist, approved, day=None):
     """approved: (article, figures, podcasts, concept) for each approved review; podcasts is {locale: m4a bytes} or {},
-    and concept, the review's concept key, files the article under its categories."""
+    and concept, the review's concept key, gives the article its category and tags."""
     archive = dist / FILENAME
     records = records_from(archive.read_text()) if archive.exists() else {locale: [] for locale in LOCALES}
     known = bilingual_ids(records)
@@ -140,9 +139,9 @@ def store_approved(dist, approved, day=None):
         identifier = "ai-" + published
         if identifier in known:
             continue
-        categories = filed(concept)
-        if not categories:
-            categories = [FALLBACK]
+        where = filed(concept)
+        if not where:
+            where = {"category": FALLBACK, "tags": []}
             print(f"{published}: the review names no known concept, so the article is filed under {FALLBACK}.")
         if podcasts and set(podcasts) != set(LOCALES):
             raise ValueError("An article publishes both podcasts or neither")
@@ -162,7 +161,8 @@ def store_approved(dist, approved, day=None):
                 (dist / audio).write_bytes(podcasts[locale])
                 blocks.insert(0, {"type": "audio", "src": audio, "caption": PODCAST_CAPTIONS[locale]})
             by_id[locale][identifier] = {
-                "id": identifier, "period": published, "title": copy["title"], "categories": categories,
+                "id": identifier, "period": published, "title": copy["title"],
+                "category": where["category"], "tags": list(where["tags"]),
                 "blocks": blocks, "links": copy["sources"],
             }
         known.add(identifier)

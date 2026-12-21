@@ -23,7 +23,8 @@ window.fieldnotesChapterLabels["zh-Hant"] = {
   notebook: "照片與影片", photo: "照片", enlarge: "放大照片", play: "播放影片",
   externalVideo: "在 YouTube 觀看", video: "YouTube 影片", resource: "查看相關資料",
   readMore: "閱讀更多", readLess: "收合", share: "分享這篇文章", shareRecord: "分享這則紀錄", copied: "已複製連結",
-  categories: "分類", articles: "文章目錄", chooseArticle: "選擇文章", allArticles: "全部 {n} 篇",
+  tags: "分類與標籤", tagLists: "標籤", experienceTag: "經歷：{name}", articles: "文章目錄",
+  chooseArticle: "選擇文章", allArticles: "全部 {n} 篇",
 };
 
 window.fieldnotesChapters["zh-Hant"] = {
@@ -78,6 +79,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       title: "精選著作", empty: "論文書目與原文連結待補。",
       fields: { authors: "作者", venue: "期刊或研討會", year: "發表年份", publicationType: "發表類型", doi: "DOI" },
       records: [{
+        id: "q-chem-5", // 與 AI 的探索的 Q-Chem 標籤連到這裡：#chapter/education-research/q-chem-5
         tab: "Q-Chem 5・2021",
         title: "Software for the frontiers of quantum chemistry: An overview of developments in the Q-Chem 5 package",
         year: "2021",
@@ -134,7 +136,9 @@ window.fieldnotesChapters["zh-Hant"] = {
     layout: "timeline",
     fields: { role: "職務", organization: "任職單位", period: "任職期間", location: "地點", team: "團隊", contribution: "負責項目", outcome: "成果", languages: "程式語言" },
     // 新的放最前面。
+    // 與 AI 的探索的經歷標籤連到誠品、SimplyLive、工研院、Nogle 與鈊象電子：#chapter/work/<id>。
     records: [{
+      id: "eslite",
       title: "資深 AI 工程師",
       organization: "誠品",
       period: "2023 年 11 月 – 至今",
@@ -145,6 +149,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       ],
       languages: "Python",
     }, {
+      id: "simplylive",
       title: "資深 AI 工程師",
       organization: "SimplyLive",
       period: "2019 年 8 月 – 2023 年 11 月",
@@ -156,6 +161,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       languages: "Python、C++",
       links: [{ href: "https://www.sportsvideo.org/2020/09/25/simplylive-releases-ai-powered-e-slomo-slow-motion-solution/", label: "閱讀 e-Slomo 發表報導（英文）" }],
     }, {
+      id: "itri",
       title: "深度學習工程師",
       organization: "工業技術研究院（工研院）",
       period: "2018 年 12 月 – 2019 年 8 月",
