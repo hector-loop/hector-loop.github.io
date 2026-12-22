@@ -3,6 +3,51 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-22",
+      "period": "2026-12-22",
+      "title": "為什麼模型會「很有把握卻錯」？",
+      "category": "ml-foundations",
+      "tags": [
+        "training"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-22-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-22.png",
+          "alt": "softmax 把 logits 轉成總和為 1 的機率，交叉熵損失是正確類別機率 p 的 −ln(p)。曲線標出 p = 0.9 時損失 0.105、p = 0.5 時 0.693、p = 0.01 時 4.61：很有把握卻答錯，懲罰急遽變大。",
+          "caption": "正確類別的機率越低，交叉熵損失 −ln(p) 越急遽變大。"
+        },
+        {
+          "type": "text",
+          "text": "當模型自信滿滿卻答錯時，它會被狠狠打一記。這不是誤差，是系統性的錯誤——模型太確定，卻完全錯了。這背後，是什麼機制在懲罰它？"
+        },
+        {
+          "type": "text",
+          "text": "分類模型用交叉熵當損失，是因為它能直接評估模型對正確答案的「信心」。模型先用 softmax 把數字轉成機率，再看正確類別的機率。如果機率很高，損失就小；如果機率很低，損失就大。尤其當模型非常自信卻答錯時，損失會暴增，讓模型學到該調整判斷。"
+        },
+        {
+          "type": "text",
+          "text": "正確機率是 0.9 時，損失約 0.105；機率是 0.01 時，損失約 4.61。這差異就是 4.61 倍。訓練初期，模型常過度自信，此時特別要注意這種錯誤，否則會學錯樣本的模式。"
+        }
+      ],
+      "links": [
+        {
+          "label": "PyTorch 文件｜CrossEntropyLoss",
+          "href": "https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html"
+        },
+        {
+          "label": "經典電腦視覺論文｜Focal Loss for Dense Object Detection（Lin 等人，ICCV 2017）",
+          "href": "https://arxiv.org/abs/1708.02002"
+        }
+      ],
+      "share": "ai/2026-12-22/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-21",
       "period": "2026-12-21",
       "title": "亂數能算出圓周率嗎？",
@@ -450,6 +495,51 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-22",
+      "period": "2026-12-22",
+      "title": "Why do models get confident and still get it wrong?",
+      "category": "ml-foundations",
+      "tags": [
+        "training"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-22-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-22-en.png",
+          "alt": "Softmax turns logits into probabilities that sum to 1, and cross-entropy loss is −ln(p), where p is the correct class's probability. The curve marks p = 0.9 → 0.105, p = 0.5 → 0.693 and p = 0.01 → 4.61: confident but wrong answers are penalized sharply.",
+          "caption": "Cross-entropy loss −ln(p) soars as the correct class's probability falls."
+        },
+        {
+          "type": "text",
+          "text": "Models can be wildly confident yet completely wrong. This isn't noise—it's a systemic flaw. What mechanism punishes such overconfidence?"
+        },
+        {
+          "type": "text",
+          "text": "Classification models use cross-entropy loss because it directly measures how confident a model is in its correct answer. After softmax converts outputs to probabilities, the loss is computed on the true class's probability. High confidence with wrong answers causes massive loss spikes, forcing the model to adjust."
+        },
+        {
+          "type": "text",
+          "text": "At 0.9 confidence, loss is ~0.105; at 0.01, loss is ~4.61. That's a 4.61x difference. Early training often sees overconfidence, making this error especially dangerous—without correction, models learn wrong patterns."
+        }
+      ],
+      "links": [
+        {
+          "label": "PyTorch documentation: CrossEntropyLoss",
+          "href": "https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html"
+        },
+        {
+          "label": "Classic computer vision paper: Focal Loss for Dense Object Detection (Lin et al., ICCV 2017)",
+          "href": "https://arxiv.org/abs/1708.02002"
+        }
+      ],
+      "share": "ai/2026-12-22/en/"
+    },
     {
       "id": "ai-2026-12-21",
       "period": "2026-12-21",

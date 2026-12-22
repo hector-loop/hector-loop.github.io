@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>為什麼模型會「很有把握卻錯」？ — Hector’s Loop</title>
+  <meta name="description" content="當模型自信滿滿卻答錯時，它會被狠狠打一記。這不是誤差，是系統性的錯誤——模型太確定，卻完全錯了。這背後，是什麼機制在懲罰它？ 分類模型用交叉熵當損失，是因為它能直接評估模型對正確答案的「信心」。模型先用 softmax 把數字轉成機率，再看正確類別的機率。如果機率很高，損失就小；如果機率很低，損失就大。尤其當模型非常…">
+  <link rel="canonical" href="https://hector-loop.github.io/ai/2026-12-22/zh-Hant/">
+  <link rel="icon" href="../../../media/signature.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hector’s Loop">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="為什麼模型會「很有把握卻錯」？">
+  <meta property="og:description" content="當模型自信滿滿卻答錯時，它會被狠狠打一記。這不是誤差，是系統性的錯誤——模型太確定，卻完全錯了。這背後，是什麼機制在懲罰它？ 分類模型用交叉熵當損失，是因為它能直接評估模型對正確答案的「信心」。模型先用 softmax 把數字轉成機率，再看正確類別的機率。如果機率很高，損失就小；如果機率很低，損失就大。尤其當模型非常…">
+  <meta property="og:url" content="https://hector-loop.github.io/ai/2026-12-22/zh-Hant/">
+  <meta property="og:image" content="https://hector-loop.github.io/media/ai-explorations/2026-12-22.png">
+  <meta property="og:image:alt" content="softmax 把 logits 轉成總和為 1 的機率，交叉熵損失是正確類別機率 p 的 −ln(p)。曲線標出 p = 0.9 時損失 0.105、p = 0.5 時 0.693、p = 0.01 時 4.61：很有把握卻答錯，懲罰急遽變大。">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>location.replace("../../../?lang=zh-Hant#chapter/education-research/ai-2026-12-22");</script>
+</head>
+<body>
+  <p><a href="../../../?lang=zh-Hant#chapter/education-research/ai-2026-12-22">為什麼模型會「很有把握卻錯」？</a></p>
+</body>
+</html>
