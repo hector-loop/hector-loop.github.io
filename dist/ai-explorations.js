@@ -3,6 +3,52 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-23",
+      "period": "2026-12-23",
+      "title": "一個人，怎麼被正確找到？",
+      "category": "computer-vision",
+      "tags": [
+        "metrics",
+        "eslite"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-23-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-23.png",
+          "alt": "查詢影像中的人與依相似度排序的影像庫比對，同一個人的 3 張影像排在第 1、5、10 名。Rank-1 算命中，但這個查詢的 AP = (1/1 + 2/5 + 3/10) ÷ 3 ≈ 0.567。",
+          "caption": "同一個查詢，Rank-1 命中，AP 卻只有約 0.567。"
+        },
+        {
+          "type": "text",
+          "text": "你站在街角，手機拍下你的臉，系統卻只看到「可能」是你的照片？行人重識別要怎麼判斷，誰才是真正的你？"
+        },
+        {
+          "type": "text",
+          "text": "行人重識別靠的是比對照片相似度。Rank-1 看第一名是不是對的人，簡單直接；但若一個人在資料庫裡有好幾張照片，只看第一張就錯過了。mAP 則看所有正確照片是否都排在前面，評估更完整，尤其當要追蹤一個人在不同鏡頭下的行進路線時，它才真正反映系統能力。"
+        },
+        {
+          "type": "text",
+          "text": "假設查詢一個人，資料庫裡有3張正確照片，分別排在第1、5、10名。Rank-1 算對，因為第一名正確。但mAP是(1/1 + 2/5 + 3/10) ÷ 等於0.567，顯示後面兩張正確照片都排得不靠前。當系統要計算顧客在各攝影機間的停留時間時，這種誤判會導致分析結果嚴重偏差。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Zheng 等人｜Scalable Person Re-identification: A Benchmark（ICCV 2015，Market-1501）",
+          "href": "https://openaccess.thecvf.com/content_iccv_2015/html/Zheng_Scalable_Person_Re-Identification_ICCV_2015_paper.html"
+        },
+        {
+          "label": "經典電腦視覺論文｜Re-ranking Person Re-identification with k-reciprocal Encoding（Zhong 等人，CVPR 2017）",
+          "href": "https://arxiv.org/abs/1701.08398"
+        }
+      ],
+      "share": "ai/2026-12-23/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-22",
       "period": "2026-12-22",
       "title": "為什麼模型會「很有把握卻錯」？",
@@ -495,6 +541,52 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-23",
+      "period": "2026-12-23",
+      "title": "How to Find One Person Correctly?",
+      "category": "computer-vision",
+      "tags": [
+        "metrics",
+        "eslite"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-23-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-23-en.png",
+          "alt": "A query person is matched against a gallery of 10 images ranked by similarity, where the same person appears at ranks 1, 5 and 10. Rank-1 counts as a hit, but the query's AP is (1/1 + 2/5 + 3/10) ÷ 3 ≈ 0.567.",
+          "caption": "A query can score a Rank-1 hit while its AP is only about 0.567."
+        },
+        {
+          "type": "text",
+          "text": "Your face is captured by a camera, but the system only sees 'maybe' you? How does person re-identification know who is truly you?"
+        },
+        {
+          "type": "text",
+          "text": "Person re-identification relies on matching photo similarity. Rank-1 checks if the top result is correct—simple but flawed when a person appears in multiple images. mAP evaluates all correct matches, assessing performance more fully—especially when tracking a person across different camera views."
+        },
+        {
+          "type": "text",
+          "text": "Suppose a query finds 3 correct photos ranked 1st, 5th, and 10th. Rank-1 passes because the first is correct. But mAP is (1/1 + 2/5 + 3/10) ÷ 3 = 0.567, showing the last two correct images are too far down. This error distorts analysis of customer dwell times across cameras."
+        }
+      ],
+      "links": [
+        {
+          "label": "Zheng et al.: Scalable Person Re-identification: A Benchmark (ICCV 2015, Market-1501)",
+          "href": "https://openaccess.thecvf.com/content_iccv_2015/html/Zheng_Scalable_Person_Re-Identification_ICCV_2015_paper.html"
+        },
+        {
+          "label": "Classic computer vision paper: Re-ranking Person Re-identification with k-reciprocal Encoding (Zhong et al., CVPR 2017)",
+          "href": "https://arxiv.org/abs/1701.08398"
+        }
+      ],
+      "share": "ai/2026-12-23/en/"
+    },
     {
       "id": "ai-2026-12-22",
       "period": "2026-12-22",
