@@ -3,6 +3,49 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-24",
+      "period": "2026-12-24",
+      "title": "聲音裡藏著什麼頻率？",
+      "category": "scientific-computing",
+      "tags": [],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-24-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-24.png",
+          "alt": "左邊一段由兩個頻率疊成的波形，經傅立葉轉換變成頻譜上的兩根長條。右邊比較 N = 1,024 時的運算量：直接計算 1,024 × 1,024 = 1,048,576 次是一條長長條，FFT 的 1,024 × 10 = 10,240 次只有一小段，少了約 100 倍；下方示意 FFT 把 1,024 個取樣一層層對半拆，共 10 層。",
+          "caption": "N = 1,024 時，FFT 的運算量只有直接計算的約百分之一。"
+        },
+        {
+          "type": "text",
+          "text": "你聽見的音樂，其實是上千個正弦波的合奏。當一段聲音被拆開，會發現哪些頻率強、哪些弱？這不是猜，而是用數學把聲音「譜」出來。"
+        },
+        {
+          "type": "text",
+          "text": "傅立葉轉換把一段訊號，拆成不同頻率的正弦波，看每個頻率強度多高。就像把一陣風的聲音，分解成低音、中音、高音各佔多少。這種轉換，讓我們能「聽見」原本聽不到的細節。"
+        },
+        {
+          "type": "text",
+          "text": "當取樣數為 1,024 時，直接計算需約 1,024 × 1,024 = 1,048,576 次運算，FFT 只需約 10,240 次，差了約 102.4 倍。這表示，當資料量增加，FFT 的速度優勢會越來越明顯，是音訊與影像處理中關鍵的加速技術。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia｜Fast Fourier transform（快速傅立葉轉換）",
+          "href": "https://en.wikipedia.org/wiki/Fast_Fourier_transform"
+        },
+        {
+          "label": "最新研究｜Fast Fourier Transform-Based Denoising and Unsupervised Geological Interpretation of Well Logs: Stratigraphic and Facies Characterisation in Well C, Offshore Keta Basin（arXiv 預印本，2026-12-11）",
+          "href": "https://arxiv.org/abs/2612.19302"
+        }
+      ],
+      "share": "ai/2026-12-24/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-23",
       "period": "2026-12-23",
       "title": "一個人，怎麼被正確找到？",
@@ -541,6 +584,49 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-24",
+      "period": "2026-12-24",
+      "title": "What Frequencies Hide in Sound?",
+      "category": "scientific-computing",
+      "tags": [],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-24-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-24-en.png",
+          "alt": "On the left, a wave made of two frequencies becomes two bars in a spectrum after a Fourier transform. On the right, the work for N = 1,024: computing directly takes 1,024 × 1,024 = 1,048,576 operations, a long bar, while the FFT takes 1,024 × 10 = 10,240, a sliver about 100 times shorter. Below, the FFT halves 1,024 samples level by level, 10 levels in all.",
+          "caption": "For N = 1,024, the FFT does about a hundredth of the work of computing directly."
+        },
+        {
+          "type": "text",
+          "text": "The music you hear is actually thousands of sine waves playing together. Breaking down a sound reveals which frequencies are strong and which are weak—no guesswork, just math turning sound into a spectrum."
+        },
+        {
+          "type": "text",
+          "text": "The Fourier transform breaks a signal into sine waves of different frequencies, showing how strong each one is. It's like splitting wind noise into low, mid, and high tones—revealing details invisible to the ear."
+        },
+        {
+          "type": "text",
+          "text": "With 1,024 samples, direct calculation requires about 1,048,576 operations, while FFT needs only about 10,240—roughly 102.4 times faster. As data grows, FFT's speed advantage becomes critical in audio and image processing."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia: Fast Fourier transform",
+          "href": "https://en.wikipedia.org/wiki/Fast_Fourier_transform"
+        },
+        {
+          "label": "Recent research: Fast Fourier Transform-Based Denoising and Unsupervised Geological Interpretation of Well Logs: Stratigraphic and Facies Characterisation in Well C, Offshore Keta Basin (arXiv preprint, 2026-12-11)",
+          "href": "https://arxiv.org/abs/2612.19302"
+        }
+      ],
+      "share": "ai/2026-12-24/en/"
+    },
     {
       "id": "ai-2026-12-23",
       "period": "2026-12-23",
