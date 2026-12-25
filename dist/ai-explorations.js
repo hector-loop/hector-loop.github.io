@@ -3,6 +3,49 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-25",
+      "period": "2026-12-25",
+      "title": "怎麼用一條線，說清楚所有資料？",
+      "category": "ml-foundations",
+      "tags": [],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-25-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-25.png",
+          "alt": "兩個特徵的散布圖：藍色長箭頭是第一主成分（特徵值 4），沿著資料延伸；紅色短箭頭是第二主成分（特徵值 1），每個點都投影到第一主成分上。右側寫著 4 ÷ (4 + 1) = 80%，只靠第一主成分就保留 80% 的變異，下方是 4 比 1 的長條，以及沿第一主成分從 2 維降成 1 維的點。",
+          "caption": "特徵值是 4 與 1 時，只留第一主成分就保有 80% 的變異。"
+        },
+        {
+          "type": "text",
+          "text": "一堆點亂亂地散在圖上，怎麼只用一條線，就說出它們的樣子？這條線，就是主成分分析的關鍵。"
+        },
+        {
+          "type": "text",
+          "text": "PCA 找出資料變動最明顯的方向，把所有點投影到這些方向上。它不改變資料本質，只是換個角度看，讓資訊集中在少數幾個方向。這些方向叫主成分，對應的數字表示資料在那裡的變動程度，變動越大，越重要。"
+        },
+        {
+          "type": "text",
+          "text": "兩個特徵的共變異數矩陣，特徵值是 4 與 1。第一主成分解釋 4 ÷ (4 + 1) = 80% 的變異。只保留它，就從 2 維降成 1 維，仍保有 80% 的資訊。當累積解釋變異比例達到 80% 時，就該考慮只用這一個主成分了。"
+        }
+      ],
+      "links": [
+        {
+          "label": "scikit-learn 說明文件｜矩陣分解與主成分分析（PCA）",
+          "href": "https://scikit-learn.org/stable/modules/decomposition.html"
+        },
+        {
+          "label": "經典電腦視覺論文｜Eigenfaces for Recognition（Turk 與 Pentland，Journal of Cognitive Neuroscience 1991）",
+          "href": "https://doi.org/10.1162/jocn.1991.3.1.71"
+        }
+      ],
+      "share": "ai/2026-12-25/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-24",
       "period": "2026-12-24",
       "title": "聲音裡藏著什麼頻率？",
@@ -584,6 +627,49 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-25",
+      "period": "2026-12-25",
+      "title": "How to Explain All Data with One Line?",
+      "category": "ml-foundations",
+      "tags": [],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-25-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-25-en.png",
+          "alt": "A scatter plot of two features with a long blue arrow (PC1, eigenvalue 4) along the point cloud and a short coral arrow (PC2, eigenvalue 1) across it, with each point projected onto PC1. At right, 4 ÷ (4 + 1) = 80% of the variance is kept by PC1 alone, shown as a 4-to-1 bar, and the points are reduced from 2-D to 1-D along PC1.",
+          "caption": "With eigenvalues 4 and 1, the first principal component alone keeps 80% of the variance."
+        },
+        {
+          "type": "text",
+          "text": "A scatter of points on a graph—how can one line capture their essence? That line is the heart of principal component analysis."
+        },
+        {
+          "type": "text",
+          "text": "PCA identifies the direction of maximum variation, projecting all points onto these axes. It preserves data integrity, just changing the view to concentrate information in a few key directions. These directions are called principal components, with values indicating variation magnitude—higher values mean greater importance."
+        },
+        {
+          "type": "text",
+          "text": "With a covariance matrix having eigenvalues 4 and 1, the first principal component explains 4 ÷ (4 + 1) = 80% of variance. Retaining only it reduces data from 2D to 1D while keeping 80% of information. When cumulative variance reaches 80%, one component is sufficient."
+        }
+      ],
+      "links": [
+        {
+          "label": "scikit-learn documentation: Decomposing signals in components (PCA)",
+          "href": "https://scikit-learn.org/stable/modules/decomposition.html"
+        },
+        {
+          "label": "Classic computer vision paper: Eigenfaces for Recognition (Turk and Pentland, Journal of Cognitive Neuroscience 1991)",
+          "href": "https://doi.org/10.1162/jocn.1991.3.1.71"
+        }
+      ],
+      "share": "ai/2026-12-25/en/"
+    },
     {
       "id": "ai-2026-12-24",
       "period": "2026-12-24",
