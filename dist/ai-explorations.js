@@ -3,6 +3,51 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-26",
+      "period": "2026-12-26",
+      "title": "病灶怎麼被「數」出來？",
+      "category": "computer-vision",
+      "tags": [
+        "metrics"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-26-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-26.png",
+          "alt": "示意的 MRI 切面上有幾個亮點，其中一個病灶放大成體素格：正確病灶 100 個體素、模型標出 80 個、兩者重疊 60 個。Dice = 2 × 60 ÷ (80 + 100) ≈ 0.667，IoU = 60 ÷ (80 + 100 − 60) = 0.5。",
+          "caption": "逐個體素比對一個病灶，分別算出 Dice 與 IoU。"
+        },
+        {
+          "type": "text",
+          "text": "MRI 上一個亮點，可能就是多發性硬化症的病灶。它只有幾十個體素，卻要被準確找出。怎麼知道模型真的看對了？"
+        },
+        {
+          "type": "text",
+          "text": "影像分割是把每個畫素判斷為病灶或正常組織，不像物件偵測只畫個方框。Dice 係數用兩個區域的重疊程度來評估：模型標出的區域和正確答案。重疊越多，分數越高，完全吻合時是 1，完全錯時是 0。"
+        },
+        {
+          "type": "text",
+          "text": "模型標出 80 個體素，正確病灶有 100 個，重疊 60 個。Dice 係數是 2×60÷(80+100)=0.667。這表示模型抓對了約三分之二的病灶。當病灶只有幾十個體素時，差幾個體素就會大幅影響結果，所以小目標時尤其要小心。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia｜Dice-Sørensen coefficient（Dice 係數）",
+          "href": "https://en.wikipedia.org/wiki/Dice-S%C3%B8rensen_coefficient"
+        },
+        {
+          "label": "最新研究｜Shape-and-Boundary-Aware Mamba with Multi-Phase Dynamic Scanning for Diffuse Chorioretinal Atrophy Lesion Segmentation（arXiv 預印本，2026-12-24）",
+          "href": "https://arxiv.org/abs/2612.40491"
+        }
+      ],
+      "share": "ai/2026-12-26/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-25",
       "period": "2026-12-25",
       "title": "怎麼用一條線，說清楚所有資料？",
@@ -627,6 +672,51 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-26",
+      "period": "2026-12-26",
+      "title": "How Are Lesions 'Counted'?",
+      "category": "computer-vision",
+      "tags": [
+        "metrics"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-26-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-26-en.png",
+          "alt": "A schematic MRI slice with a few bright spots; one lesion is zoomed into a voxel grid where the true lesion has 100 voxels, the model marks 80, and 60 overlap. Dice = 2 × 60 ÷ (80 + 100) ≈ 0.667, while IoU = 60 ÷ (80 + 100 − 60) = 0.5.",
+          "caption": "One lesion compared voxel by voxel, scored with Dice and IoU."
+        },
+        {
+          "type": "text",
+          "text": "A single bright spot on an MRI might be a multiple sclerosis lesion. With just tens of voxels, pinpointing it accurately is tough. How do we know the model actually sees it right?"
+        },
+        {
+          "type": "text",
+          "text": "Image segmentation assigns each pixel to either lesion or normal tissue—unlike object detection that just draws a box. The Dice coefficient measures overlap between the model's output and the ground truth. Higher overlap means a higher score: 1 for perfect match, 0 for no match."
+        },
+        {
+          "type": "text",
+          "text": "The model identifies 80 voxels, while true lesions total 100. With 60 voxels overlapping, the Dice coefficient is 2×60÷(80+100)=0.667. This means the model correctly captures about two-thirds of the lesions. With only tens of voxels, a few missed voxels can drastically alter the result—so precision is critical."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia: Dice-Sørensen coefficient",
+          "href": "https://en.wikipedia.org/wiki/Dice-S%C3%B8rensen_coefficient"
+        },
+        {
+          "label": "Recent research: Shape-and-Boundary-Aware Mamba with Multi-Phase Dynamic Scanning for Diffuse Chorioretinal Atrophy Lesion Segmentation (arXiv preprint, 2026-12-24)",
+          "href": "https://arxiv.org/abs/2612.40491"
+        }
+      ],
+      "share": "ai/2026-12-26/en/"
+    },
     {
       "id": "ai-2026-12-25",
       "period": "2026-12-25",

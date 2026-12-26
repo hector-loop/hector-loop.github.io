@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>病灶怎麼被「數」出來？ — Hector’s Loop</title>
+  <meta name="description" content="MRI 上一個亮點，可能就是多發性硬化症的病灶。它只有幾十個體素，卻要被準確找出。怎麼知道模型真的看對了？ 影像分割是把每個畫素判斷為病灶或正常組織，不像物件偵測只畫個方框。Dice 係數用兩個區域的重疊程度來評估：模型標出的區域和正確答案。重疊越多，分數越高，完全吻合時是 1，完全錯時是 0。 模型標出 80 個體…">
+  <link rel="canonical" href="https://hector-loop.github.io/ai/2026-12-26/zh-Hant/">
+  <link rel="icon" href="../../../media/signature.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hector’s Loop">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="病灶怎麼被「數」出來？">
+  <meta property="og:description" content="MRI 上一個亮點，可能就是多發性硬化症的病灶。它只有幾十個體素，卻要被準確找出。怎麼知道模型真的看對了？ 影像分割是把每個畫素判斷為病灶或正常組織，不像物件偵測只畫個方框。Dice 係數用兩個區域的重疊程度來評估：模型標出的區域和正確答案。重疊越多，分數越高，完全吻合時是 1，完全錯時是 0。 模型標出 80 個體…">
+  <meta property="og:url" content="https://hector-loop.github.io/ai/2026-12-26/zh-Hant/">
+  <meta property="og:image" content="https://hector-loop.github.io/media/ai-explorations/2026-12-26.png">
+  <meta property="og:image:alt" content="示意的 MRI 切面上有幾個亮點，其中一個病灶放大成體素格：正確病灶 100 個體素、模型標出 80 個、兩者重疊 60 個。Dice = 2 × 60 ÷ (80 + 100) ≈ 0.667，IoU = 60 ÷ (80 + 100 − 60) = 0.5。">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>location.replace("../../../?lang=zh-Hant#chapter/education-research/ai-2026-12-26");</script>
+</head>
+<body>
+  <p><a href="../../../?lang=zh-Hant#chapter/education-research/ai-2026-12-26">病灶怎麼被「數」出來？</a></p>
+</body>
+</html>
