@@ -3,6 +3,51 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-27",
+      "period": "2026-12-27",
+      "title": "翻譯得像人嗎？BLEU 分數怎麼看",
+      "category": "language-multimodal",
+      "tags": [
+        "metrics"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-27-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-27.png",
+          "alt": "上方是參考譯文「The cat is on the mat.」，下方是由 7 個 the 組成的機器譯文；只有 2 個 the 連到參考譯文裡的 2 個 the，其餘 5 個被劃掉、截斷不計分。單詞精確率是 2 ÷ 7，而不是 7 ÷ 7。",
+          "caption": "BLEU 的截斷：7 個 the 只算 2 個對。"
+        },
+        {
+          "type": "text",
+          "text": "如果機器翻譯出的句子，像個機器人重複說『the the the』，會不會被當成好翻譯？BLEU 分數正試圖回答這個問題。"
+        },
+        {
+          "type": "text",
+          "text": "BLEU 分數是用來比對機器翻譯和人工譯文之間，有多少連續的片語重疊。它看的是 1 到 4 個連續詞的重複程度，但不會讓機器只靠重複單詞來騙分。每個詞最多隻算它在參考譯文中出現的次數，避免機器只輸出一樣的詞。"
+        },
+        {
+          "type": "text",
+          "text": "參考譯文有 2 個 'the'，機器輸出 7 個，實際重疊只有 2 個，精確率是 2÷7。BLEU 會以此計算，最終分數會比 2÷7 低。這種情況在翻譯長句或語境複雜時特別要注意。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Papineni 等人｜BLEU: a Method for Automatic Evaluation of Machine Translation（ACL 2002）",
+          "href": "https://aclanthology.org/P02-1040/"
+        },
+        {
+          "label": "最新研究｜Soft Metrics: Continuous Relaxations of ChrF, BLEU, and ROUGE（arXiv 預印本，2026-12-21）",
+          "href": "https://arxiv.org/abs/2612.34587"
+        }
+      ],
+      "share": "ai/2026-12-27/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-26",
       "period": "2026-12-26",
       "title": "病灶怎麼被「數」出來？",
@@ -672,6 +717,51 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-27",
+      "period": "2026-12-27",
+      "title": "Can Machine Translation Sound Human? How to Read BLEU Scores",
+      "category": "language-multimodal",
+      "tags": [
+        "metrics"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-27-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-27-en.png",
+          "alt": "The reference \"The cat is on the mat.\" sits above a machine output of seven \"the\" words; only two link to the two \"the\" in the reference, and the other five are crossed out as clipped. The clipped unigram precision is 2 ÷ 7, not 7 ÷ 7.",
+          "caption": "BLEU's clipping: seven \"the\" earn only two matches."
+        },
+        {
+          "type": "text",
+          "text": "If a machine translates 'the the the', does it count as good? BLEU scores try to answer that."
+        },
+        {
+          "type": "text",
+          "text": "BLEU measures how many consecutive word sequences match between machine and human translations. It checks 1- to 4-word phrases, but limits repetition—each word counts only as many times as it appears in the reference. This stops machines from just repeating words."
+        },
+        {
+          "type": "text",
+          "text": "If the reference has 2 'the's and the machine outputs 7, only 2 match. The precision is 2÷7. BLEU will score lower than that, especially in long or complex sentences."
+        }
+      ],
+      "links": [
+        {
+          "label": "Papineni et al.: BLEU: a Method for Automatic Evaluation of Machine Translation (ACL 2002)",
+          "href": "https://aclanthology.org/P02-1040/"
+        },
+        {
+          "label": "Recent research: Soft Metrics: Continuous Relaxations of ChrF, BLEU, and ROUGE (arXiv preprint, 2026-12-21)",
+          "href": "https://arxiv.org/abs/2612.34587"
+        }
+      ],
+      "share": "ai/2026-12-27/en/"
+    },
     {
       "id": "ai-2026-12-26",
       "period": "2026-12-26",
