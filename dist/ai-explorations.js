@@ -3,6 +3,52 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-28",
+      "period": "2026-12-28",
+      "title": "遊戲裡的布料為什麼會「黏」？",
+      "category": "scientific-computing",
+      "tags": [
+        "igs",
+        "nogle"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-28-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-28.png",
+          "alt": "左邊是由質量 m 與很硬的彈簧 k 組成的布料，旁邊寫著顯式方法能穩定使用的 Δt 約與 √(m/k) 成正比，彈簧越硬 Δt 越小。右邊用同樣的 Δt 模擬同一個彈簧：顯式歐拉法（用目前的受力）振幅越來越大而爆開，半隱式歐拉法（先更新 v，再更新 x）穩定擺動，隱式歐拉法（用下一步的受力）穩定但因數值阻尼逐漸停下。",
+          "caption": "同樣的 Δt 下，顯式歐拉法爆開，半隱式歐拉法穩定擺動，隱式歐拉法穩定但有數值阻尼。"
+        },
+        {
+          "type": "text",
+          "text": "一塊布在風裡晃動，明明該飄得輕盈，卻突然像被膠水黏住——這是物理模擬的陷阱。為什麼布料會這樣？關鍵在於，它怎麼一步步算出下一秒的動作。"
+        },
+        {
+          "type": "text",
+          "text": "物理模擬就像走路，每一步都靠計算當前的力與速度。顯式積分直接用現在的力算下一步，簡單但容易失控，尤其當布料很硬時。隱式積分則用未來的力來調整，雖然計算更複雜，卻能穩穩撐住大步長，讓布料不會突然爆炸或飛走。"
+        },
+        {
+          "type": "text",
+          "text": "遊戲每秒60幀，一幀16.7毫秒。若布料彈簧常數調高100倍，顯式方法需把一幀切成10小步，計算量變成10倍。而隱式方法仍可一幀算一步，但每步要解一個方程組，速度慢卻穩定。當布料變硬，這種差異就特別明顯，遊戲必須在真實感與執行速度間找平衡。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Baraff 與 Witkin｜Large Steps in Cloth Simulation（SIGGRAPH 1998）",
+          "href": "https://www.cs.cmu.edu/~baraff/papers/sig98.pdf"
+        },
+        {
+          "label": "最新研究｜Physics-based Simulation and Patient-specific Modeling for Assessment of Candidacy and Device Selection in Transcatheter Closure of Sinus Venosus Defects（arXiv 預印本，2026-12-23）",
+          "href": "https://arxiv.org/abs/2612.39731"
+        }
+      ],
+      "share": "ai/2026-12-28/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-27",
       "period": "2026-12-27",
       "title": "翻譯得像人嗎？BLEU 分數怎麼看",
@@ -717,6 +763,52 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-28",
+      "period": "2026-12-28",
+      "title": "Why Does Fabric in Games Feel Stuck?",
+      "category": "scientific-computing",
+      "tags": [
+        "igs",
+        "nogle"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-28-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-28-en.png",
+          "alt": "A piece of cloth drawn as masses m joined by stiff springs k, with the rule that explicit integration's stable Δt is proportional to √(m/k), so a stiffer spring needs a smaller step. Beside it, the same spring is stepped with the same Δt by three methods: explicit Euler (current force) swings wider until it blows up, symplectic Euler (new v, then x) keeps a steady swing, and implicit Euler (next step's force) stays stable but damps out.",
+          "caption": "With the same Δt, explicit Euler blows up, symplectic Euler stays steady, and implicit Euler stays stable but damped."
+        },
+        {
+          "type": "text",
+          "text": "A cloth should float gently in wind—but suddenly feels glued. This is a physics simulation flaw. The secret? How it calculates the next second of motion step by step."
+        },
+        {
+          "type": "text",
+          "text": "Physics simulation works like walking—each step uses current force and speed. Explicit integration uses today's forces to predict tomorrow, simple but unstable, especially with stiff fabric. Implicit integration uses future forces to adjust, more complex but stable, allowing larger steps without collapse or explosion."
+        },
+        {
+          "type": "text",
+          "text": "Games run at 60 FPS—16.7ms per frame. Stiffness 100x increase? Explicit splits frame into 10 steps, 10x more compute. Implicit still solves one step per frame, but must solve a system of equations—slower, yet stable. When fabric gets stiff, gap grows. Games must balance realism and speed."
+        }
+      ],
+      "links": [
+        {
+          "label": "Baraff and Witkin: Large Steps in Cloth Simulation (SIGGRAPH 1998)",
+          "href": "https://www.cs.cmu.edu/~baraff/papers/sig98.pdf"
+        },
+        {
+          "label": "Recent research: Physics-based Simulation and Patient-specific Modeling for Assessment of Candidacy and Device Selection in Transcatheter Closure of Sinus Venosus Defects (arXiv preprint, 2026-12-23)",
+          "href": "https://arxiv.org/abs/2612.39731"
+        }
+      ],
+      "share": "ai/2026-12-28/en/"
+    },
     {
       "id": "ai-2026-12-27",
       "period": "2026-12-27",

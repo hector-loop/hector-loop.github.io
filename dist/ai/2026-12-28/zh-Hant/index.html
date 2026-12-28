@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>遊戲裡的布料為什麼會「黏」？ — Hector’s Loop</title>
+  <meta name="description" content="一塊布在風裡晃動，明明該飄得輕盈，卻突然像被膠水黏住——這是物理模擬的陷阱。為什麼布料會這樣？關鍵在於，它怎麼一步步算出下一秒的動作。 物理模擬就像走路，每一步都靠計算當前的力與速度。顯式積分直接用現在的力算下一步，簡單但容易失控，尤其當布料很硬時。隱式積分則用未來的力來調整，雖然計算更複雜，卻能穩穩撐住大步長，讓布…">
+  <link rel="canonical" href="https://hector-loop.github.io/ai/2026-12-28/zh-Hant/">
+  <link rel="icon" href="../../../media/signature.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hector’s Loop">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="遊戲裡的布料為什麼會「黏」？">
+  <meta property="og:description" content="一塊布在風裡晃動，明明該飄得輕盈，卻突然像被膠水黏住——這是物理模擬的陷阱。為什麼布料會這樣？關鍵在於，它怎麼一步步算出下一秒的動作。 物理模擬就像走路，每一步都靠計算當前的力與速度。顯式積分直接用現在的力算下一步，簡單但容易失控，尤其當布料很硬時。隱式積分則用未來的力來調整，雖然計算更複雜，卻能穩穩撐住大步長，讓布…">
+  <meta property="og:url" content="https://hector-loop.github.io/ai/2026-12-28/zh-Hant/">
+  <meta property="og:image" content="https://hector-loop.github.io/media/ai-explorations/2026-12-28.png">
+  <meta property="og:image:alt" content="左邊是由質量 m 與很硬的彈簧 k 組成的布料，旁邊寫著顯式方法能穩定使用的 Δt 約與 √(m/k) 成正比，彈簧越硬 Δt 越小。右邊用同樣的 Δt 模擬同一個彈簧：顯式歐拉法（用目前的受力）振幅越來越大而爆開，半隱式歐拉法（先更新 v，再更新 x）穩定擺動，隱式歐拉法（用下一步的受力）穩定但因數值阻尼逐漸停下。">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>location.replace("../../../?lang=zh-Hant#chapter/education-research/ai-2026-12-28");</script>
+</head>
+<body>
+  <p><a href="../../../?lang=zh-Hant#chapter/education-research/ai-2026-12-28">遊戲裡的布料為什麼會「黏」？</a></p>
+</body>
+</html>
