@@ -3,6 +3,51 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-29",
+      "period": "2026-12-29",
+      "title": "學習率太猛，會飛走嗎？",
+      "category": "ml-foundations",
+      "tags": [
+        "training"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-29-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-29.png",
+          "alt": "兩個 f(x) = x² 的山谷。學習率 0.1 時，小球沿坡往下走，x 從 10 → 8 → 6.4 → 5.12（每步 ×0.8），靠近最低點 0；學習率 1.1 時，小球在谷間來回跳，x 從 10 → −12 → 14.4（每步 ×(−1.2)），越跳越遠而發散。下方註記學習率 0.001 時每步只縮小 0.2%，要很多步才收斂。",
+          "caption": "在 f(x) = x² 上，學習率 0.1 穩穩走向最低點，1.1 卻越跳越遠。"
+        },
+        {
+          "type": "text",
+          "text": "當模型像在走鋼索，學習率就是步伐大小。太大，會一跳跳離目標；太小，要走幾萬步才到頭。你會不會也見過模型突然失控，損失值爆掉？"
+        },
+        {
+          "type": "text",
+          "text": "梯度下降就像在山路上找最低點，每一步都看坡度——梯度指出上升最快方向，所以反方向走就能往下。學習率決定步長：太大會跳過谷底，太小則進步緩慢。模型靠這條路一步步逼近正確答案。"
+        },
+        {
+          "type": "text",
+          "text": "以 f(x)=x² 為例，從 x=10 開始，若學習率是 1.1，第一步會變成 −12（10×(−1.2)），第二步跳到 14.4，越走越遠。當學習率降到 0.001，每步只縮小 0.2%，需上萬步才接近零點。這種情況在訓練初期最危險。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Google 機器學習速成課程｜梯度下降",
+          "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+        },
+        {
+          "label": "最新研究｜Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent（arXiv 預印本，2026-12-24）",
+          "href": "https://arxiv.org/abs/2612.41420"
+        }
+      ],
+      "share": "ai/2026-12-29/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-28",
       "period": "2026-12-28",
       "title": "遊戲裡的布料為什麼會「黏」？",
@@ -763,6 +808,51 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-29",
+      "period": "2026-12-29",
+      "title": "Is a High Learning Rate Dangerous?",
+      "category": "ml-foundations",
+      "tags": [
+        "training"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-29-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-29-en.png",
+          "alt": "Two valleys of f(x) = x². With learning rate 0.1 a ball steps down the slope as x goes 10 → 8 → 6.4 → 5.12 (×0.8 per step) toward the minimum at 0; with learning rate 1.1 it jumps across the valley as x goes 10 → −12 → 14.4 (×(−1.2) per step) and diverges. A note adds that learning rate 0.001 shrinks x by only 0.2% a step.",
+          "caption": "On f(x) = x², learning rate 0.1 walks down to the minimum while 1.1 jumps out of the valley."
+        },
+        {
+          "type": "text",
+          "text": "When a model walks a tightrope, the learning rate is its step size. Too big, and it leaps off course; too small, and it takes tens of thousands of steps to reach the goal. Have you seen a model suddenly crash with loss exploding?"
+        },
+        {
+          "type": "text",
+          "text": "Gradient descent finds the lowest point on a mountain path by measuring slope—gradient points in the steepest ascent direction, so moving opposite to it descends. The learning rate controls step size: too large skips the valley, too small progresses slowly. The model advances step by step toward the correct solution."
+        },
+        {
+          "type": "text",
+          "text": "Take f(x)=x², starting at x=10. With a learning rate of 1.1, the first step becomes −12 (10×(−1.2)), then jumps to 14.4. It diverges. At 0.001, each step shrinks by 0.2%, requiring tens of thousands of steps to reach zero. This is most dangerous early in training."
+        }
+      ],
+      "links": [
+        {
+          "label": "Google Machine Learning Crash Course: Gradient descent",
+          "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+        },
+        {
+          "label": "Recent research: Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent (arXiv preprint, 2026-12-24)",
+          "href": "https://arxiv.org/abs/2612.41420"
+        }
+      ],
+      "share": "ai/2026-12-29/en/"
+    },
     {
       "id": "ai-2026-12-28",
       "period": "2026-12-28",
