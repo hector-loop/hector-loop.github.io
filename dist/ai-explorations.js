@@ -3,6 +3,51 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-30",
+      "period": "2026-12-30",
+      "title": "為什麼前五名的結果，比最後十名更重要？",
+      "category": "computer-vision",
+      "tags": [
+        "metrics"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-30-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-30.png",
+          "alt": "前 5 名結果依序是對、錯、對、錯、對，每找到一個正例時的 precision 分別是 1/1、2/3、3/5；三者平均 (1 + 0.667 + 0.6) ÷ 3，得到 AP ≈ 0.756。mAP 則是對多個類別或查詢的 AP 再取平均。",
+          "caption": "AP 把排序中每找到一個正例時的 precision 取平均。"
+        },
+        {
+          "type": "text",
+          "text": "你會不會在搜尋時，看到前幾名都是錯的，卻還繼續往下翻？在物件偵測或商品推薦裡，前幾名的結果決定一切——這就是為什麼「前幾名」的正確率，比「總體正確率」更關鍵。"
+        },
+        {
+          "type": "text",
+          "text": "AP（平均精確率）是把一個系統輸出的結果，從最可信到最不可信排序後，計算出每一個正確結果出現時的精確率，再平均。它不靠設定門檻，而是看整條結果曲線。mAP則是把多個類別或多個查詢的AP平均，讓我們能比較不同系統的整體表現。"
+        },
+        {
+          "type": "text",
+          "text": "假設三種垃圾類別，每類有3個正例。系統前5名是：對、錯、對、錯、對。三個正確出現時的精確率分別是1/1、2/3、3/5。平均後得(1 + 0.667 + 0.6) ÷ 3 ≈ 0.756。當系統要決選時，若前幾名錯誤，這數值會明顯偏低，必須特別注意。"
+        }
+      ],
+      "links": [
+        {
+          "label": "COCO 資料集｜物件偵測評估指標說明",
+          "href": "https://cocodataset.org/#detection-eval"
+        },
+        {
+          "label": "經典電腦視覺論文｜The PASCAL Visual Object Classes (VOC) Challenge（Everingham 等人，IJCV 2010）",
+          "href": "https://doi.org/10.1007/s11263-009-0275-4"
+        }
+      ],
+      "share": "ai/2026-12-30/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-29",
       "period": "2026-12-29",
       "title": "學習率太猛，會飛走嗎？",
@@ -808,6 +853,51 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-30",
+      "period": "2026-12-30",
+      "title": "Why the Top 5 Matter More Than the Bottom 10",
+      "category": "computer-vision",
+      "tags": [
+        "metrics"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-30-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-30-en.png",
+          "alt": "A ranked list of the top 5 results reads right, wrong, right, wrong, right; at each right answer the precision is 1/1, 2/3 and 3/5. Averaging them, (1 + 0.667 + 0.6) ÷ 3, gives AP ≈ 0.756, and mAP is the mean of the APs over classes or queries.",
+          "caption": "AP averages the precision at each right answer in a ranked list."
+        },
+        {
+          "type": "text",
+          "text": "Do you keep scrolling when the first few results are wrong? In object detection or product recommendations, the top results decide everything—hence, top-5 accuracy beats overall accuracy."
+        },
+        {
+          "type": "text",
+          "text": "AP (Average Precision) measures precision at each correct result, ranked from most to least likely, without thresholds. mAP averages AP across multiple classes or queries, enabling fair comparison between systems."
+        },
+        {
+          "type": "text",
+          "text": "With 3 categories, each having 3 positive examples, a system ranks: correct, wrong, correct, wrong, correct. Precisions at correct hits are 1/1, 2/3, 3/5. Average: (1 + 0.667 + 0.6) ÷ 3 ≈ 0.756. If top results are wrong, this drops sharply—critical for final decisions."
+        }
+      ],
+      "links": [
+        {
+          "label": "COCO dataset: Detection evaluation metrics",
+          "href": "https://cocodataset.org/#detection-eval"
+        },
+        {
+          "label": "Classic computer vision paper: The PASCAL Visual Object Classes (VOC) Challenge (Everingham et al., IJCV 2010)",
+          "href": "https://doi.org/10.1007/s11263-009-0275-4"
+        }
+      ],
+      "share": "ai/2026-12-30/en/"
+    },
     {
       "id": "ai-2026-12-29",
       "period": "2026-12-29",
