@@ -3,6 +3,49 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2026-12-31",
+      "period": "2026-12-31",
+      "title": "溫度調到幾，才不會亂說話？",
+      "category": "language-multimodal",
+      "tags": [],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-31-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-31.png",
+          "alt": "三個候選詞 A、B、C 的 logits 是 2、1、0，三組長條圖比較不同溫度下的機率：T = 0.5 時是 0.87、0.12、0.02，最尖銳；T = 1 時是 0.67、0.24、0.09；T = 2 時是 0.51、0.31、0.19，最平坦。公式寫著每個 logit 先除以 T，再做 softmax。",
+          "caption": "同樣的 logits 2、1、0：溫度越低越集中在最高分的詞，越高越平均。"
+        },
+        {
+          "type": "text",
+          "text": "你寫完一句話，AI 突然蹦出一句荒謬的句子——是模型太蠢，還是設定太亂？當 AI 面對一堆可能的詞，它怎麼決定該選哪個？"
+        },
+        {
+          "type": "text",
+          "text": "語言模型會為每個詞計算一個分數，再轉成機率。溫度就像調節這些機率的「平滑度」：調低，選詞更穩；調高，更隨意。它不改變模型知道什麼，隻影響輸出的隨機程度。"
+        },
+        {
+          "type": "text",
+          "text": "假設三個詞的分數是 2、1、0。當溫度 T=1，機率是 67%、24%、9%；當 T=0.5，機率變成 87%、12%、2%——選高分詞更確定。若 T=2，機率則是 51%、31%、19%——選詞更分散。當溫度太低，像在寫程式碼，必須穩定；太高，像在創作，但容易跑偏。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Hugging Face 部落格｜How to generate text：語言生成的解碼方法",
+          "href": "https://huggingface.co/blog/how-to-generate"
+        },
+        {
+          "label": "最新研究｜One Free Knob: Sampling Temperature as an Untested Axis in Speech Deepfake Detection（arXiv 預印本，2026-12-21）",
+          "href": "https://arxiv.org/abs/2612.35993"
+        }
+      ],
+      "share": "ai/2026-12-31/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-30",
       "period": "2026-12-30",
       "title": "為什麼前五名的結果，比最後十名更重要？",
@@ -853,6 +896,49 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2026-12-31",
+      "period": "2026-12-31",
+      "title": "What temperature should you set to avoid AI going off-script?",
+      "category": "language-multimodal",
+      "tags": [],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2026-12-31-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2026-12-31-en.png",
+          "alt": "Three candidate words A, B and C have logits 2, 1 and 0. Three bar charts compare their probabilities: at T = 0.5 they are 0.87, 0.12 and 0.02, the sharpest; at T = 1, 0.67, 0.24 and 0.09; at T = 2, 0.51, 0.31 and 0.19, the flattest. The formula divides each logit by T before the softmax.",
+          "caption": "The same logits 2, 1 and 0: a lower temperature favors the top word, a higher one evens them out."
+        },
+        {
+          "type": "text",
+          "text": "You finish a sentence, then AI suddenly spits out nonsense. Is it dumb, or just poorly tuned? How does AI pick among possible words?"
+        },
+        {
+          "type": "text",
+          "text": "Language models assign a score to each word, then convert it to probability. Temperature controls how smooth those probabilities are: lower = more stable choices; higher = more randomness. It doesn't change what the model knows, just how random its output becomes."
+        },
+        {
+          "type": "text",
+          "text": "Suppose three words have scores 2, 1, 0. At T=1, probabilities are 67%, 24%, 9%. At T=0.5, they become 87%, 12%, 2% — higher score wins more. At T=2, probabilities are 51%, 31%, 19% — choices spread out. Low temp is like coding; high temp is like creative writing, but risks drifting."
+        }
+      ],
+      "links": [
+        {
+          "label": "Hugging Face blog: How to generate text, decoding methods for language generation",
+          "href": "https://huggingface.co/blog/how-to-generate"
+        },
+        {
+          "label": "Recent research: One Free Knob: Sampling Temperature as an Untested Axis in Speech Deepfake Detection (arXiv preprint, 2026-12-21)",
+          "href": "https://arxiv.org/abs/2612.35993"
+        }
+      ],
+      "share": "ai/2026-12-31/en/"
+    },
     {
       "id": "ai-2026-12-30",
       "period": "2026-12-30",
