@@ -178,8 +178,7 @@ window.fieldnotesChapters = {
         period: "Nov 2023 – present",
         location: "Taipei, Taiwan",
         points: [
-          "Raised the coupon redemption rate by 10% by identifying customer attributes (age, gender, clothing style) with a large vision-language model, validated through A/B testing.",
-          "Analyzed in-store dwell time and interest zones with high accuracy by combining on-premise tracking with cloud-based person re-identification (Re-ID) models, building detailed interest profiles.",
+          "Retail AI",
         ],
         languages: "Python",
       }, {
