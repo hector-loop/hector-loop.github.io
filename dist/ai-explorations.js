@@ -3,6 +3,51 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2027-01-01",
+      "period": "2027-01-01",
+      "title": "牛頓法：怎麼用切線一秒逼近答案？",
+      "category": "scientific-computing",
+      "tags": [
+        "training"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2027-01-01-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2027-01-01.png",
+          "alt": "f(x) = x² − 2 的曲線：從 x = 1 畫切線，交 x 軸於 1.5；再從 1.5 畫切線，交於約 1.4167，很快靠近 √2。右邊列出每一步：1、1.5、1.416667、1.4142157、1.41421356237，正確的位數以藍色標出，依序是 1、3、6、12 位，大約每步翻倍；二分法要約 40 步才有同樣的精度。",
+          "caption": "從 x = 1 出發，牛頓法 4 步就算出 √2 的前 12 位。"
+        },
+        {
+          "type": "text",
+          "text": "你有沒試過用一把尺，畫一條線，再沿著線走到數字的根？牛頓法就是這樣——用切線，一秒跳到答案附近，誤差每步翻倍，像慢動作重播的火箭升空。"
+        },
+        {
+          "type": "text",
+          "text": "牛頓法不靠猜，而是用當前點畫出函式的切線，再找這條線與x軸的交點，當下一個點。這就像在山頭看坡度，立刻往坡下走，一步就接近谷底。因為切線貼得極近，所以每次逼近都比前一次快很多，收斂速度幾乎是翻倍的。"
+        },
+        {
+          "type": "text",
+          "text": "從 x = 1 開始，得到 1.5、1.416667、1.4142157、1.41421356237，而 √2 = 1.41421356237…。誤差從 0.086 到 0.0000000000016，正確位數從 1 位到 12 位，每步幾乎翻倍。當誤差要小到 10 的 −12 次方以下時，必須注意起點是否太遠或導數接近零，否則可能無限迴圈。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia｜Newton's method（牛頓法）",
+          "href": "https://en.wikipedia.org/wiki/Newton%27s_method"
+        },
+        {
+          "label": "最新研究｜A semismooth Newton method with spectral correction for sparse nonlinear semidefinite programming（arXiv 預印本，2026-12-30）",
+          "href": "https://arxiv.org/abs/2612.48822"
+        }
+      ],
+      "share": "ai/2027-01-01/zh-Hant/"
+    },
+    {
       "id": "ai-2026-12-31",
       "period": "2026-12-31",
       "title": "溫度調到幾，才不會亂說話？",
@@ -896,6 +941,51 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2027-01-01",
+      "period": "2027-01-01",
+      "title": "Newton's Method: How to Hit the Answer in One Tangent Step?",
+      "category": "scientific-computing",
+      "tags": [
+        "training"
+      ],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2027-01-01-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2027-01-01-en.png",
+          "alt": "The curve f(x) = x² − 2: a tangent at x = 1 meets the x-axis at 1.5, and a tangent there meets it at about 1.4167, already close to √2. At right, the steps 1, 1.5, 1.416667, 1.4142157 and 1.41421356237, with the correct digits in blue: 1, 3, 6 and 12 of them, roughly doubling each step, while bisection needs about 40 steps for the same precision.",
+          "caption": "From x = 1, Newton's method finds the first 12 digits of √2 in 4 steps."
+        },
+        {
+          "type": "text",
+          "text": "Have you ever drawn a line with a ruler and walked along it to reach a number's root? Newton's method does just that—using tangents to jump to near-the-answer in one step, with error halving each time, like a slow-mo rocket launch."
+        },
+        {
+          "type": "text",
+          "text": "Newton's method doesn't guess—it draws the function's tangent at the current point, finds where it crosses the x-axis, and uses that as the next point. It's like seeing the slope from a hilltop and stepping downhill instantly. The tangent is extremely close, so each step nearly doubles correct digits per iteration."
+        },
+        {
+          "type": "text",
+          "text": "Starting at x = 1, it reaches 1.5, then 1.416667, 1.4142157, 1.41421356237—matching √2 = 1.41421356237… The error drops from 0.086 to 0.0000000000016, correct digits grow from 1 to 12, nearly doubling each step. When error falls below 10⁻¹², watch out: a bad starting point or near-zero derivative may cause infinite looping."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia: Newton's method",
+          "href": "https://en.wikipedia.org/wiki/Newton%27s_method"
+        },
+        {
+          "label": "Recent research: A semismooth Newton method with spectral correction for sparse nonlinear semidefinite programming (arXiv preprint, 2026-12-30)",
+          "href": "https://arxiv.org/abs/2612.48822"
+        }
+      ],
+      "share": "ai/2027-01-01/en/"
+    },
     {
       "id": "ai-2026-12-31",
       "period": "2026-12-31",
