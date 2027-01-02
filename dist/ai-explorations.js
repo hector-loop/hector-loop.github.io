@@ -3,6 +3,53 @@
 window.fieldnotesAIArticles = {
   "zh-Hant": [
     {
+      "id": "ai-2027-01-02",
+      "period": "2027-01-02",
+      "title": "從亂碼畫出畫面：AI 如何畫圖？",
+      "category": "computer-vision",
+      "tags": [],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2027-01-02-zh-Hant.m4a",
+          "caption": "Podcast｜NotebookLM 依本文與延伸閱讀生成的 AI 對談"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2027-01-02.png",
+          "alt": "五格像素畫從一片彩色純雜訊開始，一步步去掉雜訊，最後變成有房子和山的風景；DDPM 共 T = 1000 步。下方：512 × 512 × 3 的圖片有 786,432 個數值，經自編碼器壓成 Stable Diffusion v1 的 64 × 64 × 4 潛在表示，只有 16,384 個數值，少了 48 倍。",
+          "caption": "圖片從雜訊中一步步浮現；潛在擴散要處理的數值少了 48 倍。"
+        },
+        {
+          "type": "text",
+          "text": "你會相信嗎？一張圖，原來是從純亂碼一步步「去雜訊」長出來的。就像把一團亂麻，一點一點理順，最後變成一幅畫。"
+        },
+        {
+          "type": "text",
+          "text": "擴散模型學會的，是怎麼從雜訊一步步變回圖片。它先學會把圖片一點點加雜訊，變成純亂碼；然後反過來，學著預測每一步加了什麼雜訊，並把它去掉。這過程像倒著走，每一步都更接近真實影象。"
+        },
+        {
+          "type": "text",
+          "text": "Stable Diffusion v1 的自編碼器把圖片從 512×512×3 壓縮到 64×64×4，原本有 786,432 個數值，壓縮後只剩 16,384 個數值，少了 48 倍。這就像把一整本書壓成一張紙，再在紙上畫圖，既快又省空間。當圖片細節變少時，生成速度會加快，但要特別注意，細節可能不夠精確。"
+        }
+      ],
+      "links": [
+        {
+          "label": "Ho 等人｜Denoising Diffusion Probabilistic Models（NeurIPS 2020）",
+          "href": "https://arxiv.org/abs/2006.11239"
+        },
+        {
+          "label": "經典電腦視覺論文｜High-Resolution Image Synthesis with Latent Diffusion Models（Rombach 等人，CVPR 2022）",
+          "href": "https://arxiv.org/abs/2112.10752"
+        },
+        {
+          "label": "Hugging Face Daily Papers｜研究社群討論頁",
+          "href": "https://huggingface.co/papers/2112.10752"
+        }
+      ],
+      "share": "ai/2027-01-02/zh-Hant/"
+    },
+    {
       "id": "ai-2027-01-01",
       "period": "2027-01-01",
       "title": "牛頓法：怎麼用切線一秒逼近答案？",
@@ -941,6 +988,53 @@ window.fieldnotesAIArticles = {
     }
   ],
   "en": [
+    {
+      "id": "ai-2027-01-02",
+      "period": "2027-01-02",
+      "title": "From Noise to Image: How AI Draws Pictures",
+      "category": "computer-vision",
+      "tags": [],
+      "blocks": [
+        {
+          "type": "audio",
+          "src": "media/podcasts/2027-01-02-en.m4a",
+          "caption": "Podcast · An AI conversation about this article and its further reading, made with NotebookLM"
+        },
+        {
+          "type": "image",
+          "src": "media/ai-explorations/2027-01-02-en.png",
+          "alt": "Five pixel panels go from pure colored noise to a small landscape with a house and mountains, with a little less noise at each step; DDPM uses T = 1000 steps. Below, a 512 × 512 × 3 image (786,432 values) is encoded into a Stable Diffusion v1 latent of 64 × 64 × 4 (16,384 values), 48× fewer.",
+          "caption": "A picture emerges from noise step by step, and latent diffusion works on 48× fewer values."
+        },
+        {
+          "type": "text",
+          "text": "Can you believe it? A single image starts from pure noise—like untangling a mess of string—step by step, turning chaos into a picture."
+        },
+        {
+          "type": "text",
+          "text": "Diffusion models learn how to turn noise into images by first adding noise to pictures, then reversing that process. They predict and remove each step of noise, gradually reconstructing a realistic image from randomness."
+        },
+        {
+          "type": "text",
+          "text": "Stable Diffusion v1's autoencoder compresses a 512×512×3 image to 64×64×4, reducing 786,432 numbers to just 16,384—48 times fewer. It's like shrinking a whole book to one sheet of paper, speeding up drawing but risking detail loss."
+        }
+      ],
+      "links": [
+        {
+          "label": "Ho et al.: Denoising Diffusion Probabilistic Models (NeurIPS 2020)",
+          "href": "https://arxiv.org/abs/2006.11239"
+        },
+        {
+          "label": "Classic computer vision paper: High-Resolution Image Synthesis with Latent Diffusion Models (Rombach et al., CVPR 2022)",
+          "href": "https://arxiv.org/abs/2112.10752"
+        },
+        {
+          "label": "Community discussion on Hugging Face Daily Papers",
+          "href": "https://huggingface.co/papers/2112.10752"
+        }
+      ],
+      "share": "ai/2027-01-02/en/"
+    },
     {
       "id": "ai-2027-01-01",
       "period": "2027-01-01",
